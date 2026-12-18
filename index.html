@@ -1,1 +1,259 @@
-<!DOCTYPE html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ossify</title><style>html,body{height:100%;margin:0}body{display:flex;align-items:center;justify-content:center;background:#0b0b0c;color:#f4f4f2;font-family:system-ui,sans-serif}h1{font-size:clamp(3rem,12vw,8rem);font-weight:600;letter-spacing:-.04em;margin:0}</style><h1>ossify</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ossify: stop paying big AI to sort things</title>
+<meta name="description" content="Ossify moves the repetitive AI calls that sort text into categories onto code rules and a small local model, and keeps the big AI for what is left.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><div class="wrap">
+<a class="logo" href="#top">oss<i>i</i>fy</a>
+<ul><li><a href="#how">How it works</a></li><li><a href="#shadow">Shadow mode</a></li><li><a href="#savings">Savings</a></li><li><a href="#results">Results</a></li><li><a href="docs.html">Docs</a></li><li><a href="#faq">FAQ</a></li></ul>
+<a class="btn pri" href="#free">Free scan</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="tag">code rules &rarr; small model &rarr; big AI</div>
+<h1>Stop paying big AI<br>to <em>sort things.</em></h1>
+<p class="lead">Most of an AI bill is the same kind of call over and over: read a message, pick a category. Ossify learns those calls from your own traffic and answers them locally. The big AI only sees what is left.</p>
+<div class="cta"><a class="btn pri" href="#free">Run a free scan</a><a class="btn sec" href="docs.html">Read the docs</a></div>
+
+<div class="pipe" aria-label="Animated diagram of requests routed by Ossify">
+<h6>live routing, simulated</h6>
+<div class="lanes" id="lanes">
+<div class="lane l1">code rules<b id="c1">0</b></div>
+<div class="lane l2">small model<b id="c2">0</b></div>
+<div class="lane l3">big AI<b id="c3">0</b></div>
+</div>
+<div class="meters">
+<div>calls routed<strong id="mt">0</strong></div>
+<div>answered locally<strong class="g" id="mp">0%</strong></div>
+<div>spend avoided at $0.002 a call<strong class="g" id="ms">$0.00</strong></div>
+</div>
+</div>
+<p class="note">Simulation using the split we measured on a public bank-support dataset (23% rules, 70% model, 7% big AI).</p>
+
+<div class="strip">
+<div><strong><span>94%</span></strong><small>answered without the big AI on the official BANKING77 test set (3,080 messages)</small></div>
+<div><strong><span>96%</span></strong><small>of those matched the label the big AI gave</small></div>
+<div><strong><span>99.8%</span></strong><small>of 5,250 real off-topic questions kept away from the local model</small></div>
+<div><strong><span>26 ms</span></strong><small>median added latency through the proxy on 2 CPU cores</small></div>
+</div>
+</div></header>
+
+<section id="how" class="first"><div class="wrap">
+<div class="eyebrow">How it works</div>
+<h2>Three tiers. Cheapest first.</h2>
+<p class="sub">Every message tries the cheapest tier that is sure enough. Anything unsure moves up. Nothing is guessed.</p>
+</div></section>
+
+<section style="padding-top:0;border-top:0"><div class="wrap split rv">
+<div>
+<div class="eyebrow">Tier 1 &middot; code rules</div>
+<h2>Plain code answers the easy ones.</h2>
+<p class="sub">Ossify mines your logged calls for phrases that almost always lead to one label. A phrase becomes a rule only if it shows up at least 5 times and is right at least 95% of the time on both a training split and a held-out check split. If two rules disagree, the message goes up a tier.</p>
+</div>
+<div class="mock"><div class="bar"><i></i><i></i><i></i></div>
+<div class="msg" id="rmsg"></div>
+<div class="arrow">matched phrase &darr;</div>
+<span class="out ok" id="rout">&nbsp;</span>
+<div class="note" style="margin-top:18px">illustrative examples &middot; cost: 0 tokens, microseconds</div></div>
+</div></section>
+
+<section style="padding-top:0;border-top:0"><div class="wrap split rev rv">
+<div>
+<div class="eyebrow">Tier 2 &middot; small model</div>
+<h2>A small open model takes the middle.</h2>
+<p class="sub">Ossify fine-tunes BAAI/bge-small-en-v1.5 (33M parameters, MIT license) on your examples. The confidence cut-off is calibrated on held-out data to hit a target precision, 95% by default. Below the line, the message goes to the big AI. A closeness check also sends anything unlike your training data straight up.</p>
+</div>
+<div class="mock"><div class="bar"><i></i><i></i><i></i></div>
+<div class="msg" id="mmsg"></div>
+<div class="conf"><div class="t"><span>confidence</span><span id="mval">0.00</span></div><div class="track"><div class="fill" id="mfill"></div><div class="thr"></div></div><div class="t" style="margin-top:6px"><span></span><span style="color:var(--warn)">cut-off 0.95</span></div></div>
+<span class="out ok" id="mout">&nbsp;</span>
+<div class="note" style="margin-top:18px">illustrative examples</div></div>
+</div></section>
+
+<section style="padding-top:0;border-top:0"><div class="wrap split rv">
+<div>
+<div class="eyebrow">Tier 3 &middot; big AI</div>
+<h2>The big AI keeps watching, and keeps the rest.</h2>
+<p class="sub">Every 20th local answer is also sent to your AI provider and compared. If a task's agreement drops below target, that task switches back to the big AI by itself. Every call the big AI answers is logged, so the rules and the small model retrain on the new cases.</p>
+</div>
+<div class="mock"><div class="bar"><i></i><i></i><i></i></div><div class="log" id="log"></div>
+<div class="note" style="margin-top:8px">illustrative log</div></div>
+</div></section>
+
+<section id="shadow"><div class="wrap split rev rv">
+<div>
+<div class="eyebrow">Try it with no risk</div>
+<h2>Shadow mode never answers a customer.</h2>
+<p class="sub">Run Ossify in front of your AI provider with <code style="font-family:var(--mono);color:var(--acc)">--shadow</code>. The big AI still answers every call. Ossify only records what it would have said, whether that matched, and the money it would have saved. Every disagreement is saved so you can read it.</p>
+<p style="margin-top:22px"><a class="btn sec" href="docs.html#shadow">See the docs</a></p>
+</div>
+<div class="mock term"><div class="bar"><i></i><i></i><i></i></div><div id="term"></div></div>
+</div></section>
+
+<section id="savings"><div class="wrap rv">
+<div class="eyebrow">Savings</div>
+<h2>What it could save you.</h2>
+<p class="sub" style="margin-bottom:34px">Saved money is roughly your sorting spend times the share Ossify handles. Change the numbers to yours. This only applies to calls that pick a category.</p>
+<div class="calc">
+<div>
+<label for="q">sorting calls per month</label><input id="q" type="number" value="1000000" min="0">
+<label for="c">cost per call, dollars</label><input id="c" type="number" value="0.002" step="0.0005" min="0">
+<label for="h">share handled locally, percent</label><input id="h" type="number" value="94" min="0" max="100">
+</div>
+<div class="res"><small>estimated saving per month</small><div class="big" id="sv">$0</div><small id="sv2"></small>
+<p>Placeholder defaults. The 94% is our public-benchmark result, not a promise for your data. A free scan measures your real share.</p></div>
+</div>
+</div></section>
+
+<section><div class="wrap rv">
+<div class="eyebrow">Architecture</div>
+<h2>One proxy. Same API.</h2>
+<p class="sub">Ossify speaks the OpenAI chat-completions format, so you change one base URL. It runs on your own machine.</p>
+<div class="arch">
+<svg viewBox="0 0 960 260" fill="none" font-family="ui-monospace,Menlo,monospace" font-size="14">
+<rect x="10" y="95" width="150" height="70" rx="12" fill="#111114" stroke="#2a2a33"/><text x="85" y="128" text-anchor="middle" fill="#f2f2ef">your app</text><text x="85" y="148" text-anchor="middle" fill="#9a9aa3" font-size="12">base_url swap</text>
+<path d="M160 130H250" stroke="#7cffb2" stroke-width="2" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="24" to="0" dur="1s" repeatCount="indefinite"/></path>
+<rect x="250" y="20" width="300" height="220" rx="14" fill="#0e0e11" stroke="#7cffb2" stroke-opacity=".5"/><text x="400" y="48" text-anchor="middle" fill="#7cffb2">ossify proxy &middot; 127.0.0.1:8787/v1</text>
+<rect x="275" y="64" width="250" height="36" rx="8" fill="#111114" stroke="#2a2a33"/><text x="400" y="87" text-anchor="middle" fill="#f2f2ef" font-size="13">1 &middot; cache + code rules</text>
+<rect x="275" y="112" width="250" height="36" rx="8" fill="#111114" stroke="#2a2a33"/><text x="400" y="135" text-anchor="middle" fill="#f2f2ef" font-size="13">2 &middot; small model + guard</text>
+<rect x="275" y="160" width="250" height="36" rx="8" fill="#111114" stroke="#2a2a33"/><text x="400" y="183" text-anchor="middle" fill="#f2f2ef" font-size="13">3 &middot; spot-check + auto switch-off</text>
+<text x="400" y="223" text-anchor="middle" fill="#9a9aa3" font-size="12">learns from logs.jsonl in the background</text>
+<path d="M550 178H700" stroke="#ffb86a" stroke-width="2" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="24" to="0" dur="1s" repeatCount="indefinite"/></path>
+<rect x="700" y="143" width="240" height="70" rx="12" fill="#111114" stroke="#2a2a33"/><text x="820" y="176" text-anchor="middle" fill="#f2f2ef">your AI provider</text><text x="820" y="196" text-anchor="middle" fill="#9a9aa3" font-size="12">only the leftover calls</text>
+<path d="M550 82C620 82 660 60 700 60" stroke="#6aa8ff" stroke-width="2" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="24" to="0" dur="1s" repeatCount="indefinite"/></path>
+<rect x="700" y="25" width="240" height="70" rx="12" fill="#111114" stroke="#2a2a33"/><text x="820" y="58" text-anchor="middle" fill="#f2f2ef">answered locally</text><text x="820" y="78" text-anchor="middle" fill="#9a9aa3" font-size="12">no tokens, no network</text>
+</svg>
+</div>
+</div></section>
+
+<section id="results"><div class="wrap rv">
+<div class="eyebrow">Results</div>
+<h2>Measured on public data.</h2>
+<p class="sub">All numbers below are from public benchmark datasets, on messages the system never trained on. They are not customer results. We have no customers yet, and a scan on your own data is the real test.</p>
+<table>
+<tr><th>Dataset</th><th>Task</th><th>Answered locally</th><th>Matched big-AI label</th></tr>
+<tr><td>BANKING77 official test (3,080)</td><td>77 bank-support intents</td><td class="n">94%</td><td class="n">96%</td></tr>
+<tr><td>CLINC150 (4,488 tested)</td><td>150 intents</td><td class="n">98%</td><td class="n">97 to 98%</td></tr>
+<tr><td>MASSIVE English (3,286 tested)</td><td>60 intents</td><td class="n">79%</td><td class="n">95 to 96%</td></tr>
+</table>
+<p class="note">"Matched" means it agreed with the label it was trained on, not that the label was right. CLINC150 and MASSIVE were measured before the last off-topic guard change. Latency measured on 2 CPU cores with no GPU.</p>
+</div></section>
+
+<section><div class="wrap rv">
+<div class="eyebrow">Built in</div>
+<h2>Everything that keeps it safe and cheap.</h2>
+<div class="grid3">
+<div class="card"><div class="k">--shadow</div><h4>Risk-free trial</h4><p>Reports what it would have saved. Never answers.</p></div>
+<div class="card"><div class="k">--learn N</div><h4>Learns as it runs</h4><p>Retrains in the background on the calls the big AI answered.</p></div>
+<div class="card"><div class="k">--fixes</div><h4>Your fixes always win</h4><p>A corrected example beats the same message in any other data.</p></div>
+<div class="card"><div class="k">--cache</div><h4>Exact-repeat memory</h4><p>Repeated calls are answered from memory, up to 5,000 entries.</p></div>
+<div class="card"><div class="k">--cap-output</div><h4>No rambling</h4><p>Limits the big AI's reply on sorting tasks to the longest category name.</p></div>
+<div class="card"><div class="k">--shrink</div><h4>Shorter prompts</h4><p>Removes filler from system prompts sent upstream.</p></div>
+<div class="card"><div class="k">/dashboard</div><h4>Live numbers</h4><p>Tier shares, agreement and estimated money saved.</p></div>
+<div class="card"><div class="k">--upstream</div><h4>Any provider</h4><p>Works in front of OpenRouter or any OpenAI-style API.</p></div>
+<div class="card"><div class="k">report</div><h4>Shareable summary</h4><p>A text and HTML report with only numbers and category names.</p></div>
+</div>
+</div></section>
+
+<section id="free"><div class="wrap split rv">
+<div>
+<div class="eyebrow">Free scan</div>
+<h2>Find out your real number.</h2>
+<p class="sub">Give Ossify a file of messages and the labels they got. It trains on your computer, sends nothing anywhere, and writes a report with how much it could handle and what that is worth. The report holds only numbers and category names, so you can share it.</p>
+<p style="margin-top:24px"><a class="btn pri" href="mailto:arnavarvind4@gmail.com?subject=Ossify%20free%20scan">Ask for the scan</a></p>
+</div>
+<div class="mock term"><div class="bar"><i></i><i></i><i></i></div>
+<div class="ln"><span class="p">$</span> python3 ossify.pyz tickets.csv</div>
+<div class="ln d">reading 5,983 examples, 1 task</div>
+<div class="ln d">training small model ...</div>
+<div class="ln">code rules      23%  <span class="d">(98% matched)</span></div>
+<div class="ln">small model     70%  <span class="d">(94% matched)</span></div>
+<div class="ln">big AI          7%</div>
+<div class="ln" style="color:var(--acc)">wrote ossify_report.html</div>
+<div class="note" style="margin-top:10px">output from our test run on public bank data</div></div>
+</div></section>
+
+<section id="pilots"><div class="wrap rv" style="text-align:center">
+<div class="eyebrow">Pilots</div>
+<h2>Looking for the first few teams.</h2>
+<p class="sub" style="margin:0 auto 26px">If you spend real money on AI calls that sort tickets, emails, leads or reviews, we will run a free scan with you and set up shadow mode alongside your current provider. Pricing is not set yet.</p>
+<a class="btn pri" href="mailto:arnavarvind4@gmail.com?subject=Ossify%20pilot">Become a pilot</a>
+</div></section>
+
+<section id="faq"><div class="wrap rv">
+<div class="eyebrow">FAQ</div>
+<h2>Plain answers.</h2>
+<details><summary>What is Ossify?</summary><p>A local proxy that sits in front of your AI provider. It learns repetitive sorting calls from your own traffic, answers the sure ones with code rules or a small model, and forwards the rest.</p></details>
+<details><summary>Can it write replies?</summary><p>No. It only picks a category. Calls where the AI writes text stay on the big AI.</p></details>
+<details><summary>Does my data leave my machine?</summary><p>Scan and build run entirely on your computer. Serve sends unhandled calls to your AI provider, as your app does today, and saves them to a local logs file, which contains customer text.</p></details>
+<details><summary>What if the small model is wrong?</summary><p>Rules and the model only answer when they clear a precision bar set on held-out data. Every 20th local answer is checked against the big AI, and a task whose agreement drops switches itself off. Shadow mode lets you see this before anything is live.</p></details>
+<details><summary>How is this different from OpenRouter?</summary><p>A gateway routes each call to some paid model. Ossify takes calls off the paid path altogether and can sit in front of a gateway.</p></details>
+<details><summary>What does it cost?</summary><p>Pricing is not set yet. The scan is free.</p></details>
+<details><summary>Which languages?</summary><p>The default model is English only. You can set another model, such as a multilingual one, but that has not been tested.</p></details>
+<details><summary>What are the limits?</summary><p>It only handles calls that pick a category. A message unlike your examples goes to the big AI, and a few off-topic ones can still slip through. It inherits any mistakes in the labels it learns from. We have no customer data yet, so all results are from public benchmarks.</p></details>
+</div></section>
+
+<section id="contact"><div class="wrap contact rv">
+<div class="eyebrow">Contact</div>
+<h2>Talk to us.</h2>
+<p class="sub" style="margin:0 auto 24px">Questions, a free scan, or a pilot.</p>
+<a class="mail" href="mailto:arnavarvind4@gmail.com">arnavarvind4@gmail.com</a>
+</div></section>
+
+<footer><div class="wrap"><span>&copy; 2026 Ossify</span><span><a href="docs.html">Docs</a> &nbsp;&middot;&nbsp; <a href="mailto:arnavarvind4@gmail.com">Contact</a></span></div></footer>
+
+<script>
+(function(){
+var rm=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add("on");io.unobserve(x.target)}})},{threshold:.12});
+document.querySelectorAll(".rv").forEach(function(n){io.observe(n)});
+
+var words=["card","refund","balance","transfer","pin","payment","limit","statement","fee","exchange","top up","account","atm","verify"];
+var counts=[0,0,0],total=0,saved=0;
+function el(i){return document.getElementById(i)}
+function spawn(){
+var r=Math.random(),lane=r<.23?0:r<.93?1:2,y=[0,82,164][lane]+10;
+var c=document.createElement("div");c.className="chip";
+c.textContent=words[Math.floor(Math.random()*words.length)]+" ...";
+c.style.top="92px";el("lanes").appendChild(c);
+var w=el("lanes").clientWidth;
+var a=c.animate([{transform:"translate(0,0)",opacity:0},{transform:"translate("+w*.28+"px,0)",opacity:1,offset:.25},{transform:"translate("+w*.5+"px,"+(y-92)+"px)",opacity:1,offset:.6},{transform:"translate("+(w-150)+"px,"+(y-92)+"px)",opacity:.0}],{duration:2600,easing:"ease-in-out"});
+a.onfinish=function(){c.remove();counts[lane]++;total++;if(lane<2)saved+=.002;
+el("c1").textContent=counts[0];el("c2").textContent=counts[1];el("c3").textContent=counts[2];
+el("mt").textContent=total;el("mp").textContent=Math.round((counts[0]+counts[1])/total*100)+"%";el("ms").textContent="$"+saved.toFixed(3)}
+}
+if(!rm){setInterval(spawn,330)}else{counts=[23,70,7];total=100;el("c1").textContent=23;el("c2").textContent=70;el("c3").textContent=7;el("mt").textContent=100;el("mp").textContent="93%";el("ms").textContent="$0.186"}
+
+var R=[["my card got stolen yesterday","card got stolen","lost_or_stolen_card"],["how do i top up by bank transfer","top up by bank transfer","top_up_by_bank_transfer"],["why was my transfer reversed","transfer reversed","reverted_transfer"],["i want to cancel a payment","cancel a payment","cancel_transfer"]];
+var ri=0;function rule(){var x=R[ri++%R.length],m=el("rmsg"),o=el("rout");o.style.opacity=0;m.innerHTML=x[0].replace(x[1],'<span class="hl">'+x[1]+"</span>");setTimeout(function(){o.textContent=x[2];o.style.opacity=1},700)}
+el("rout").style.transition="opacity .4s";rule();if(!rm)setInterval(rule,3200);
+
+var M=[["why was my transfer reversed",.98,"reverted_transfer","ok"],["what is the weather like today",.31,"sent to the big AI","up"],["i lost my card abroad",.97,"lost_or_stolen_card","ok"],["can you write me a poem",.22,"sent to the big AI","up"]];
+var mi=0;function mod(){var x=M[mi++%M.length];el("mmsg").textContent=x[0];el("mfill").style.width="0";el("mval").textContent="...";var o=el("mout");o.textContent="\u00a0";setTimeout(function(){el("mfill").style.width=x[1]*100+"%";el("mfill").style.background=x[1]>=.95?"var(--acc)":"var(--warn)";el("mval").textContent=x[1].toFixed(2);o.className="out "+x[3];o.textContent=x[2]},500)}
+mod();if(!rm)setInterval(mod,3400);
+
+var L=[["spot-check 1 of 20 \u00b7 local = big AI","good"],["agreement 97% over last 50","good"],["new case logged for retraining","d"],["spot-check 1 of 20 \u00b7 local = big AI","good"],["agreement 71% over last 50","bad"],["task switched back to big AI","bad"],["retrained on 500 new calls","good"],["task back on local \u00b7 agreement 96%","good"]];
+var li=0,lg=el("log");function logn(){var x=L[li++%L.length],d=document.createElement("div");d.className=x[1];d.textContent="> "+x[0];lg.appendChild(d);while(lg.children.length>7)lg.removeChild(lg.firstChild)}
+for(var k=0;k<5;k++)logn();if(!rm)setInterval(logn,1300);
+
+var T=[["$ python3 ossify.pyz serve --shadow",1],["listening on http://127.0.0.1:8787/v1",0],["big AI still answers every call",0],["",0],["calls seen          2,400",0],["would answer locally  91%",0],["matched the big AI    95%",0],["would have saved    $4.37",0],["disagreements saved to logs.jsonl.misses",0]];
+var tm=el("term");
+function typeTerm(){tm.innerHTML="";var i=0;(function next(){if(i>=T.length){var c=document.createElement("span");c.className="caret";tm.lastChild.appendChild(c);setTimeout(typeTerm,5000);return}
+var row=document.createElement("div");row.className="ln"+(T[i][1]?"":" d");if(i>=4)row.style.color=i==7?"var(--acc)":"#cfcfd6";tm.appendChild(row);var s=T[i][0],j=0;
+if(rm){row.textContent=s;i++;next();return}
+(function t(){row.textContent=s.slice(0,++j);if(j<s.length)setTimeout(t,T[i][1]?32:10);else{i++;setTimeout(next,T[i-1][1]?500:120)}})()})()}
+var tio=new IntersectionObserver(function(e){if(e[0].isIntersecting){typeTerm();tio.disconnect()}});tio.observe(tm);
+document.getElementById("term").insertAdjacentHTML("afterend","<div class='note' style='margin-top:14px'>illustrative output, made-up numbers</div>");
+
+function calc(){var q=+el("q").value||0,c=+el("c").value||0,h=Math.min(100,Math.max(0,+el("h").value||0))/100,s=q*c*h;
+el("sv").textContent="$"+Math.round(s).toLocaleString();el("sv2").textContent="$"+Math.round(s*12).toLocaleString()+" a year \u00b7 spend today $"+Math.round(q*c).toLocaleString()+" a month"}
+["q","c","h"].forEach(function(i){el(i).addEventListener("input",calc)});calc();
+})();
+</script>
+</body>
+</html>
