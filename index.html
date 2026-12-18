@@ -117,8 +117,8 @@
 <div class="eyebrow">Architecture<span class="hatch"></span></div>
 <h2 style="max-width:760px">A proxy in front of your AI provider.</h2>
 <p class="lead">Ossify speaks the OpenAI chat-completions format, so you change one base URL. Every call tries the cheapest tier that is sure enough.</p>
-<div class="iso">
-<svg class="arch" viewBox="0 0 1200 440" fill="none" font-family="Open Sans,sans-serif" role="img" aria-label="Your app calls Ossify. Ossify answers with code rules, then a small model, and sends only unsure calls to your AI provider.">
+<div class="iso"><canvas class="sky" data-seed="41"></canvas><div class="in">
+<svg class="arch" viewBox="0 0 1200 452" fill="none" font-family="Open Sans,sans-serif" role="img" aria-label="Your app calls Ossify. Ossify answers with code rules, then a small model, and sends only unsure calls to your AI provider.">
 <defs>
 <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
 <linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1626"/><stop offset="1" stop-color="#0a101c"/></linearGradient>
@@ -166,14 +166,14 @@
 <circle r="4" fill="#7ad69a"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
 <circle r="4" fill="#7ad69a"><animateMotion dur="2.4s" begin=".6s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
 <circle r="4" fill="#a08cff"><animateMotion dur="1.6s" begin=".3s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle></g>
-<text x="827" y="430" fill="#7d889a" font-size="12.5" text-anchor="middle">Calls the big AI answers are logged. The rules and model retrain on them in the background.</text>
+<rect x="480" y="414" width="694" height="26" rx="13" fill="#0b1220" stroke="rgba(247,240,228,.14)"/><text x="827" y="431" fill="#aab4c6" font-size="12.5" text-anchor="middle">Calls the big AI answers are logged. The rules and model retrain on them in the background.</text>
 </svg>
 <ol class="archm"><li><b>1 &middot; Code rules</b><span>Phrases that almost always mean one label. About 1 ms, free.</span></li><li><b>2 &middot; Small model</b><span>Open model tuned on your examples, with a confidence cut-off. About 26 ms, free.</span></li><li><b>3 &middot; Big AI, with spot-checks</b><span>Anything unsure goes to your AI provider. Every 20th local answer is compared. Answers are logged and the rules and model retrain on them.</span></li></ol>
-</div>
-<div class="three">
-<div class="cd"><span class="k">TODAY</span><h3>Run it yourself</h3><p>One file on your own machine. Point your app at it. Scan and build never send your messages anywhere.</p></div>
-<div class="cd"><span class="k">TODAY</span><h3>Shadow mode</h3><p>Sit in front of your current setup and watch what it would have saved, without answering a single customer.</p></div>
-<div class="cd"><span class="k">PLANNED</span><h3>Hosted Ossify <span class="soon">Not built yet</span></h3><p>A managed version so you run nothing. Tell us if you would use it.</p></div>
+</div></div>
+<div class="three tiers">
+<div class="cd"><span class="chip on">Available today</span><h3>Run it yourself</h3><p>One file on your own machine. Point your app at it. Scan and build never send your messages anywhere.</p><a class="more" href="docs.html#quickstart">Quick start <i>&rarr;</i></a></div>
+<div class="cd"><span class="chip on">Available today</span><h3>Shadow mode</h3><p>Sit in front of your current setup and watch what it would have saved, without answering a single customer.</p><a class="more" href="docs.html#shadow">How shadow mode works <i>&rarr;</i></a></div>
+<div class="cd soonc"><span class="chip">Planned</span><h3>Hosted Ossify</h3><p>A managed version so you run nothing. It is not built yet. Tell us if you would use it.</p><a class="more" href="mailto:arnavarvind4@gmail.com?subject=Hosted%20Ossify">Tell us <i>&rarr;</i></a></div>
 </div>
 </div></section>
 
