@@ -1,4 +1,10 @@
-@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Open+Sans:wght@300..800&display=swap");
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/instrument-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/instrument-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/instrument-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Open Sans";font-style:normal;font-weight:300 800;font-display:swap;src:url(fonts/open-sans-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2")}
+
 :root{--bg:#070b11;--cream:#f7f0e4;--hi:#f9fafc;--mut:#c1cbd9;--dim:#7d889a;--panel:#0e141e;--panel2:#151d2a;--line:rgba(247,240,228,.09);--peach:#fab387;--blue:#2f6bff;--teal:#5eead4;--violet:#a08cff;--green:#7ad69a;--red:#ff7a85;--disp:"Instrument Sans",sans-serif;--sans:"Open Sans",ui-sans-serif,system-ui,sans-serif;--px:"JetBrains Mono",ui-monospace,Menlo,monospace}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -228,3 +234,5 @@ summary::after{font:400 1.5rem/1 var(--sans)}
 .iso .arch{width:100%;height:auto;display:block}
 .archm{display:none;list-style:none;margin:0;padding:0}
 @media(max-width:900px){.iso{padding:18px}.iso .arch{display:none}.archm{display:grid;gap:12px}.archm li{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:16px}.archm b{display:block;font:600 16px/1.3 var(--sans);color:var(--hi);margin-bottom:4px}.archm span{font:400 14px/1.55 var(--sans);color:var(--mut)}}
+
+.bar{min-width:max-content}
