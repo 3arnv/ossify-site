@@ -23,7 +23,7 @@
 .code code{background:none;border:0;padding:0;font:400 14px/1.6 var(--px);color:var(--cream);white-space:pre}
 .code button{position:absolute;top:5px;right:6px;height:28px;padding:0 11px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--mut);font:600 12px var(--sans);cursor:pointer}
 .code button:hover{color:var(--hi);border-color:rgba(247,240,228,.25)}
-.callout{border:1px solid var(--line);border-left:3px solid var(--teal);background:var(--panel);border-radius:12px;padding:16px 20px;margin:22px 0;font:400 .98rem/1.7 var(--sans);color:#c9d2de}
+.callout{border:1px solid var(--line);border-left:3px solid var(--violet);background:rgba(160,140,255,.06);border-radius:12px;padding:16px 20px;margin:22px 0;font:400 .98rem/1.7 var(--sans);color:#c9d2de}
 .callout.warn{border-left-color:var(--peach);background:rgba(250,179,135,.06)}
 .steps{list-style:none;counter-reset:s;padding:0;margin:22px 0 0}
 .steps>li{counter-increment:s;position:relative;padding:0 0 22px 52px;margin:0}
