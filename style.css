@@ -2,7 +2,7 @@
 :root{--bg:#070b11;--cream:#f7f0e4;--hi:#f9fafc;--mut:#c1cbd9;--dim:#7d889a;--panel:#0e141e;--panel2:#151d2a;--line:rgba(247,240,228,.09);--peach:#fab387;--blue:#2f6bff;--teal:#5eead4;--violet:#a08cff;--green:#7ad69a;--red:#ff7a85;--disp:"Instrument Sans",sans-serif;--sans:"Open Sans",ui-sans-serif,system-ui,sans-serif;--px:"JetBrains Mono",ui-monospace,Menlo,monospace}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--cream);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--cream);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
 .wrap{max-width:1232px;margin:0 auto;padding:0 28px}
 .nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:40px;height:62px;padding:0 10px 0 20px;white-space:nowrap;border:1px solid var(--line);border-radius:22px;background:rgba(10,15,23,.78);backdrop-filter:blur(16px)}
@@ -141,7 +141,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
 @media(max-width:900px){.nav{gap:14px;padding-left:16px;max-width:calc(100% - 20px)}.hide-s{display:none}.two,.two.rev,.calc,.docs,.three{grid-template-columns:1fr}.two.rev>.tx{order:0}.hero .t2{margin-top:30px;text-align:left}.hero .below{margin-top:24px}.dash{grid-template-columns:1fr}.dash aside{display:none}.row{grid-template-columns:110px 1fr}.frame .in{padding:16px}.side{display:none}.docs{padding-top:120px}.sec{padding-top:90px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 .hero .below{position:relative;z-index:2}.hero .below p{text-shadow:0 0 14px #070b11,0 0 6px #070b11}.hero .below>div:first-child{background:radial-gradient(closest-side,rgba(7,11,17,.85),transparent);padding:10px 24px 10px 0}
-html,body{overflow-x:hidden;max-width:100%}
+html,body{overflow-x:clip;max-width:100%}
 @media(max-width:900px){.docs{display:block}.side{display:none}.doc,.docs>*{min-width:0;max-width:100%}pre,.term,.log,table{max-width:100%;overflow-x:auto}pre,code{white-space:pre-wrap;word-break:break-word}.frame,.win,.dash{max-width:100%}.hero h1{font-size:clamp(2.2rem,9vw,3.2rem)}.nav{gap:8px;padding:8px}.pill{white-space:nowrap}}
 
 .pill.cur{border-color:rgba(250,179,135,.45);color:var(--peach)}
