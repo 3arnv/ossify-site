@@ -28,8 +28,8 @@ var hills=[["#34124d",.06,.9],["#1c0a33",.09,1.5],["#0e0620",.12,2.3]];
 for(var h=0;h<3;h++){var ph=r()*6,ph2=r()*6,amp=H*hills[h][1],fr=hills[h][2];
 for(px=0;px<W;px++){var hy=hz+Math.floor(H*.03*h)-Math.floor(amp*(.5+.3*Math.sin(px/W*6.28*fr+ph)+.2*Math.sin(px/W*6.28*fr*2.7+ph2)))+Math.floor(amp*.6);
 if(hy<hz-amp)hy=Math.floor(hz-amp);y2.fillStyle=hills[h][0];y2.fillRect(px,hy,1,H-hy)}}
-var cl=[],n=6+Math.floor(r()*3),ref=Math.min(H,W*.42);
-for(i=0;i<n;i++){var cy=Math.min(H*.3,ref*.5)*(.15+r()*1.05)+H*.03,kk=3+Math.floor(r()*3),cs=[],cw=W*(.1+r()*.12);
+var inn=c.parentElement.querySelector(".in"),pt=(inn?parseFloat(getComputedStyle(inn).paddingTop):120)/S,cl=[],n=6+Math.floor(r()*3),ref=Math.min(H,W*.42,pt*3.2);
+for(i=0;i<n;i++){var cy=3+r()*Math.max(3,pt-12),kk=3+Math.floor(r()*3),cs=[],cw=W*(.1+r()*.12);
 for(var j=0;j<kk;j++)cs.push([(j-(kk-1)/2)*cw/kk*1.5+(r()-.5)*4,(r()-.5)*ref*.05,ref*(.07+r()*.07)]);
 cl.push({x:r()*(W+W*.6),y:cy,v:1.6+r()*2.6,cs:cs,w:cw*1.2})}
 c._s={base:base,hl:hl,cl:cl,W:W,H:H,x:c.getContext("2d"),vis:true,t:0}

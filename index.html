@@ -61,7 +61,7 @@
 <div class="tx"><div class="eyebrow">Code rules<span class="hatch"></span></div>
 <h2>Plain code answers the easy ones.</h2>
 <p>Ossify mines your logged calls for phrases that almost always lead to one label. A phrase becomes a rule only if it shows up at least 5 times and is right at least 95% of the time on both a training split and a held-out check split. If two rules disagree, the message goes up a tier.</p></div>
-<div class="box"><canvas class="sky" data-seed="7"></canvas><div class="in" style="padding-top:56px">
+<div class="box"><canvas class="sky" data-seed="7"></canvas><div class="in" style="padding-top:120px">
 <div class="card"><div class="lab">Incoming call</div><div class="bub" id="rmsg"></div><div class="arrow">matched phrase &darr;</div><span class="tag ok" id="rout" style="transition:opacity .4s">&nbsp;</span></div>
 <div class="note fine" style="margin:14px 4px 0;color:#9fb0c9">Illustrative. Cost: 0 tokens, about a millisecond.</div>
 </div></div></div></div></section>
@@ -71,7 +71,7 @@
 <div class="tx"><div class="eyebrow">Small model<span class="hatch"></span></div>
 <h2>A small open model takes the middle.</h2>
 <p>Ossify fine-tunes BAAI/bge-small-en-v1.5 (33M parameters, MIT license) on your examples. The confidence cut-off is calibrated on held-out data to hit a target precision, 95% by default. Below the line, the message goes to the big AI. A closeness check also sends anything unlike your training data straight up.</p></div>
-<div class="box"><canvas class="sky" data-seed="11"></canvas><div class="in" style="padding-top:56px">
+<div class="box"><canvas class="sky" data-seed="11"></canvas><div class="in" style="padding-top:120px">
 <div class="card"><div class="lab">Small model</div><div class="bub me" id="mmsg"></div>
 <div class="meter"><div class="t"><span>confidence</span><span id="mval">0.00</span></div><div class="track"><div class="fill" id="mfill"></div><div class="thr"></div></div><div class="t"><span></span><span style="color:var(--peach)">cut-off 0.95</span></div></div>
 <span class="tag ok" id="mout">&nbsp;</span></div>
@@ -83,7 +83,7 @@
 <div class="tx"><div class="eyebrow">Big AI<span class="hatch"></span></div>
 <h2>The big AI keeps watching, and keeps the rest.</h2>
 <p>Every 20th local answer is also sent to your AI provider and compared. If a task's agreement drops below target, that task switches back to the big AI by itself. Every call the big AI answers is logged, so the rules and the small model retrain on the new cases.</p></div>
-<div class="box"><canvas class="sky" data-seed="19"></canvas><div class="in" style="padding-top:56px">
+<div class="box"><canvas class="sky" data-seed="19"></canvas><div class="in" style="padding-top:120px">
 <div class="card"><div class="lab">Activity</div><div class="log" id="log"></div></div>
 <div class="note fine" style="margin:14px 4px 0;color:#9fb0c9">Illustrative log.</div>
 </div></div></div></div></section>
@@ -94,7 +94,7 @@
 <h2>Shadow mode never answers a customer.</h2>
 <p>Run Ossify in front of your AI provider with <code>--shadow</code>. The big AI still answers every call. Ossify only records what it would have said, whether that matched, and the money it would have saved. Every disagreement is saved so you can read it.</p>
 <div class="cta"><a class="slant" href="docs.html#shadow">Read the docs</a><a class="slant2" href="docs.html#shadow">&rarr;</a></div></div>
-<div class="box"><canvas class="sky" data-seed="23"></canvas><div class="in" style="padding-top:56px">
+<div class="box"><canvas class="sky" data-seed="23"></canvas><div class="in" style="padding-top:120px">
 <div class="card"><div class="lab">Terminal</div><div class="term" id="term"></div></div>
 <div class="note fine" style="margin:14px 4px 0;color:#9fb0c9">Illustrative output with made-up numbers.</div>
 </div></div></div></div></section>
@@ -189,7 +189,7 @@
 <p>Give Ossify a file of messages and the labels they got. It trains on your computer, sends nothing anywhere, and writes a report with how much it could handle and what that is worth. The report holds only numbers and category names, so you can share it.</p>
 <div class="cta"><a class="slant" href="mailto:arnavarvind4@gmail.com?subject=Ossify%20free%20scan">Ask for the scan</a><a class="slant2" href="mailto:arnavarvind4@gmail.com?subject=Ossify%20pilot">Be a pilot</a></div>
 <p class="fine" style="margin-top:20px">We are looking for the first few teams that spend real money on AI calls that sort tickets, emails, leads or reviews. Pricing is not set yet.</p></div>
-<div class="box"><canvas class="sky" data-seed="31"></canvas><div class="in" style="padding-top:56px">
+<div class="box"><canvas class="sky" data-seed="31"></canvas><div class="in" style="padding-top:120px">
 <div class="card"><div class="lab">Scan</div><div class="term" style="min-height:0">
 <div><span class="p">$</span> python3 ossify.pyz tickets.csv</div>
 <div style="color:var(--dim)">reading 5,983 examples, 1 task</div>
