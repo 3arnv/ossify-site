@@ -7,33 +7,43 @@ document.querySelectorAll(".rv").forEach(function(n){io.observe(n)});
 
 function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 var B=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
-function sky(c){
-var seed=+c.dataset.seed||1,r=rng(seed*977),S=7;
-var W=Math.max(40,Math.ceil(c.clientWidth/S)),H=Math.max(40,Math.ceil(c.clientHeight/S));
-c.width=W;c.height=H;var x=c.getContext("2d");
-var P=["#0f0a2a","#21104a","#3d1766","#6a2478","#a3347a","#d9505f","#ff7a4a","#ffa857","#ffd08a"];
-var hz=Math.floor(H*.8),i,px,py;
-for(py=0;py<H;py++){var t=Math.min(1,py/hz)*(P.length-1.001);
-for(px=0;px<W;px++){var f=t-Math.floor(t),k=Math.floor(t)+(f>B[py&3][px&3]/16?1:0);x.fillStyle=P[Math.min(P.length-1,k)];x.fillRect(px,py,1,1)}}
-for(i=0;i<W*H*.006;i++){var sy=Math.floor(r()*H*.42);if(r()<.7){x.fillStyle=r()<.25?"#ffe6f2":"#9b7fd0";x.fillRect(Math.floor(r()*W),sy,1,1)}}
+var P9=["#0f0a2a","#21104a","#3d1766","#6a2478","#a3347a","#d9505f","#ff7a4a","#ffa857","#ffd08a"];
+var CT=["#4a2378","#6a2a7e","#a63f80","#d9505f","#ff8a58"];
+function inside(px,py,cs){for(var j=0;j<cs.length;j++){var dx=(px-cs[j][0])/cs[j][2],dy=(py-cs[j][1])/(cs[j][2]*.62);if(dx*dx+dy*dy<1)return true}return false}
+function mk(c){
+var r=rng((+c.dataset.seed||1)*977),S=6;
+var W=Math.max(40,Math.ceil(c.clientWidth/S)),H=Math.max(40,Math.ceil(c.clientHeight/S)),i,px,py;
+c.width=W;c.height=H;
+var base=document.createElement("canvas");base.width=W;base.height=H;var x=base.getContext("2d");
+var hz=Math.floor(H*.8);
+for(py=0;py<H;py++){var t=Math.min(1,py/hz)*(P9.length-1.001);
+for(px=0;px<W;px++){var f=t-Math.floor(t),k=Math.floor(t)+(f>B[py&3][px&3]/16?1:0);x.fillStyle=P9[Math.min(P9.length-1,k)];x.fillRect(px,py,1,1)}}
+for(i=0;i<W*H*.006;i++){var sy=Math.floor(r()*H*.4);if(r()<.7){x.fillStyle=r()<.25?"#ffe6f2":"#9b7fd0";x.fillRect(Math.floor(r()*W),sy,1,1)}}
 var sx=Math.floor(W*(.2+r()*.6)),sr=Math.max(7,Math.floor(H*.17));
 for(px=sx-sr;px<=sx+sr;px++)for(py=hz-sr;py<=hz+sr*.9;py++){var dx=px-sx,dy=py-hz;if(dx*dx+dy*dy>sr*sr)continue;
 if(dy>0&&((dy*1.0)%(Math.max(3,sr*.34))>Math.max(1,sr*.34*(1-dy/sr*.9))))continue;
 var q=(py-(hz-sr))/(sr*2);x.fillStyle=q<.35?"#ffe9a8":q<.6?"#ffc169":q<.8?"#ff8a4c":"#f2505a";x.fillRect(px,py,1,1)}
-var tones=["#3a1c63","#6a2a7e","#a63f80","#e2605f","#ff9a5a"];
-var n=3+Math.floor(r()*3);
-for(i=0;i<n;i++){var cx=r()*W,cy=H*(.18+r()*.5),kk=3+Math.floor(r()*3),cs=[];
-for(var j=0;j<kk;j++)cs.push([cx+(r()-.5)*W*.26,cy+(r()-.5)*H*.05,H*(.05+r()*.06)]);
-var x0=Math.max(0,Math.floor(cx-W*.35)),x1=Math.min(W,Math.ceil(cx+W*.35));
-for(px=x0;px<x1;px++)for(py=0;py<hz;py++){
-if(inside(px,py,cs)){var ny=(py-cs[0][1])/(H*.09);var v=.55+ny*.45+(B[py&3][px&3]/16-.5)*.45+(cy/H)*.3;var ti=Math.max(0,Math.min(4,Math.floor(v*5)));x.fillStyle=tones[ti];x.fillRect(px,py,1,1)}}}
+var hl=document.createElement("canvas");hl.width=W;hl.height=H;var y2=hl.getContext("2d");
 var hills=[["#34124d",.06,.9],["#1c0a33",.09,1.5],["#0e0620",.12,2.3]];
 for(var h=0;h<3;h++){var ph=r()*6,ph2=r()*6,amp=H*hills[h][1],fr=hills[h][2];
 for(px=0;px<W;px++){var hy=hz+Math.floor(H*.03*h)-Math.floor(amp*(.5+.3*Math.sin(px/W*6.28*fr+ph)+.2*Math.sin(px/W*6.28*fr*2.7+ph2)))+Math.floor(amp*.6);
-if(hy<hz-amp)hy=Math.floor(hz-amp);x.fillStyle=hills[h][0];x.fillRect(px,hy,1,H-hy)}}
+if(hy<hz-amp)hy=Math.floor(hz-amp);y2.fillStyle=hills[h][0];y2.fillRect(px,hy,1,H-hy)}}
+var cl=[],n=5+Math.floor(r()*3);
+for(i=0;i<n;i++){var cy=H*(.1+r()*.5),kk=3+Math.floor(r()*3),cs=[],cw=W*(.1+r()*.12);
+for(var j=0;j<kk;j++)cs.push([(j-(kk-1)/2)*cw/kk*1.5+(r()-.5)*4,(r()-.5)*H*.04,H*(.045+r()*.05)]);
+cl.push({x:r()*(W+W*.6),y:cy,v:1.6+r()*2.6,cs:cs,w:cw*1.2})}
+c._s={base:base,hl:hl,cl:cl,W:W,H:H,x:c.getContext("2d"),vis:true,t:0}
 }
-function inside(px,py,cs){for(var j=0;j<cs.length;j++){var dx=(px-cs[j][0])/cs[j][2],dy=(py-cs[j][1])/(cs[j][2]*.7);if(dx*dx+dy*dy<1)return true}return false}
-function skies(){document.querySelectorAll("canvas.sky").forEach(sky)}
+function draw(c){var k=c._s,x=k.x,W=k.W,H=k.H,M=W*.5;x.drawImage(k.base,0,0);
+k.cl.forEach(function(o){var ox=((o.x+o.v*k.t)%(W+2*M))-M,x0=Math.floor(ox-o.w),x1=Math.ceil(ox+o.w);if(x1<0||x0>W)return;
+var cs=o.cs.map(function(b){return[ox+b[0],o.y+b[1],b[2]]});
+for(var px=Math.max(0,x0);px<Math.min(W,x1);px++)for(var py=Math.floor(o.y-H*.12);py<o.y+H*.12;py++){
+if(inside(px,py,cs)){var top=cs[0][1]-cs[0][2]*.6,v=(py-top)/(cs[0][2]*1.3)*.7+(o.y/H)*.5+(B[py&3][px&3]/16-.5)*.35;
+x.fillStyle=CT[Math.max(0,Math.min(4,Math.floor(v*5)))];x.fillRect(px,py,1,1)}}});
+x.drawImage(k.hl,0,0)}
+var skyList=[],sio=new IntersectionObserver(function(e){e.forEach(function(q){if(q.target._s)q.target._s.vis=q.isIntersecting})});
+function skies(){skyList=[].slice.call(document.querySelectorAll("canvas.sky"));skyList.forEach(function(c){mk(c);draw(c);sio.observe(c)})}
+if(!rm)setInterval(function(){skyList.forEach(function(c){var k=c._s;if(k&&k.vis){k.t+=.14;draw(c)}})},140);
 var rt;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){skies();fxsize()},250)});
 skies();window.addEventListener("load",skies);
 
@@ -46,7 +56,7 @@ var by=FH*.58;
 for(var i=0;i<P.length;i++){var p=P[i];if(!rm)p.u=(p.u+p.s*.0045*(1+.6*Math.sin(t*.4+p.w)))%1;
 var u=p.u,x=u*(FW+160)-80,wave=Math.sin(u*7+t*.55)*FH*.1+Math.sin(u*3.1-t*.3)*FH*.06,y=by+wave+p.o*(.35+.65*Math.sin(u*Math.PI));
 var ang=Math.cos(u*7+t*.55)*.55+Math.sin(p.w+t)*.25;
-var fade=Math.sin(u*Math.PI);fc.strokeStyle=p.h?"rgba(180,205,255,"+p.a*fade+")":"rgba(240,246,255,"+p.a*fade*.85+")";fc.lineWidth=2;fc.beginPath();fc.moveTo(x,y);fc.lineTo(x+Math.cos(ang)*p.l,y+Math.sin(ang)*p.l);fc.stroke()}
+var fade=Math.sin(u*Math.PI)*((x<FW*.4&&y>FH*.4)?.18:1);fc.strokeStyle=p.h?"rgba(180,205,255,"+p.a*fade+")":"rgba(240,246,255,"+p.a*fade*.85+")";fc.lineWidth=2;fc.beginPath();fc.moveTo(x,y);fc.lineTo(x+Math.cos(ang)*p.l,y+Math.sin(ang)*p.l);fc.stroke()}
 }
 function loop(ts){if(vis)frame(ts);requestAnimationFrame(loop)}
 if(rm)frame(2000);else requestAnimationFrame(loop);
