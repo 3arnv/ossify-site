@@ -28,17 +28,17 @@ var hills=[["#34124d",.06,.9],["#1c0a33",.09,1.5],["#0e0620",.12,2.3]];
 for(var h=0;h<3;h++){var ph=r()*6,ph2=r()*6,amp=H*hills[h][1],fr=hills[h][2];
 for(px=0;px<W;px++){var hy=hz+Math.floor(H*.03*h)-Math.floor(amp*(.5+.3*Math.sin(px/W*6.28*fr+ph)+.2*Math.sin(px/W*6.28*fr*2.7+ph2)))+Math.floor(amp*.6);
 if(hy<hz-amp)hy=Math.floor(hz-amp);y2.fillStyle=hills[h][0];y2.fillRect(px,hy,1,H-hy)}}
-var cl=[],n=5+Math.floor(r()*3);
-for(i=0;i<n;i++){var cy=H*(.1+r()*.5),kk=3+Math.floor(r()*3),cs=[],cw=W*(.1+r()*.12);
-for(var j=0;j<kk;j++)cs.push([(j-(kk-1)/2)*cw/kk*1.5+(r()-.5)*4,(r()-.5)*H*.04,H*(.045+r()*.05)]);
+var cl=[],n=6+Math.floor(r()*3),ref=Math.min(H,W*.42);
+for(i=0;i<n;i++){var cy=Math.min(H*.3,ref*.5)*(.15+r()*1.05)+H*.03,kk=3+Math.floor(r()*3),cs=[],cw=W*(.1+r()*.12);
+for(var j=0;j<kk;j++)cs.push([(j-(kk-1)/2)*cw/kk*1.5+(r()-.5)*4,(r()-.5)*ref*.05,ref*(.07+r()*.07)]);
 cl.push({x:r()*(W+W*.6),y:cy,v:1.6+r()*2.6,cs:cs,w:cw*1.2})}
 c._s={base:base,hl:hl,cl:cl,W:W,H:H,x:c.getContext("2d"),vis:true,t:0}
 }
 function draw(c){var k=c._s,x=k.x,W=k.W,H=k.H,M=W*.5;x.drawImage(k.base,0,0);
 k.cl.forEach(function(o){var ox=((o.x+o.v*k.t)%(W+2*M))-M,x0=Math.floor(ox-o.w),x1=Math.ceil(ox+o.w);if(x1<0||x0>W)return;
 var cs=o.cs.map(function(b){return[ox+b[0],o.y+b[1],b[2]]});
-for(var px=Math.max(0,x0);px<Math.min(W,x1);px++)for(var py=Math.floor(o.y-H*.12);py<o.y+H*.12;py++){
-if(inside(px,py,cs)){var top=cs[0][1]-cs[0][2]*.6,v=(py-top)/(cs[0][2]*1.3)*.7+(o.y/H)*.5+(B[py&3][px&3]/16-.5)*.35;
+for(var px=Math.max(0,x0);px<Math.min(W,x1);px++)for(var py=Math.floor(o.y-ref*.2);py<o.y+ref*.2;py++){
+if(inside(px,py,cs)){var top=cs[0][1]-cs[0][2]*.6,v=(py-top)/(cs[0][2]*1.3)*.7+Math.min(1,o.y/(H*.4))*.35+(B[py&3][px&3]/16-.5)*.35;
 x.fillStyle=CT[Math.max(0,Math.min(4,Math.floor(v*5)))];x.fillRect(px,py,1,1)}}});
 x.drawImage(k.hl,0,0)}
 var skyList=[],sio=new IntersectionObserver(function(e){e.forEach(function(q){if(q.target._s)q.target._s.vis=q.isIntersecting})});
