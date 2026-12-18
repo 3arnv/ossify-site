@@ -32,9 +32,9 @@ var inn=c.parentElement.querySelector(".in"),pt=(inn?parseFloat(getComputedStyle
 for(i=0;i<n;i++){var cy=3+r()*Math.max(3,pt-12),kk=3+Math.floor(r()*3),cs=[],cw=W*(.1+r()*.12);
 for(var j=0;j<kk;j++)cs.push([(j-(kk-1)/2)*cw/kk*1.5+(r()-.5)*4,(r()-.5)*ref*.05,ref*(.07+r()*.07)]);
 cl.push({x:r()*(W+W*.6),y:cy,v:1.6+r()*2.6,cs:cs,w:cw*1.2})}
-c._s={base:base,hl:hl,cl:cl,W:W,H:H,x:c.getContext("2d"),vis:true,t:0}
+c._s={ref:ref,base:base,hl:hl,cl:cl,W:W,H:H,x:c.getContext("2d"),vis:true,t:0}
 }
-function draw(c){var k=c._s,x=k.x,W=k.W,H=k.H,M=W*.5;x.drawImage(k.base,0,0);
+function draw(c){var k=c._s,x=k.x,W=k.W,H=k.H,M=W*.5,ref=k.ref;x.drawImage(k.base,0,0);
 k.cl.forEach(function(o){var ox=((o.x+o.v*k.t)%(W+2*M))-M,x0=Math.floor(ox-o.w),x1=Math.ceil(ox+o.w);if(x1<0||x0>W)return;
 var cs=o.cs.map(function(b){return[ox+b[0],o.y+b[1],b[2]]});
 for(var px=Math.max(0,x0);px<Math.min(W,x1);px++)for(var py=Math.floor(o.y-ref*.2);py<o.y+ref*.2;py++){
