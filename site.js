@@ -56,7 +56,7 @@ var by=FH*.58;
 for(var i=0;i<P.length;i++){var p=P[i];if(!rm)p.u=(p.u+p.s*.0045*(1+.6*Math.sin(t*.4+p.w)))%1;
 var u=p.u,x=u*(FW+160)-80,wave=Math.sin(u*7+t*.55)*FH*.1+Math.sin(u*3.1-t*.3)*FH*.06,y=by+wave+p.o*(.35+.65*Math.sin(u*Math.PI));
 var ang=Math.cos(u*7+t*.55)*.55+Math.sin(p.w+t)*.25;
-var fade=Math.sin(u*Math.PI)*((x<FW*.4&&y>FH*.4)?.18:1);fc.strokeStyle=p.h?"rgba(180,205,255,"+p.a*fade+")":"rgba(240,246,255,"+p.a*fade*.85+")";fc.lineWidth=2;fc.beginPath();fc.moveTo(x,y);fc.lineTo(x+Math.cos(ang)*p.l,y+Math.sin(ang)*p.l);fc.stroke()}
+var fade=Math.sin(u*Math.PI)*(((x<FW*.4||FW<700)&&y>FH*.4)?.18:1);fc.strokeStyle=p.h?"rgba(180,205,255,"+p.a*fade+")":"rgba(240,246,255,"+p.a*fade*.85+")";fc.lineWidth=2;fc.beginPath();fc.moveTo(x,y);fc.lineTo(x+Math.cos(ang)*p.l,y+Math.sin(ang)*p.l);fc.stroke()}
 }
 function loop(ts){if(vis)frame(ts);requestAnimationFrame(loop)}
 if(rm)frame(2000);else requestAnimationFrame(loop);
