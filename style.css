@@ -221,3 +221,5 @@ summary::after{font:400 1.5rem/1 var(--sans)}
 @media(max-width:900px){.frame .in{padding:60px 14px 14px}.hero{min-height:0}.logo{font-size:22px}.logo .mark{width:20px;height:16px}.nav{gap:12px;height:54px}}
 .frame .in{padding:190px 52px 52px}@media(max-width:900px){.frame .in{padding:90px 14px 14px}}
 @media(max-width:900px){.box .in{padding-top:80px!important}}
+
+.nav{padding:0 9px;gap:0}
