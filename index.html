@@ -118,31 +118,57 @@
 <h2 style="max-width:760px">A proxy in front of your AI provider.</h2>
 <p class="lead">Ossify speaks the OpenAI chat-completions format, so you change one base URL. Every call tries the cheapest tier that is sure enough.</p>
 <div class="iso">
-<svg viewBox="0 0 1200 470" fill="none" font-family="Open Sans,sans-serif">
-<defs><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a78ff"/><stop offset="1" stop-color="#1f4fd0"/></linearGradient>
-<linearGradient id="gp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2751"/><stop offset="1" stop-color="#1a1733"/></linearGradient></defs>
-<g stroke="rgba(247,240,228,.07)"><path d="M600 440L100 250M600 440L1100 250M600 60L100 250M600 60L1100 250" /></g>
+<svg class="arch" viewBox="0 0 1200 440" fill="none" font-family="Open Sans,sans-serif" role="img" aria-label="Your app calls Ossify. Ossify answers with code rules, then a small model, and sends only unsure calls to your AI provider.">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1626"/><stop offset="1" stop-color="#0a101c"/></linearGradient>
+</defs>
+<rect x="300" y="30" width="600" height="350" rx="26" fill="url(#pg)" stroke="rgba(247,240,228,.14)"/>
+<text x="332" y="64" fill="#7d889a" font-size="12" font-weight="600" letter-spacing="1.6">OSSIFY PROXY</text>
+<text x="868" y="64" fill="#7d889a" font-size="12" text-anchor="end">runs on your machine</text>
+<g font-size="13">
+<rect x="40" y="165" width="210" height="100" rx="16" fill="#0e141e" stroke="rgba(247,240,228,.16)"/>
+<text x="64" y="205" fill="#f9fafc" font-size="18" font-weight="600">Your app</text>
+<text x="64" y="230" fill="#7d889a">base_url = 127.0.0.1:8787/v1</text>
+<rect x="950" y="124" width="210" height="84" rx="16" fill="#0e141e" stroke="rgba(122,214,154,.4)"/>
+<text x="974" y="158" fill="#f9fafc" font-size="17" font-weight="600">Answered locally</text>
+<text x="974" y="182" fill="#7d889a">no tokens, no network</text>
+<rect x="950" y="271" width="210" height="84" rx="16" fill="#0e141e" stroke="rgba(160,140,255,.45)"/>
+<text x="974" y="305" fill="#f9fafc" font-size="17" font-weight="600">Your AI provider</text>
+<text x="974" y="329" fill="#7d889a">only the leftover calls</text>
+</g>
 <g>
-<path d="M600 330L850 240V268L600 358L350 268V240Z" fill="#141c2b" stroke="#2a3548"/><path d="M350 240L600 150L850 240L600 330Z" fill="url(#gp)" stroke="#433a80"/>
-<path d="M600 262L760 204V224L600 282L440 224V204Z" fill="#141c2b" stroke="#2a3548"/><path d="M440 204L600 146L760 204L600 262Z" fill="url(#gb)" stroke="#6f9bff"/>
-<path d="M600 190L690 157V171L600 204L510 171V157Z" fill="#141c2b" stroke="#2a3548"/><path d="M510 157L600 124L690 157L600 190Z" fill="#2a1c14" stroke="#fab387"/>
-<g stroke="#fab387" stroke-width="2" stroke-linecap="round"><path d="M600 144V170M587 157H613M591 148L609 166M609 148L591 166"/></g>
+<rect x="330" y="80" width="540" height="74" rx="16" fill="#171210" stroke="rgba(250,179,135,.5)"/>
+<circle cx="368" cy="117" r="15" fill="#2a1c14" stroke="#fab387"/><text x="368" y="122" fill="#fab387" font-size="14" font-weight="700" text-anchor="middle">1</text>
+<text x="398" y="112" fill="#f9fafc" font-size="17" font-weight="600">Code rules</text><text x="398" y="134" fill="#9aa5b8" font-size="13">Phrases that almost always mean one label</text>
+<text x="848" y="123" fill="#fab387" font-size="14" font-weight="600" text-anchor="end">about 1 ms, free</text>
+<rect x="330" y="178" width="540" height="74" rx="16" fill="#0d1428" stroke="rgba(111,155,255,.55)"/>
+<circle cx="368" cy="215" r="15" fill="#13204a" stroke="#6f9bff"/><text x="368" y="220" fill="#8fb0ff" font-size="14" font-weight="700" text-anchor="middle">2</text>
+<text x="398" y="210" fill="#f9fafc" font-size="17" font-weight="600">Small model</text><text x="398" y="232" fill="#9aa5b8" font-size="13">Open model tuned on your examples</text>
+<text x="848" y="221" fill="#8fb0ff" font-size="14" font-weight="600" text-anchor="end">about 26 ms, free</text>
+<rect x="330" y="276" width="540" height="74" rx="16" fill="#120f24" stroke="rgba(160,140,255,.55)"/>
+<circle cx="368" cy="313" r="15" fill="#241d4a" stroke="#a08cff"/><text x="368" y="318" fill="#b9acff" font-size="14" font-weight="700" text-anchor="middle">3</text>
+<text x="398" y="308" fill="#f9fafc" font-size="17" font-weight="600">Big AI, with spot-checks</text><text x="398" y="330" fill="#9aa5b8" font-size="13">Anything unsure, plus spot-checks</text>
+<text x="848" y="319" fill="#b9acff" font-size="14" font-weight="600" text-anchor="end">your normal price</text>
 </g>
-<g font-size="15" fill="#c1cbd9">
-<rect x="48" y="60" width="240" height="64" rx="14" fill="#0e141e" stroke="rgba(247,240,228,.14)"/><text x="72" y="88" fill="#f9fafc" font-weight="600">Your app</text><text x="72" y="108" fill="#7d889a" font-size="13">base_url = 127.0.0.1:8787/v1</text>
-<rect x="912" y="60" width="240" height="64" rx="14" fill="#0e141e" stroke="rgba(247,240,228,.14)"/><text x="936" y="88" fill="#f9fafc" font-weight="600">Answered locally</text><text x="936" y="108" fill="#7d889a" font-size="13">no tokens, no network</text>
-<rect x="912" y="340" width="240" height="64" rx="14" fill="#0e141e" stroke="rgba(247,240,228,.14)"/><text x="936" y="368" fill="#f9fafc" font-weight="600">Your AI provider</text><text x="936" y="388" fill="#7d889a" font-size="13">only the leftover calls</text>
-<text x="108" y="168" fill="#fab387" font-weight="600" font-size="14">1 &middot; Cache + code rules</text>
-<text x="88" y="262" fill="#6f9bff" font-weight="600" font-size="14">2 &middot; Small model + closeness guard</text>
-<text x="104" y="356" fill="#a08cff" font-weight="600" font-size="14">3 &middot; Spot-check + auto switch-off</text>
+<g fill="#7d889a" font-size="11.5" text-anchor="middle"><text x="600" y="171">not sure</text><text x="600" y="269">not sure</text></g>
+<g stroke-width="1.6" stroke-linecap="round">
+<path d="M600 154V160M600 183V176" stroke="none"/>
+<path d="M600 175V178" stroke="#7d889a" marker-end="url(#ar)"/>
+<path d="M600 273V276" stroke="#7d889a" marker-end="url(#ar)"/>
+<path id="p0" d="M250 215C282 215 290 117 328 117" stroke="#f9fafc" stroke-dasharray="5 6" marker-end="url(#ar)"><animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.4s" repeatCount="indefinite"/></path>
+<path id="p1" d="M870 117C910 117 912 166 948 166" stroke="#7ad69a" stroke-dasharray="5 6" marker-end="url(#ar)"><animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.4s" repeatCount="indefinite"/></path>
+<path id="p2" d="M870 215C910 215 912 166 948 166" stroke="#7ad69a" stroke-dasharray="5 6" marker-end="url(#ar)"><animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.4s" repeatCount="indefinite"/></path>
+<path id="p3" d="M870 313H948" stroke="#a08cff" stroke-dasharray="5 6" marker-end="url(#ar)"><animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.4s" repeatCount="indefinite"/></path>
+<path id="p4" d="M1055 355V408H600V384" stroke="#7d889a" stroke-dasharray="3 6" marker-end="url(#ar)"/>
 </g>
-<g stroke-width="2" stroke-dasharray="6 6" fill="none">
-<path d="M288 92C400 92 480 110 560 134" stroke="#f9fafc"><animate attributeName="stroke-dashoffset" from="24" to="0" dur="1.2s" repeatCount="indefinite"/></path>
-<path d="M640 134C760 100 820 92 912 92" stroke="#7ad69a"><animate attributeName="stroke-dashoffset" from="24" to="0" dur="1.2s" repeatCount="indefinite"/></path>
-<path d="M700 300C800 330 840 360 912 372" stroke="#fab387"><animate attributeName="stroke-dashoffset" from="24" to="0" dur="1.2s" repeatCount="indefinite"/></path>
-</g>
-<text x="600" y="440" text-anchor="middle" fill="#7d889a" font-size="13">Calls the big AI answers are logged, and the rules and model retrain on them in the background.</text>
+<g><circle r="4" fill="#f9fafc"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#p0"/></animateMotion></circle>
+<circle r="4" fill="#7ad69a"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+<circle r="4" fill="#7ad69a"><animateMotion dur="2.4s" begin=".6s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
+<circle r="4" fill="#a08cff"><animateMotion dur="1.6s" begin=".3s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle></g>
+<text x="827" y="430" fill="#7d889a" font-size="12.5" text-anchor="middle">Calls the big AI answers are logged. The rules and model retrain on them in the background.</text>
 </svg>
+<ol class="archm"><li><b>1 &middot; Code rules</b><span>Phrases that almost always mean one label. About 1 ms, free.</span></li><li><b>2 &middot; Small model</b><span>Open model tuned on your examples, with a confidence cut-off. About 26 ms, free.</span></li><li><b>3 &middot; Big AI, with spot-checks</b><span>Anything unsure goes to your AI provider. Every 20th local answer is compared. Answers are logged and the rules and model retrain on them.</span></li></ol>
 </div>
 <div class="three">
 <div class="cd"><span class="k">TODAY</span><h3>Run it yourself</h3><p>One file on your own machine. Point your app at it. Scan and build never send your messages anywhere.</p></div>
