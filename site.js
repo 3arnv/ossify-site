@@ -8,7 +8,7 @@ document.querySelectorAll(".rv").forEach(function(n){io.observe(n)});
 function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 var B=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
 var P9=["#0f0a2a","#21104a","#3d1766","#6a2478","#a3347a","#d9505f","#ff7a4a","#ffa857","#ffd08a"];
-var CT=["#4a2378","#6a2a7e","#a63f80","#d9505f","#ff8a58"];
+var CT=["#7a3a9c","#a8449c","#dd5f84","#ff8a62","#ffbb7a"];
 function inside(px,py,cs){for(var j=0;j<cs.length;j++){var dx=(px-cs[j][0])/cs[j][2],dy=(py-cs[j][1])/(cs[j][2]*.62);if(dx*dx+dy*dy<1)return true}return false}
 function mk(c){
 var r=rng((+c.dataset.seed||1)*977),S=6;
