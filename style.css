@@ -223,3 +223,8 @@ summary::after{font:400 1.5rem/1 var(--sans)}
 @media(max-width:900px){.box .in{padding-top:80px!important}}
 
 .nav{padding:0 9px;gap:0}
+
+.iso{padding:34px 28px 26px}
+.iso .arch{width:100%;height:auto;display:block}
+.archm{display:none;list-style:none;margin:0;padding:0}
+@media(max-width:900px){.iso{padding:18px}.iso .arch{display:none}.archm{display:grid;gap:12px}.archm li{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:16px}.archm b{display:block;font:600 16px/1.3 var(--sans);color:var(--hi);margin-bottom:4px}.archm span{font:400 14px/1.55 var(--sans);color:var(--mut)}}
