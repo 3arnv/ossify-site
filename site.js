@@ -11,18 +11,26 @@ function sky(c){
 var seed=+c.dataset.seed||1,r=rng(seed*977),S=7;
 var W=Math.max(40,Math.ceil(c.clientWidth/S)),H=Math.max(40,Math.ceil(c.clientHeight/S));
 c.width=W;c.height=H;var x=c.getContext("2d");
-for(var y=0;y<H;y++){var t=y/H;x.fillStyle="rgb("+Math.round(9+t*10)+","+Math.round(17+t*22)+","+Math.round(34+t*34)+")";x.fillRect(0,y,W,1)}
-for(var i=0;i<W*H*.012;i++){x.fillStyle=r()<.2?"#cfd8ee":"#5d739b";x.fillRect(Math.floor(r()*W),Math.floor(r()*H*.8),1,1)}
-for(i=0;i<5;i++){var sx=Math.floor(r()*W),sy=Math.floor(r()*H*.5);x.fillStyle="#e8eefc";x.fillRect(sx,sy,1,1);x.fillRect(sx-1,sy,1,1);x.fillRect(sx+1,sy,1,1);x.fillRect(sx,sy-1,1,1);x.fillRect(sx,sy+1,1,1)}
-var tones=["#1c3358","#2c4b7c","#41659f","#5f85c0","#8aaad8"];
-var n=3+Math.floor(r()*2);
-for(i=0;i<n;i++){var cx=r()*W,cy=H*(.55+r()*.4),k=3+Math.floor(r()*3),cs=[];
-for(var j=0;j<k;j++)cs.push([cx+(r()-.5)*W*.3,cy+(r()-.5)*H*.12,H*(.11+r()*.12)]);
-var x0=Math.max(0,Math.floor(cx-W*.4)),x1=Math.min(W,Math.ceil(cx+W*.4));
-for(var px=x0;px<x1;px++)for(var py=0;py<H;py++){
-if(inside(px,py,cs)){var ny=(py-cs[0][1])/(H*.16);var v=.6-ny*.4+(B[py&3][px&3]/16-.5)*.5;var ti=Math.max(0,Math.min(4,Math.floor(v*5)));x.fillStyle=tones[ti];x.fillRect(px,py,1,1)}}}
-if(seed%2){var mx=Math.floor(W*(.65+r()*.25)),my=Math.floor(H*(.1+r()*.2)),mr=Math.max(5,Math.floor(H*.07));
-for(px=mx-mr;px<=mx+mr;px++)for(py=my-mr;py<=my+mr;py++){var a=(px-mx)*(px-mx)+(py-my)*(py-my)<=mr*mr,b=(px-mx-mr*.45)*(px-mx-mr*.45)+(py-my+mr*.15)*(py-my+mr*.15)<=mr*mr*.8;if(a&&!b){x.fillStyle="#f3ead7";x.fillRect(px,py,1,1)}}}
+var P=["#0f0a2a","#21104a","#3d1766","#6a2478","#a3347a","#d9505f","#ff7a4a","#ffa857","#ffd08a"];
+var hz=Math.floor(H*.8),i,px,py;
+for(py=0;py<H;py++){var t=Math.min(1,py/hz)*(P.length-1.001);
+for(px=0;px<W;px++){var f=t-Math.floor(t),k=Math.floor(t)+(f>B[py&3][px&3]/16?1:0);x.fillStyle=P[Math.min(P.length-1,k)];x.fillRect(px,py,1,1)}}
+for(i=0;i<W*H*.006;i++){var sy=Math.floor(r()*H*.42);if(r()<.7){x.fillStyle=r()<.25?"#ffe6f2":"#9b7fd0";x.fillRect(Math.floor(r()*W),sy,1,1)}}
+var sx=Math.floor(W*(.2+r()*.6)),sr=Math.max(7,Math.floor(H*.17));
+for(px=sx-sr;px<=sx+sr;px++)for(py=hz-sr;py<=hz+sr*.9;py++){var dx=px-sx,dy=py-hz;if(dx*dx+dy*dy>sr*sr)continue;
+if(dy>0&&((dy*1.0)%(Math.max(3,sr*.34))>Math.max(1,sr*.34*(1-dy/sr*.9))))continue;
+var q=(py-(hz-sr))/(sr*2);x.fillStyle=q<.35?"#ffe9a8":q<.6?"#ffc169":q<.8?"#ff8a4c":"#f2505a";x.fillRect(px,py,1,1)}
+var tones=["#3a1c63","#6a2a7e","#a63f80","#e2605f","#ff9a5a"];
+var n=3+Math.floor(r()*3);
+for(i=0;i<n;i++){var cx=r()*W,cy=H*(.18+r()*.5),kk=3+Math.floor(r()*3),cs=[];
+for(var j=0;j<kk;j++)cs.push([cx+(r()-.5)*W*.26,cy+(r()-.5)*H*.05,H*(.05+r()*.06)]);
+var x0=Math.max(0,Math.floor(cx-W*.35)),x1=Math.min(W,Math.ceil(cx+W*.35));
+for(px=x0;px<x1;px++)for(py=0;py<hz;py++){
+if(inside(px,py,cs)){var ny=(py-cs[0][1])/(H*.09);var v=.55+ny*.45+(B[py&3][px&3]/16-.5)*.45+(cy/H)*.3;var ti=Math.max(0,Math.min(4,Math.floor(v*5)));x.fillStyle=tones[ti];x.fillRect(px,py,1,1)}}}
+var hills=[["#34124d",.06,.9],["#1c0a33",.09,1.5],["#0e0620",.12,2.3]];
+for(var h=0;h<3;h++){var ph=r()*6,ph2=r()*6,amp=H*hills[h][1],fr=hills[h][2];
+for(px=0;px<W;px++){var hy=hz+Math.floor(H*.03*h)-Math.floor(amp*(.5+.3*Math.sin(px/W*6.28*fr+ph)+.2*Math.sin(px/W*6.28*fr*2.7+ph2)))+Math.floor(amp*.6);
+if(hy<hz-amp)hy=Math.floor(hz-amp);x.fillStyle=hills[h][0];x.fillRect(px,hy,1,H-hy)}}
 }
 function inside(px,py,cs){for(var j=0;j<cs.length;j++){var dx=(px-cs[j][0])/cs[j][2],dy=(py-cs[j][1])/(cs[j][2]*.7);if(dx*dx+dy*dy<1)return true}return false}
 function skies(){document.querySelectorAll("canvas.sky").forEach(sky)}
