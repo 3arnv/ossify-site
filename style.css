@@ -253,3 +253,4 @@ summary::after{font:400 1.5rem/1 var(--sans)}
 .tiers .more:hover i{transform:translateX(4px)}
 .tiers .soonc{background:transparent;border-style:dashed;border-color:rgba(247,240,228,.18)}
 @media(max-width:900px){.iso .in{padding:90px 14px 14px}.tiers .cd{min-height:0}}
+.tiers .cd h3{font:500 29px/1.1 var(--disp);letter-spacing:-.04em;color:var(--hi)}
