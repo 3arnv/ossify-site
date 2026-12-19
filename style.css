@@ -258,7 +258,7 @@ summary::after{font:400 1.5rem/1 var(--sans)}
 .band{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);background:#0a1220}
 .band canvas.sky{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
 .band>.in{position:relative;padding:150px 36px 36px}
-.pane{background:rgba(8,12,19,.93);border:1px solid rgba(247,240,228,.1);border-radius:22px;padding:46px 44px 42px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.pane{background:rgba(8,12,19,.985);border:1px solid rgba(247,240,228,.1);border-radius:22px;padding:46px 44px 42px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
 .pane .rv{opacity:1;transform:none}
 .pane table{margin-top:34px}
 .pane .three{margin-top:34px}
