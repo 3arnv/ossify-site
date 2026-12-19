@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tryossify.com/sitemap.xml
