@@ -304,3 +304,5 @@ summary::after{font:400 1.5rem/1 var(--sans)}
 .pricebox b{display:block;font:600 16px/1.2 var(--sans);color:var(--hi);margin-bottom:8px}
 .pricebox span{display:block;font-size:15px;line-height:1.6;color:var(--mut)}
 @media(max-width:900px){.tests,.pricebox{grid-template-columns:1fr}.tst{padding:22px}}
+
+.nav .logo{display:flex;align-items:center;gap:9px;margin-right:26px;text-decoration:none;color:var(--hi);font:500 23px/1 var(--disp);letter-spacing:-.04em}.nav .logo .mark{width:26px;height:30px;flex:none}.nav .logo span{transform:none}@media(max-width:900px){.nav .logo{margin-right:10px;font-size:20px}.nav .logo .mark{width:22px;height:26px}}
