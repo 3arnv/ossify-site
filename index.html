@@ -96,7 +96,50 @@
 <div class="box"><canvas class="sky" data-seed="23"></canvas><div class="in" style="padding-top:120px">
 <div class="card"><div class="lab">Terminal</div><div class="term" id="term"></div></div>
 <div class="note fine" style="margin:14px 4px 0;color:#9fb0c9">Illustrative output with made-up numbers.</div>
-</div></div></div></div></section>
+</div></div></div>
+<div class="eyebrow" style="margin-top:84px">How shadow mode works<span class="hatch"></span></div>
+<h2 style="max-width:760px">Customers see the same answers. You get a report.</h2>
+<p class="lead">Every call still goes to your AI provider and comes back untouched. Ossify watches and keeps score on the side.</p>
+<div class="iso flow"><canvas class="sky" data-seed="29"></canvas><div class="in">
+<svg class="arch" viewBox="0 0 1200 416" fill="none" font-family="Open Sans,sans-serif" role="img" aria-label="Shadow mode. Your app calls Ossify, which passes the call to your AI provider and returns its answer untouched. On the side, Ossify guesses the answer, compares it with the big AI answer, and writes a report. When the report looks good, remove the shadow flag.">
+<defs><marker id="sar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<g fill="#7d889a" font-size="12" font-weight="600" letter-spacing="1.6"><text x="30" y="34">WHAT YOUR CUSTOMER SEES</text><text x="30" y="214">WHAT OSSIFY DOES ON THE SIDE</text></g>
+<g font-size="13">
+<rect x="30" y="52" width="250" height="88" rx="16" fill="#0e141e" stroke="rgba(247,240,228,.16)"/>
+<text x="54" y="88" fill="#f9fafc" font-size="18" font-weight="600">Your app</text><text x="54" y="112" fill="#7d889a">sends the call as usual</text>
+<rect x="385" y="52" width="430" height="88" rx="16" fill="#171210" stroke="rgba(250,179,135,.55)"/>
+<text x="409" y="88" fill="#f9fafc" font-size="18" font-weight="600">Ossify in <tspan fill="#fab387" font-family="JetBrains Mono,monospace" font-size="16">--shadow</tspan> mode</text><text x="409" y="112" fill="#9aa5b8">passes calls and answers through untouched</text>
+<rect x="920" y="52" width="250" height="88" rx="16" fill="#120f24" stroke="rgba(160,140,255,.55)"/>
+<text x="944" y="88" fill="#f9fafc" font-size="18" font-weight="600">Your AI provider</text><text x="944" y="112" fill="#9aa5b8">answers every call</text>
+<rect x="30" y="236" width="260" height="96" rx="16" fill="#171210" stroke="rgba(250,179,135,.5)"/>
+<circle cx="64" cy="270" r="15" fill="#2a1c14" stroke="#fab387"/><text x="64" y="275" fill="#fab387" font-size="14" font-weight="700" text-anchor="middle">1</text>
+<text x="90" y="275" fill="#f9fafc" font-size="17" font-weight="600">Ossify guesses</text><text x="54" y="308" fill="#9aa5b8">code rules, then the small model</text>
+<rect x="420" y="236" width="280" height="96" rx="16" fill="#0d1428" stroke="rgba(111,155,255,.55)"/>
+<circle cx="454" cy="270" r="15" fill="#13204a" stroke="#6f9bff"/><text x="454" y="275" fill="#8fb0ff" font-size="14" font-weight="700" text-anchor="middle">2</text>
+<text x="480" y="275" fill="#f9fafc" font-size="17" font-weight="600">Compares</text><text x="444" y="308" fill="#9aa5b8">its guess vs the big AI answer</text>
+<rect x="830" y="236" width="340" height="96" rx="16" fill="#120f24" stroke="rgba(160,140,255,.55)"/>
+<circle cx="864" cy="270" r="15" fill="#241d4a" stroke="#a08cff"/><text x="864" y="275" fill="#b9acff" font-size="14" font-weight="700" text-anchor="middle">3</text>
+<text x="890" y="275" fill="#f9fafc" font-size="17" font-weight="600">Writes the report</text><text x="854" y="308" fill="#9aa5b8">match rate, dollars saved, every miss</text>
+</g>
+<g stroke-width="2.4" stroke-linecap="round">
+<path d="M282 96H383" stroke="#f9fafc" marker-start="url(#sar)" marker-end="url(#sar)"/>
+<path d="M817 96H918" stroke="#f9fafc" marker-start="url(#sar)" marker-end="url(#sar)"/>
+<path id="s1" d="M430 140C430 196 160 186 160 236" stroke="#fab387" stroke-dasharray="5 6" marker-end="url(#sar)"><animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.4s" repeatCount="indefinite"/></path>
+<path id="s2" d="M1045 140C1045 196 560 186 560 236" stroke="#a08cff" stroke-dasharray="5 6" marker-end="url(#sar)"><animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.4s" repeatCount="indefinite"/></path>
+<path d="M292 284H418" stroke="#7d889a" marker-end="url(#sar)"/>
+<path d="M702 284H828" stroke="#7d889a" marker-end="url(#sar)"/>
+<path d="M1000 334V378H902" stroke="#7d889a" stroke-dasharray="3 6" marker-end="url(#sar)"/>
+</g>
+<g><circle r="4" fill="#fab387"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#s1"/></animateMotion></circle><circle r="4" fill="#b9acff"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite"><mpath href="#s2"/></animateMotion></circle></g>
+<g font-size="12" fill="#aab4c6" text-anchor="middle">
+<rect x="222" y="168" width="148" height="24" rx="12" fill="#0b1220" stroke="rgba(247,240,228,.14)"/><text x="296" y="184">a copy of the call</text>
+<rect x="726" y="168" width="160" height="24" rx="12" fill="#0b1220" stroke="rgba(247,240,228,.14)"/><text x="806" y="184">a copy of the answer</text>
+</g>
+<rect x="300" y="362" width="600" height="32" rx="16" fill="#0b1220" stroke="rgba(250,179,135,.4)"/><text x="600" y="383" fill="#f3d9c4" font-size="14" text-anchor="middle">Happy with the report? Remove <tspan font-family="JetBrains Mono,monospace" fill="#fab387">--shadow</tspan> and local answers go live.</text>
+</svg>
+<ol class="archm"><li><b>1 &middot; Same as today</b><span>Your app calls Ossify. It passes the call to your AI provider and returns the answer untouched.</span></li><li><b>2 &middot; Ossify guesses</b><span>On the side, code rules then the small model say what they would have answered.</span></li><li><b>3 &middot; Compares</b><span>The guess is checked against the big AI answer.</span></li><li><b>4 &middot; Writes the report</b><span>Match rate, dollars saved, and every miss.</span></li><li><b>5 &middot; Go live</b><span>Happy with it? Remove --shadow and local answers go live.</span></li></ol>
+</div></div>
+</div></section>
 
 <section class="sec" id="savings"><div class="wrap rv">
 <div class="eyebrow">Savings<span class="hatch"></span></div>

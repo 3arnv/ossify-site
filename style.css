@@ -264,3 +264,7 @@ summary::after{font:400 1.5rem/1 var(--sans)}
 .pane .three{margin-top:34px}
 .plainbox>div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:6px}
 @media(max-width:900px){.band>.in{padding:90px 12px 12px}.pane{padding:26px 20px}}
+
+.iso canvas.sky{opacity:.34}
+.iso.flow .in{padding-top:70px}
+@media(max-width:900px){.iso.flow .in{padding-top:30px}}
