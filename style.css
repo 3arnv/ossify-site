@@ -321,3 +321,4 @@ summary::after{font:400 1.5rem/1 var(--sans)}
 
 .pill.gh{gap:8px}.pill.gh svg{width:18px;height:18px;fill:currentColor;flex:none}@media(max-width:900px){.pill.gh{padding:0 12px}}
 .getrow{display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0 0;font-size:.95rem}.getrow a{color:var(--peach);text-decoration:none;border-bottom:1px solid rgba(250,179,135,.35)}.getrow a:hover{border-bottom-color:var(--peach)}.getrow code{font-size:.9em}
+.heroqs{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.heroqs .pill{height:40px;padding:0 16px;font-size:14.5px}.heroqs .pill.gh{gap:8px}@media(max-width:560px){.heroqs{gap:8px}.heroqs .pill{padding:0 13px}}
