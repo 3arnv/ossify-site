@@ -322,3 +322,10 @@ summary::after{font:400 1.5rem/1 var(--sans)}
 .mode .fl.tr li:not(:last-child)::after{color:#4c3fb5}
 .mode .more{color:#0b1220;border-top-color:rgba(11,18,32,.14)}
 .mode .more i{color:#d9733a}
+
+.fl.opts li:not(:last-child)::after{display:none}
+.fl.opts li{display:flex;flex-direction:column;align-items:flex-start;gap:0}
+.fl.opts .st{margin-top:auto;padding-top:10px;font:600 11.5px/1 var(--px);letter-spacing:.06em;text-transform:uppercase;font-style:normal;color:#8a6a2f}
+.fl.opts .ob{margin-top:auto;padding-top:10px;font:600 14px var(--sans);color:#d9733a;text-decoration:none}
+.fl.opts .ob:hover{color:#b85a24}
+@media(max-width:900px){.fl.opts li:not(:last-child)::after{display:none}}
