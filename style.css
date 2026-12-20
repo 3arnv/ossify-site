@@ -315,3 +315,6 @@ summary::after{font:400 1.5rem/1 var(--sans)}
 .fl.nx{grid-template-columns:repeat(3,1fr)}
 .fl.nx li:not(:last-child)::after{display:none}
 @media(max-width:900px){.fl.nx{grid-template-columns:1fr}}
+
+.fl.c3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.fl.c3{grid-template-columns:1fr}}
