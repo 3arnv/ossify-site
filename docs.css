@@ -99,3 +99,10 @@
 .qa details:last-child{border-bottom:1px solid var(--line)}
 .qa summary{font:600 15.5px/1.4 var(--sans);letter-spacing:0;padding:15px 18px}
 .qa details p{margin:0;max-width:none;font-weight:400;color:#c9d2de;padding:14px 18px 16px}
+.dlrow{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 14px}
+.dlrow a{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:12px;font:600 15px/1 var(--sans);text-decoration:none;border:1px solid transparent}
+.dlrow a.p{background:var(--peach);color:#0b1220}
+.dlrow a.p:hover{background:#fbc19b}
+.dlrow a.s{background:rgba(247,240,228,.04);border-color:rgba(247,240,228,.22);color:#f7f0e4}
+.dlrow a.s:hover{border-color:var(--violet);color:#fff}
+code.sha{display:block;white-space:normal;overflow-wrap:anywhere;word-break:break-all;margin-top:6px;font-size:.82rem}

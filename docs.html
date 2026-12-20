@@ -35,6 +35,7 @@
 <input id="dq" class="dsearch" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off">
 <div class="g">Start</div>
 <a href="#overview">Overview</a>
+<a href="#install">Download and install</a>
 <a href="#quickstart">Quick start</a>
 <div class="g">Guides</div>
 <a href="#scan">Scan your data</a>
@@ -51,7 +52,7 @@
 <a href="#langs">Languages</a>
 <a href="#limits">Limits</a>
 <p id="dnone" class="dnone" style="display:none">Nothing matches. Try a flag name or a word like "cost".</p>
-<div class="dcta"><b>Want the scan file?</b><span>It is one file you run on your own computer.</span><a href="mailto:hello@tryossify.com?subject=Ossify%20free%20scan">Email us for it</a></div>
+<div class="dcta"><b>Want the scan file?</b><span>It is one file you run on your own computer.</span><a href="download/ossify.pyz" download>Download ossify.pyz</a></div>
 </aside>
 
 <main class="dmain">
@@ -64,7 +65,7 @@
 <a class="path" href="#shadow"><small>Just looking</small><b>Try shadow mode</b><span>Run it next to your real traffic. The big AI still answers every call.</span><i>Shadow mode &rarr;</i></a>
 <a class="path" href="#nodata"><small>No data yet</small><b>Collect it live</b><span>Put Ossify in front of your AI and let it save the calls to learn from.</span><i>Start with no data &rarr;</i></a>
 </div>
-<div class="callout warn"><b>The scan tool is not public yet.</b> Email <a href="mailto:hello@tryossify.com?subject=Ossify%20free%20scan">hello@tryossify.com</a> (or <a href="mailto:arnavarvind4@gmail.com?subject=Ossify%20free%20scan">arnavarvind4@gmail.com</a>) and we will send you <code>ossify.pyz</code>, one file you run on your own computer.</div>
+<div class="callout"><b>Free to download.</b> <code>ossify.pyz</code> is one small file you run on your own computer. <a href="#install">Download and install steps</a></div>
 
 <section id="overview" data-k="Start">
 <h2>Overview</h2>
@@ -75,6 +76,38 @@
 <li><small>Tier 3</small><b>Big AI</b><span>Your normal AI provider, for everything else</span><em>What you pay today</em></li>
 </ol>
 <div class="callout"><b>Good to know.</b> Ossify only handles calls that pick from a list of categories. It does not write replies.</div>
+<a class="nxt" href="#install"><span>Next: Download and install</span><i>&rarr;</i></a>
+</section>
+
+<section id="install" data-k="Start">
+<h2>Download and install</h2>
+<div class="chips"><span>One small file</span><span>Needs Python 3</span><span>Runs on your computer</span></div>
+<p>Ossify is a single file. You do not install it. You download it, put it in a folder with your data, and run it with Python.</p>
+<div class="dlrow"><a class="p" href="download/ossify.pyz" download>Download ossify.pyz</a><a class="s" href="download/sample-tickets.csv" download>Sample data to test with</a></div>
+<p style="font-size:.9rem;opacity:.75">34 KB. SHA-256 checksum: <code class="sha">7508896954d023604f32b9b6a0b8d87837e6d4f174497c31b28e1a9c7a5b91ff</code><span style="display:block;margin-top:8px">The sample file is 600 made-up support messages, so its numbers mean nothing. It is only there to check that everything works.</span></p>
+<ol class="steps">
+<li><h3>Check that you have Python</h3><div class="code" data-lang="terminal"><pre><code>python3 --version</code></pre></div><p>On Windows type <code>py --version</code> instead. Any Python 3 should work. We tested 3.11, 3.12 and 3.13. If you get an error, install Python from python.org. On Windows, tick &ldquo;Add Python to PATH&rdquo; on the first screen.</p></li>
+<li><h3>Make a folder and put both files in it</h3><p>Make a new folder, for example <code>ossify</code>. Put <code>ossify.pyz</code> in it. Put your own CSV in it too, or the sample file to try it first. Then open a terminal in that folder. On Windows, open the folder, click the address bar, type <code>cmd</code> and press Enter. On Mac, right-click the folder and choose &ldquo;New Terminal at Folder&rdquo;.</p></li>
+<li><h3>Install the better model (recommended)</h3><div class="code" data-lang="terminal"><pre><code>pip install torch transformers</code></pre></div><p>This is a large download, about 2 GB, and you only do it once. On Windows use <code>py -m pip install torch transformers</code>. You can skip this step to try Ossify quickly. It then uses a much weaker model, so the numbers look worse than they should.</p></li>
+<li><h3>Run the scan</h3><div class="code" data-lang="terminal"><pre><code>python3 ossify.pyz sample-tickets.csv</code></pre></div><p>On Windows: <code>py ossify.pyz sample-tickets.csv</code>. Use your own file name to scan your own data.</p></li>
+<li><h3>Wait for it to finish</h3><p>The very first run downloads an open model of about 130 MB from Hugging Face. Only the model comes down. None of your data goes up. Then it trains on your examples and prints a summary. With no graphics chip, 10,000 examples take about 10 minutes. The sample file takes a minute or two.</p></li>
+<li><h3>Open your report</h3><p>It saves <code>ossify_report.html</code> and <code>ossify_report.txt</code> in the same folder. They hold only numbers and category names, none of your messages, so you can forward them.</p></li>
+</ol>
+<div class="callout"><b>Your data stays with you.</b> The scan never sends your messages anywhere. The only thing that uses the internet is the one-time model download.</div>
+<h3>Check the file is the real one</h3>
+<p>On Mac or Linux run <code>shasum -a 256 ossify.pyz</code>. On Windows run <code>certutil -hashfile ossify.pyz SHA256</code>. The result should match the number above.</p>
+<h3>If something goes wrong</h3>
+<div class="qa">
+<details><summary>&ldquo;python3 is not recognized&rdquo; on Windows</summary><p>Use <code>py</code> instead of <code>python3</code> in every command.</p></details>
+<details><summary>&ldquo;externally-managed-environment&rdquo; when installing</summary><p>Newer Macs and Linux systems block global installs. Make a private space first, then install into it:</p><div class="code" data-lang="terminal"><pre><code>python3 -m venv ossify-env
+source ossify-env/bin/activate
+pip install torch transformers</code></pre></div><p>On Windows the second line is <code>ossify-env\Scripts\activate</code>. Run the scan from the same terminal.</p></details>
+<details><summary>&ldquo;pip&rdquo; is not found</summary><p>Run it through Python: <code>python3 -m pip install torch transformers</code>.</p></details>
+<details><summary>It says it is using the simple small model</summary><p>The better model libraries are not installed. Do step 3, then run the scan again.</p></details>
+<details><summary>It is slow</summary><p>That is normal without a graphics chip. Try a smaller CSV first, a few thousand rows, to see the report quickly.</p></details>
+<details><summary>The first run cannot download the model</summary><p>Your network is blocking huggingface.co. Try another network, or email <a href="mailto:hello@tryossify.com?subject=Ossify%20install%20help">hello@tryossify.com</a> and we will help.</p></details>
+</div>
+<p style="font-size:.9rem;opacity:.75">We tested this on Linux. Windows and Mac should work the same way. If they do not, tell us and we will fix it.</p>
 <a class="nxt" href="#quickstart"><span>Next: Quick start</span><i>&rarr;</i></a>
 </section>
 
@@ -83,7 +116,7 @@
 <div class="chips"><span>Needs a CSV of past messages and labels</span><span>Runs on your computer</span></div>
 <p>You need a CSV of past messages and the label each one got. A scan takes about 10 minutes for 10,000 examples on a normal laptop.</p>
 <ol class="steps">
-<li><h3>Get the file</h3><p>Email us for <code>ossify.pyz</code> and put it next to your CSV.</p></li>
+<li><h3>Get the file</h3><p><a href="download/ossify.pyz" download>Download <code>ossify.pyz</code></a> and put it next to your CSV. Full steps are in <a href="#install">Download and install</a>.</p></li>
 <li><h3>Install the model libraries</h3><div class="code" data-lang="terminal"><pre><code>pip install torch transformers</code></pre></div><p>Skip this and a much weaker model is used.</p></li>
 <li><h3>Run the scan</h3><div class="code" data-lang="terminal"><pre><code>python3 ossify.pyz tickets.csv</code></pre></div><p>When it finishes, open <code>ossify_report.html</code>. It shows how many of your calls Ossify could handle and what that is worth.</p></li>
 </ol>
