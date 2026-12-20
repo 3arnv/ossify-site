@@ -318,3 +318,5 @@ summary::after{font:400 1.5rem/1 var(--sans)}
 
 .fl.c3{grid-template-columns:repeat(3,1fr)}
 @media(max-width:900px){.fl.c3{grid-template-columns:1fr}}
+
+.pill.gh{gap:8px}.pill.gh svg{width:18px;height:18px;fill:currentColor;flex:none}@media(max-width:900px){.pill.gh{padding:0 12px}}
