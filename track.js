@@ -10,7 +10,7 @@ if(h.indexOf("mailto:")===0){var m=h.slice(7).split("?");var q=/subject=([^&]*)/
 else{n="click/"+pg+"/"+(tx||h)+" -> "+h.slice(0,40)}
 send(n)},true);
 var seen={};
-var ids=["test","start","shadow","results","savings","faq","contact","overview","quickstart","scan","learn","fixes","flags","format","langs","limits","nodata","privacy","save"];
+var ids=["test","start","shadow","results","savings","faq","contact","overview","install","quickstart","scan","learn","fixes","flags","format","langs","limits","nodata","privacy","save"];
 if("IntersectionObserver" in window){
 var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting&&!seen[x.target.id]){seen[x.target.id]=1;send("seen/"+pg+"/"+x.target.id);io.unobserve(x.target)}})},{threshold:0,rootMargin:"-45% 0px -45% 0px"});
 ids.forEach(function(i){var el=document.getElementById(i);if(el)io.observe(el)})}
