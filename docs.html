@@ -38,7 +38,9 @@
 <a href="#install">Download and install</a>
 <a href="#quickstart">Quick start</a>
 <div class="g">Guides</div>
+<a href="#prepare">Get your data ready</a>
 <a href="#scan">Scan your data</a>
+<a href="#connect">Connect your app</a>
 <a href="#nodata">Start with no data</a>
 <a href="#shadow">Shadow mode</a>
 <a href="#fixes">Fix wrong answers</a>
@@ -84,7 +86,7 @@
 <div class="chips"><span>One small file</span><span>Needs Python 3</span><span>Runs on your computer</span></div>
 <p>Ossify is a single file. You do not install it. You download it, put it in a folder with your data, and run it with Python.</p>
 <div class="dlrow"><a class="p" href="download/ossify.pyz" download>Download ossify.pyz</a><a class="s" href="download/sample-tickets.csv" download>Sample data to test with</a><a class="s" href="https://github.com/3arnv/ossify" target="_blank" rel="noopener">View the code on GitHub</a></div>
-<p style="font-size:.9rem;opacity:.75">34 KB. SHA-256 checksum: <code class="sha">7508896954d023604f32b9b6a0b8d87837e6d4f174497c31b28e1a9c7a5b91ff</code><span style="display:block;margin-top:8px">The sample file is 600 made-up support messages, so its numbers mean nothing. It is only there to check that everything works.</span></p>
+<p style="font-size:.9rem;opacity:.75">42 KB. SHA-256 checksum: <code class="sha">fc1179570535eeb901a740ba39075783bc23cbc2af8df8ad75ae724e23c74cfd</code><span style="display:block;margin-top:8px">The sample file is 600 made-up support messages, so its numbers mean nothing. It is only there to check that everything works.</span></p>
 <ol class="steps">
 <li><h3>Check that you have Python</h3><div class="code" data-lang="terminal"><pre><code>python3 --version</code></pre></div><p>On Windows type <code>py --version</code> instead. Any Python 3 should work. We tested 3.11, 3.12 and 3.13. If you get an error, install Python from python.org. On Windows, tick &ldquo;Add Python to PATH&rdquo; on the first screen.</p></li>
 <li><h3>Make a folder and put both files in it</h3><p>Make a new folder, for example <code>ossify</code>. Put <code>ossify.pyz</code> in it. Put your own CSV in it too, or the sample file to try it first. Then open a terminal in that folder. On Windows, open the folder, click the address bar, type <code>cmd</code> and press Enter. On Mac, right-click the folder and choose &ldquo;New Terminal at Folder&rdquo;.</p></li>
@@ -120,6 +122,27 @@ pip install torch transformers</code></pre></div><p>On Windows the second line i
 <li><h3>Install the model libraries</h3><div class="code" data-lang="terminal"><pre><code>pip install torch transformers</code></pre></div><p>Skip this and a much weaker model is used.</p></li>
 <li><h3>Run the scan</h3><div class="code" data-lang="terminal"><pre><code>python3 ossify.pyz tickets.csv</code></pre></div><p>When it finishes, open <code>ossify_report.html</code>. It shows how many of your calls Ossify could handle and what that is worth.</p></li>
 </ol>
+<a class="nxt" href="#prepare"><span>Next: Get your data ready</span><i>&rarr;</i></a>
+</section>
+
+<section id="prepare" data-k="Guide">
+<h2>Get your data ready</h2>
+<div class="chips"><span>Works with most exports</span><span>Runs on your computer</span></div>
+<p>Ossify learns from past messages and the answer your AI gave each one. If your data is not already a CSV with <code>input</code> and <code>output</code> columns, let Ossify turn it into one.</p>
+<div class="code" data-lang="terminal"><pre><code>python3 ossify.pyz prepare my-export.jsonl</code></pre></div>
+<p>It writes <code>tickets.csv</code> and tells you how many examples it found, how many different answers they have, and whether they look like categories Ossify can learn.</p>
+<h3>What it can read</h3>
+<table class="t">
+<thead><tr><th>You have</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Saved OpenAI calls (JSON lines)</td><td><code>{"request": {"messages": [...]}, "response": {...}}</code></td></tr>
+<tr><td>Fine-tuning files</td><td><code>{"messages": [system, user, assistant]}</code></td></tr>
+<tr><td>Simple JSON</td><td><code>{"text": "...", "label": "..."}</code></td></tr>
+<tr><td>A CSV or spreadsheet export</td><td>Any column names: it guesses, or you tell it</td></tr>
+</tbody></table>
+<p>If it cannot tell which columns to use, name them:</p>
+<div class="code" data-lang="terminal"><pre><code>python3 ossify.pyz prepare export.csv --input-col "Ticket Body" --output-col Category</code></pre></div>
+<p>Add <code>--system prompt.txt</code> with the instructions your app sends, if your export does not include them. That matters only when your app has more than one AI task.</p>
 <a class="nxt" href="#scan"><span>Next: Scan your data</span><i>&rarr;</i></a>
 </section>
 
@@ -133,6 +156,7 @@ pip install torch transformers</code></pre></div><p>On Windows the second line i
 <tbody>
 <tr><td><code>input</code></td><td>The message</td><td><code>text</code>, <code>message</code></td></tr>
 <tr><td><code>output</code></td><td>The label it got</td><td><code>label</code>, <code>tag</code>, <code>category</code></td></tr>
+<tr><td><code>system</code> (optional)</td><td>The instructions your app sends</td><td><code>instructions</code></td></tr>
 </tbody></table>
 <h3>What you get</h3>
 <p>Two files: <code>ossify_report.txt</code> and <code>ossify_report.html</code>. They hold only summary numbers and category names, so you can share them.</p>
@@ -149,6 +173,25 @@ pip install torch transformers</code></pre></div><p>On Windows the second line i
 <li><h3>Build after a few hundred calls</h3><div class="code" data-lang="terminal"><pre><code>python3 ossify.pyz build logs.jsonl</code></pre></div></li>
 <li><h3>Start the proxy again</h3><div class="code" data-lang="terminal"><pre><code>python3 ossify.pyz serve</code></pre></div><p>Each system prompt is its own task with its own rules and model. If one task's local answers stop matching, only that task goes back to the big AI.</p></li>
 </ol>
+<a class="nxt" href="#connect"><span>Next: Connect your app</span><i>&rarr;</i></a>
+</section>
+
+<section id="connect" data-k="Guide">
+<h2>Connect your app</h2>
+<div class="chips"><span>One line of code</span><span>Same key, same prompts</span></div>
+<p>Your app keeps its code, prompts and API key. You only change the address it sends AI calls to.</p>
+<h3>Python</h3>
+<div class="code" data-lang="python"><pre><code>from openai import OpenAI
+client = OpenAI(base_url="http://127.0.0.1:8787/v1")</code></pre></div>
+<h3>JavaScript</h3>
+<div class="code" data-lang="javascript"><pre><code>const client = new OpenAI({ baseURL: "http://127.0.0.1:8787/v1" });</code></pre></div>
+<h3>No code change</h3>
+<div class="code" data-lang="terminal"><pre><code>OPENAI_BASE_URL=http://127.0.0.1:8787/v1</code></pre></div>
+<h3>App on another machine</h3>
+<p>If your app runs on a different server or container, start Ossify with <code>--host 0.0.0.0</code> and use that machine's address instead of <code>127.0.0.1</code>. Keep the port inside your private network.</p>
+<div class="code" data-lang="terminal"><pre><code>python3 ossify.pyz serve --host 0.0.0.0</code></pre></div>
+<h3>Check it works</h3>
+<p>Every reply has an <code>X-Ossify-Tier</code> header saying who answered: <code>code</code>, <code>model</code> or <code>llm</code> (the big AI). Streaming, tool calls and JSON-mode requests always go straight to the big AI, so nothing in your app breaks.</p>
 <a class="nxt" href="#shadow"><span>Next: Shadow mode</span><i>&rarr;</i></a>
 </section>
 
@@ -220,6 +263,8 @@ pip install torch transformers</code></pre></div><p>On Windows the second line i
 <tr><td><code>--shrink</code></td><td>Removes filler from system prompts sent to the big AI.</td></tr>
 <tr><td><code>--price-in N<br>--price-out N</code></td><td>Dollars per million tokens, from your provider's price list. The savings counter then uses your real average call cost instead of a guess.</td></tr>
 <tr class="grp"><td colspan="2">Routing</td></tr>
+<tr><td><code>--host 0.0.0.0</code></td><td>Lets apps on other machines reach Ossify. By default only the same machine can. Keep the port inside your private network.</td></tr>
+<tr><td><code>--port N</code></td><td>The port to listen on. Default 8787.</td></tr>
 <tr><td><code>--upstream URL</code></td><td>Where unhandled calls go. Use it to sit in front of OpenRouter or any OpenAI-style service, for example <code>https://openrouter.ai/api/v1</code>.</td></tr>
 </tbody></table>
 </section>
