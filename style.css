@@ -322,3 +322,33 @@ summary::after{font:400 1.5rem/1 var(--sans)}
 .pill.gh{gap:8px}.pill.gh svg{width:18px;height:18px;fill:currentColor;flex:none}@media(max-width:900px){.pill.gh{padding:0 12px}}
 .getrow{display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0 0;font-size:.95rem}.getrow a{color:var(--peach);text-decoration:none;border-bottom:1px solid rgba(250,179,135,.35)}.getrow a:hover{border-bottom-color:var(--peach)}.getrow code{font-size:.9em}
 .heroqs{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.heroqs .pill{height:40px;padding:0 16px;font-size:14.5px}.heroqs .pill.gh{gap:8px}@media(max-width:560px){.heroqs{gap:8px}.heroqs .pill{padding:0 13px}}
+
+.shot{display:block;width:100%;height:auto;border:1px solid rgba(247,240,228,.14);border-radius:16px;background:#070b11;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.calc select{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--hi);padding:14px 40px 14px 16px;border-radius:12px;font:500 1.05rem var(--sans);appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23fab387' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:11px;text-overflow:ellipsis}
+.calc select:focus{outline:2px solid var(--peach)}
+.mode .mh{margin-bottom:12px}
+.mode .mp{margin:0 0 22px;color:var(--cream);font-size:1rem;line-height:1.6;max-width:760px}
+.mode .fl{margin-bottom:20px}
+.mode .fl a{color:var(--peach)}
+.fl b.in-b{display:inline;margin:0;font-size:inherit}
+.fl .nb{font-style:normal;white-space:nowrap}
+.mt.on{border-color:rgba(250,179,135,.5);color:var(--peach);background:rgba(250,179,135,.08)}
+.hosted{margin:20px 0 0;padding:12px 18px;border-radius:14px;background:rgba(8,12,19,.9);border:1px solid rgba(247,240,228,.16);color:var(--mut);font-size:.95rem}
+.hosted a,.faq p a{color:var(--peach)}
+.frame .in{padding:110px 52px 52px}
+.sec{padding-top:110px}
+@media(max-width:900px){.frame .in{padding:60px 12px 12px}.sec{padding-top:76px}.shot{border-radius:12px}}
+@media(max-width:430px){.nav .logo span{display:none}.nav .logo{margin:0 4px 0 4px}.nav .r{gap:6px}.nav .pill{padding:0 11px;font-size:13.5px}.nav .pill.gh{padding:0 10px}}
+.frame .in{padding:76px 52px 52px}
+.frame .shot{max-width:1000px;margin:0 auto}
+.band>.in{padding-top:90px}
+.iso .in{padding-top:90px}
+.pane{padding:38px 40px 34px}
+.pane .three,.pane table{margin-top:26px}
+.pane .cd{padding:22px 24px}.pane .cd h3{font-size:21px}
+.pane h2{font-size:clamp(2.2rem,4.2vw,3.4rem)}
+.pane th,.pane td{padding-top:14px;padding-bottom:14px}
+.sec{padding-top:92px}
+.faq{margin-top:30px}.faq details{padding:18px 0}.faq summary{font-size:21px}
+@media(max-width:900px){.frame .in{padding:44px 10px 10px}.band>.in,.iso .in{padding-top:52px}.box .in{padding-top:56px!important}.band .in[style]{padding-top:52px!important}.sec{padding-top:64px}.pane{padding:22px 16px}.pane .cd{padding:16px 18px}.faq summary{font-size:18.5px}.mode .fl{gap:20px}.mode .fl li{padding:12px 14px}}
+@media(max-width:560px){.pane th:nth-child(2),.pane td:nth-child(2){display:none}.pane th:nth-child(4),.pane td:nth-child(4){display:table-cell}.pane table{overflow:visible}.pane th,.pane td{padding-left:6px;padding-right:6px}.pane th{letter-spacing:.03em;font-size:10.5px}.pane td{font-size:14.5px;line-height:1.45}.pane td.n{font-size:1.15rem;white-space:nowrap}}

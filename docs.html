@@ -4,30 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ossify docs</title>
-<meta name="description" content="How to scan your AI calls, run Ossify in shadow mode, and put it in front of your AI provider.">
+<meta name="description" content="How to scan your AI calls, add Ossify to your app with no server, or run the full version beside it.">
 <meta name="theme-color" content="#070b11">
 <link rel="canonical" href="https://tryossify.com/docs.html">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ossify">
 <meta property="og:title" content="Ossify docs">
-<meta property="og:description" content="How to run the Ossify scan, shadow mode and proxy, with real commands and what each report means.">
+<meta property="og:description" content="How to scan your AI calls, add Ossify to your app with no server, or run the full version beside it.">
 <meta property="og:url" content="https://tryossify.com/docs.html">
 <meta property="og:image" content="https://tryossify.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Ossify docs">
-<meta name="twitter:description" content="How to run the Ossify scan, shadow mode and proxy, with real commands and what each report means.">
+<meta name="twitter:description" content="How to scan your AI calls, add Ossify to your app with no server, or run the full version beside it.">
 <meta name="twitter:image" content="https://tryossify.com/og.png">
 <link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="docs.css">
+<link rel="stylesheet" href="style.css?v=32">
+<link rel="stylesheet" href="docs.css?v=32">
 </head>
 <body class="dp">
 <header class="nav">
 <a class="logo" href="index.html" aria-label="Ossify home"><svg class="mark" viewBox="-40 -46 80 92" aria-hidden="true"><g stroke="#0a0f17" stroke-width="1" stroke-linejoin="round"><polygon points="-38.1,0 -19.1,11 -19.1,33 -38.1,22" fill="#6f5fd6"/><polygon points="38.1,0 19.1,11 19.1,33 38.1,22" fill="#a08cff"/><polygon points="0,-44 19.1,-33 0,-22 -19.1,-33" fill="#fab387"/><polygon points="-19.1,11 0,22 0,44 -19.1,33" fill="#6f5fd6"/><polygon points="19.1,11 0,22 0,44 19.1,33" fill="#a08cff"/><polygon points="0,0 19.1,11 0,22 -19.1,11" fill="#fab387"/><polygon points="-38.1,-22 -19.1,-11 -19.1,11 -38.1,0" fill="#6f5fd6"/><polygon points="0,-22 -19.1,-11 -19.1,11 0,0" fill="#a08cff"/><polygon points="-19.1,-33 0,-22 -19.1,-11 -38.1,-22" fill="#fab387"/><polygon points="0,-22 19.1,-11 19.1,11 0,0" fill="#6f5fd6"/><polygon points="38.1,-22 19.1,-11 19.1,11 38.1,0" fill="#a08cff"/><polygon points="19.1,-33 38.1,-22 19.1,-11 0,-22" fill="#fab387"/></g></svg><span>Ossify</span></a>
-<nav class="r"><a class="pill pe" href="index.html#test">Free scan</a><a class="pill cur" href="docs.html" aria-current="page">Docs</a><a class="pill gh" href="https://github.com/3arnv/ossify" target="_blank" rel="noopener" aria-label="Ossify on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span class="hide-s">GitHub</span></a><a class="pill hide-s" href="#install">Download</a><a class="pill hide-s" href="#quickstart">Quick start</a><a class="pill hide-s" href="index.html#faq">FAQ</a><a class="pill hide-s" href="index.html#contact">Contact</a></nav>
+<nav class="r"><a class="pill pe" href="index.html#test">Free scan</a><a class="pill cur" href="docs.html" aria-current="page">Docs</a><a class="pill gh" href="https://github.com/3arnv/ossify" target="_blank" rel="noopener" aria-label="Ossify on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span class="hide-s">GitHub</span></a><a class="pill" href="#install">Download</a><a class="pill hide-s" href="#quickstart">Quick start</a><a class="pill hide-s" href="index.html#faq">FAQ</a><a class="pill hide-s" href="index.html#contact">Contact</a></nav>
 </header>
 
 <div class="dwrap">
@@ -37,12 +37,15 @@
 <a href="#overview">Overview</a>
 <a href="#install">Download and install</a>
 <a href="#quickstart">Quick start</a>
+<div class="g">Put it in your app</div>
+<a href="#noserver">No server: one code file</a>
+<a href="#connect">Full version</a>
+<a href="#shadow">Shadow mode</a>
+<a href="#server">Run it on a server</a>
 <div class="g">Guides</div>
 <a href="#prepare">Get your data ready</a>
-<a href="#scan">Scan your data</a>
-<a href="#connect">Connect your app</a>
+<a href="#label">Make examples</a>
 <a href="#nodata">Start with no data</a>
-<a href="#shadow">Shadow mode</a>
 <a href="#fixes">Fix wrong answers</a>
 <a href="#learn">Keep learning</a>
 <a href="#save">Save more</a>
@@ -54,265 +57,314 @@
 <a href="#langs">Languages</a>
 <a href="#limits">Limits</a>
 <p id="dnone" class="dnone" style="display:none">Nothing matches. Try a flag name or a word like "cost".</p>
-<div class="dcta"><b>Want the scan file?</b><span>It is one file you run on your own computer.</span><a href="download/ossify.pyz" download>Download ossify.pyz</a></div>
 </aside>
 
 <main class="dmain">
 <p class="crumb">Documentation</p>
 <h1>Ossify docs</h1>
-<p class="lede">Ossify sits in front of your AI provider and answers the repeat calls that pick a category. Plain code goes first, a small model second, and the big AI only sees what is left.</p>
-
+<p class="lede">Ossify answers the repeat AI calls that pick a category. Code rules go first, a small model second, and the big AI only sees what is left.</p>
 <div class="paths">
-<a class="path" href="#quickstart"><small>Have data</small><b>Scan your CSV</b><span>Get a free report: how many of your calls Ossify could take, and what that is worth.</span><i>Quick start &rarr;</i></a>
-<a class="path" href="#shadow"><small>Just looking</small><b>Try shadow mode</b><span>Run it next to your real traffic. The big AI still answers every call.</span><i>Shadow mode &rarr;</i></a>
-<a class="path" href="#nodata"><small>No data yet</small><b>Collect it live</b><span>Put Ossify in front of your AI and let it save the calls to learn from.</span><i>Start with no data &rarr;</i></a>
+<a class="path" href="#install"><small>Start here</small><b>Free scan</b><span>Open it on your laptop, pick a file, and see how many calls it could take.</span><i>Install &rarr;</i></a>
+<a class="path" href="#noserver"><small>No server</small><b>One code file</b><span>Drop it into Supabase, Vercel, Cloudflare or Node. Nothing to host.</span><i>No-server steps &rarr;</i></a>
+<a class="path" href="#connect"><small>Saves the most</small><b>Full version</b><span>Runs beside your app, keeps learning, and has a live dashboard.</span><i>Connect your app &rarr;</i></a>
 </div>
-<div class="callout"><b>Free to download.</b> <code>ossify.pyz</code> is one small file you run on your own computer. <a href="#install">Download and install steps</a></div>
-
 <section id="overview" data-k="Start">
 <h2>Overview</h2>
-<p>Many AI calls are the same job done again and again: label a ticket, route a lead, tag a review. Ossify learns that job from your own examples and answers the sure cases itself.</p>
+<p>Many AI calls are the same job done again and again: label a ticket, route a lead, tag a review. Ossify learns that job from your own past examples and answers the sure ones itself.</p>
 <ol class="tiers">
-<li><small>Tier 1</small><b>Code rules</b><span>Phrases that almost always lead to one label</span><em>Free, about 1 ms</em></li>
-<li><small>Tier 2</small><b>Small model</b><span>An open model fine-tuned on your examples</span><em>Free, about 26 ms</em></li>
-<li><small>Tier 3</small><b>Big AI</b><span>Your normal AI provider, for everything else</span><em>What you pay today</em></li>
+<li><small>Step 1</small><b>Code rules</b><span>Words that almost always lead to one answer</span><em>Free, about 15 ms</em></li>
+<li><small>Step 2</small><b>Small model</b><span>An open model trained on your examples</span><em>Free, about 28 ms</em></li>
+<li><small>Step 3</small><b>Big AI</b><span>Your normal AI provider, for everything else</span><em>What you pay today</em></li>
 </ol>
-<div class="callout"><b>Good to know.</b> Ossify only handles calls that pick from a list of categories. It does not write replies.</div>
+<p>Times are the middle result for the full version on 2 CPU cores with no graphics chip.</p>
+<h3>Two ways to use it in your app</h3>
+<table class="t">
+<thead><tr><th></th><th>No server</th><th>Full version</th></tr></thead>
+<tbody>
+<tr><td>What it is</td><td>One code file inside your app</td><td>A small program beside your app</td></tr>
+<tr><td>Needs a server</td><td>No</td><td>Yes, any machine with Python</td></tr>
+<tr><td>Calls it handled in our tests</td><td>38 to 81%</td><td>79 to 98%</td></tr>
+<tr><td>Keeps learning by itself</td><td>No, you export a new file</td><td>Yes, with <code>--learn</code></td></tr>
+<tr><td>Goes back to the big AI by itself if it slips</td><td>No, you watch the mismatches</td><td>Yes</td></tr>
+<tr><td>Dashboard</td><td>No</td><td>Yes</td></tr>
+</tbody></table>
+<p>Both can be tried in shadow mode, where the big AI still answers everything. You can start with one and move to the other later. They use the same examples.</p>
+<div class="callout"><b>Good to know.</b> Ossify only handles calls that pick one answer from a fixed set. It does not write replies.</div>
 <a class="nxt" href="#install"><span>Next: Download and install</span><i>&rarr;</i></a>
 </section>
-
 <section id="install" data-k="Start">
 <h2>Download and install</h2>
-<div class="chips"><span>One small file</span><span>Needs Python 3</span><span>Runs on your computer</span></div>
-<p>Ossify is a single file. You do not install it. You download it, put it in a folder with your data, and run it with Python.</p>
-<div class="dlrow"><a class="p" href="download/ossify.pyz" download>Download ossify.pyz</a><a class="s" href="download/sample-tickets.csv" download>Sample data to test with</a><a class="s" href="https://github.com/3arnv/ossify" target="_blank" rel="noopener">View the code on GitHub</a></div>
-<p style="font-size:.9rem;opacity:.75">42 KB. SHA-256 checksum: <code class="sha">fc1179570535eeb901a740ba39075783bc23cbc2af8df8ad75ae724e23c74cfd</code><span style="display:block;margin-top:8px">The sample file is 600 made-up support messages, so its numbers mean nothing. It is only there to check that everything works.</span></p>
+<div class="chips"><span>One small file</span><span>Needs Python 3.9 or newer</span><span>Runs on your computer</span></div>
+<div class="dlrow"><a class="p" href="download/ossify.pyz" download>Download ossify.pyz</a><a class="s" href="download/sample-tickets.csv" download>Sample data</a></div>
 <ol class="steps">
-<li><h3>Check that you have Python</h3><div class="code" data-lang="terminal"><pre><code>python3 --version</code></pre></div><p>On Windows type <code>py --version</code> instead. Any Python 3 should work. We tested 3.11, 3.12 and 3.13. If you get an error, install Python from python.org. On Windows, tick &ldquo;Add Python to PATH&rdquo; on the first screen.</p></li>
-<li><h3>Make a folder and put both files in it</h3><p>Make a new folder, for example <code>ossify</code>. Put <code>ossify.pyz</code> in it. Put your own CSV in it too, or the sample file to try it first. Then open a terminal in that folder. On Windows, open the folder, click the address bar, type <code>cmd</code> and press Enter. On Mac, right-click the folder and choose &ldquo;New Terminal at Folder&rdquo;.</p></li>
-<li><h3>Install the better model (recommended)</h3><div class="code" data-lang="terminal"><pre><code>pip install torch transformers</code></pre></div><p>This is a large download, about 2 GB, and you only do it once. On Windows use <code>py -m pip install torch transformers</code>. You can skip this step to try Ossify quickly. It then uses a much weaker model, so the numbers look worse than they should.</p></li>
-<li><h3>Run the scan</h3><div class="code" data-lang="terminal"><pre><code>python3 ossify.pyz sample-tickets.csv</code></pre></div><p>On Windows: <code>py ossify.pyz sample-tickets.csv</code>. Use your own file name to scan your own data.</p></li>
-<li><h3>Wait for it to finish</h3><p>The very first run downloads an open model of about 130 MB from Hugging Face. Only the model comes down. None of your data goes up. Then it trains on your examples and prints a summary. With no graphics chip, 10,000 examples take about 10 minutes. The sample file takes a minute or two.</p></li>
-<li><h3>Open your report</h3><p>It saves <code>ossify_report.html</code> and <code>ossify_report.txt</code> in the same folder. They hold only numbers and category names, none of your messages, so you can forward them.</p></li>
+<li><h3>Check that you have Python</h3><div class="code" data-lang="terminal"><pre><code>python3 --version</code></pre></div><p>On Windows type <code>py --version</code>. You need 3.9 or newer. If you do not have it, get it from python.org. On Windows, tick &ldquo;Add Python to PATH&rdquo; on the first screen.</p></li>
+<li><h3>Open Ossify</h3><div class="code" data-lang="terminal"><pre><code>python3 ossify.pyz</code></pre></div><p>On Windows: <code>py ossify.pyz</code>. Run it in the folder where the file was saved. It opens in your browser. Everything runs on your own computer.</p></li>
+<li><h3>Click &ldquo;Install it&rdquo; when it offers the better model</h3><p>This happens once and is a few hundred MB. It goes in its own folder, <code>.ossify</code> in your home folder, so it does not touch your other programs. Without it, a much weaker model is used.</p></li>
 </ol>
-<div class="callout"><b>Your data stays with you.</b> The scan never sends your messages anywhere. The only thing that uses the internet is the one-time model download.</div>
+<p>Then pick your file, press <b>Scan it</b>, and read the result.</p>
+<h3>Prefer the terminal?</h3>
+<div class="code" data-lang="terminal"><pre><code>python3 ossify.pyz setup
+python3 ossify.pyz tickets.csv</code></pre></div><p><code>setup</code> installs the better model. The second line scans your file and saves <code>ossify_report.html</code>.</p>
 <h3>Check the file is the real one</h3>
-<p>On Mac or Linux run <code>shasum -a 256 ossify.pyz</code>. On Windows run <code>certutil -hashfile ossify.pyz SHA256</code>. The result should match the number above.</p>
+<p>46 KB, version 0.3.0. SHA-256: <code class="sha">3f4c80681debc3436aae37dd6b56ed0188a15f6d0b950afe5f9698441dbe3968</code></p>
+<p>On Mac run <code>shasum -a 256 ossify.pyz</code>. On Linux run <code>sha256sum ossify.pyz</code>. On Windows run <code>certutil -hashfile ossify.pyz SHA256</code>. The result should match.</p>
 <h3>If something goes wrong</h3>
 <div class="qa">
 <details><summary>&ldquo;python3 is not recognized&rdquo; on Windows</summary><p>Use <code>py</code> instead of <code>python3</code> in every command.</p></details>
-<details><summary>&ldquo;externally-managed-environment&rdquo; when installing</summary><p>Newer Macs and Linux systems block global installs. Make a private space first, then install into it:</p><div class="code" data-lang="terminal"><pre><code>python3 -m venv ossify-env
-source ossify-env/bin/activate
-pip install torch transformers</code></pre></div><p>On Windows the second line is <code>ossify-env\Scripts\activate</code>. Run the scan from the same terminal.</p></details>
-<details><summary>&ldquo;pip&rdquo; is not found</summary><p>Run it through Python: <code>python3 -m pip install torch transformers</code>.</p></details>
-<details><summary>It says it is using the simple small model</summary><p>The better model libraries are not installed. Do step 3, then run the scan again.</p></details>
-<details><summary>It is slow</summary><p>That is normal without a graphics chip. Try a smaller CSV first, a few thousand rows, to see the report quickly.</p></details>
-<details><summary>The first run cannot download the model</summary><p>Your network is blocking huggingface.co. Try another network, or email <a href="mailto:hello@tryossify.com?subject=Ossify%20install%20help">hello@tryossify.com</a> and we will help.</p></details>
+<details><summary>It says Python is too old</summary><p>Install a newer one from python.org, then open a new terminal.</p></details>
+<details><summary>It says it is using the simple small model</summary><p>The better model is not installed. Click the install button in the app, or run <code>python3 ossify.pyz setup</code>.</p></details>
+<details><summary>It is slow</summary><p>That is normal. Training uses your processor: about 10 minutes for 10,000 examples. Try a smaller file first.</p></details>
+<details><summary>The model will not download</summary><p>Your network may be blocking huggingface.co or pypi.org. Try another network, or email <a href="mailto:hello@tryossify.com?subject=Ossify%20install%20help">hello@tryossify.com</a>.</p></details>
 </div>
-<p style="font-size:.9rem;opacity:.75">We tested this on Linux. Windows and Mac should work the same way. If they do not, tell us and we will fix it.</p>
+<p>Tested on Windows, Mac and Linux.</p>
 <a class="nxt" href="#quickstart"><span>Next: Quick start</span><i>&rarr;</i></a>
 </section>
-
 <section id="quickstart" data-k="Start">
 <h2>Quick start</h2>
-<div class="chips"><span>Needs a CSV of past messages and labels</span><span>Runs on your computer</span></div>
-<p>You need a CSV of past messages and the label each one got. A scan takes about 10 minutes for 10,000 examples on a normal laptop.</p>
+<div class="chips"><span>CSV, Excel or JSON</span><span>Nothing is sent anywhere</span></div>
 <ol class="steps">
-<li><h3>Get the file</h3><p><a href="download/ossify.pyz" download>Download <code>ossify.pyz</code></a> and put it next to your CSV. Full steps are in <a href="#install">Download and install</a>.</p></li>
-<li><h3>Install the model libraries</h3><div class="code" data-lang="terminal"><pre><code>pip install torch transformers</code></pre></div><p>Skip this and a much weaker model is used.</p></li>
-<li><h3>Run the scan</h3><div class="code" data-lang="terminal"><pre><code>python3 ossify.pyz tickets.csv</code></pre></div><p>When it finishes, open <code>ossify_report.html</code>. It shows how many of your calls Ossify could handle and what that is worth.</p></li>
+<li><h3>Get a file of past messages</h3><p>It needs two columns: the message, and the answer your AI gave. No file? Press <b>Try it with made-up tickets</b> in the app, or use the <a href="download/sample-tickets.csv" download>sample data</a>.</p></li>
+<li><h3>Scan it</h3><div class="code" data-lang="terminal"><pre><code>python3 ossify.pyz</code></pre></div><p>Pick the file and press <b>Scan it</b>. Ossify trains on part of your messages and tests itself on the rest, which it has not seen.</p></li>
+<li><h3>Read the result</h3><p>It shows how many calls Ossify could take and how often it matched your AI. The report holds only numbers and category names, so you can share it.</p></li>
+<li><h3>Pick how to use it</h3><p>Press <b>Download ossify.js</b> for the <a href="#noserver">no-server file</a>, or <b>Start shadow mode</b> for the <a href="#connect">full version</a>.</p></li>
 </ol>
+<h3>Get your real savings number</h3>
+<p>Add your calls per month and your AI's prices, in dollars per million tokens:</p>
+<div class="code" data-lang="terminal"><pre><code>python3 ossify.pyz tickets.csv --calls 500000 --price-in 2 --price-out 10</code></pre></div>
+<a class="nxt" href="#noserver"><span>Next: No server: one code file</span><i>&rarr;</i></a>
+</section>
+<section id="noserver" data-k="Put it in your app">
+<h2>No server: one code file</h2>
+<div class="chips"><span>Supabase, Vercel, Cloudflare, Node, Deno</span><span>No dependencies</span><span>Nothing to host</span></div>
+<p>Ossify can turn what it learned into one plain code file that lives inside your app. It answers the easy calls right there. The rest go to your AI as they do today.</p>
+<ol class="steps">
+<li><h3>Make the file</h3><div class="code" data-lang="terminal"><pre><code>python3 ossify.pyz export tickets.csv</code></pre></div><p>Or press <b>Download ossify.js</b> in the app after a scan. This needs no <code>setup</code>. For TypeScript add <code>--file ossify.ts</code>.</p></li>
+<li><h3>Put it next to your code and use it</h3><div class="code" data-lang="javascript"><pre><code>import { sort } from "./ossify.js";
+
+const label = await sort(message, () =&gt; askMyAI(message), { shadow: true });</code></pre></div><p><code>askMyAI</code> is the call you already make today. It should return the label as text. Give <code>sort</code> the same text your examples have in their message column.</p></li>
+<li><h3>Watch first</h3><p>With <code>shadow: true</code> your AI still answers everything. Each comparison prints <code>ossify match</code> or <code>ossify MISMATCH</code> in your function logs.</p></li>
+<li><h3>Go live</h3><p>Remove <code>shadow</code>. Now it answers when it is sure and asks your AI when it is not. It still double-checks about 1 in 20 of its own answers.</p></li>
+</ol>
+<h3>How well it works</h3>
+<p>It uses a simpler small model than the full version, so it answers fewer calls. These are public test messages it had never seen:</p>
+<table class="t">
+<thead><tr><th>Data</th><th>Examples</th><th>Answered</th><th>Matched</th></tr></thead>
+<tbody>
+<tr><td>Bank support, 77 answers</td><td>10,000</td><td>81%</td><td>95%</td></tr>
+<tr><td>Voice commands, 18 answers</td><td>11,500</td><td>66%</td><td>97%</td></tr>
+<tr><td>Voice commands, 18 answers</td><td>1,500</td><td>45%</td><td>96%</td></tr>
+<tr><td>Voice commands, 4 answers</td><td>1,000</td><td>38%</td><td>97%</td></tr>
+</tbody></table>
+<div class="callout warn"><b>Know this first.</b> It is easier to fool than the full version. Between 3% and 13% of messages that had nothing to do with the task got an answer anyway. It also cannot retrain or switch itself off, so watch the mismatches and export again when you have new examples.</div>
+<h3>Options</h3>
+<table class="t">
+<thead><tr><th>Option</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>shadow: true</code></td><td>Your AI answers everything. Ossify only compares.</td></tr>
+<tr><td><code>checkEvery: 20</code></td><td>How often to double-check a live answer. 1 in 20 is the default.</td></tr>
+<tr><td><code>task: 2</code></td><td>Which prompt to use, if your examples had more than one. <code>export</code> prints the numbers.</td></tr>
+<tr><td><code>onCheck: (c) =&gt; {}</code></td><td>Your own code to run on each comparison, instead of printing it.</td></tr>
+</tbody></table>
+<p>The file holds single words and short phrases from your examples, but no whole messages. Keep it in your server code, not in a public web page.</p>
+<a class="nxt" href="#connect"><span>Next: Full version</span><i>&rarr;</i></a>
+</section>
+<section id="connect" data-k="Put it in your app">
+<h2>Full version</h2>
+<div class="chips"><span>Change one setting</span><span>Same key, same prompts</span></div>
+<p>The full version is a small program between your app and your AI provider. Your code, prompts and API key stay the same. Scan your data first, so it has something to answer with.</p>
+<ol class="steps">
+<li><h3>Start it in shadow mode</h3><div class="code" data-lang="terminal"><pre><code>python3 ossify.pyz serve --shadow</code></pre></div></li>
+<li><h3>Point your app at it</h3><table class="t">
+<thead><tr><th>You use</th><th>Change</th></tr></thead>
+<tbody>
+<tr><td>OpenAI library, any language</td><td><code>OPENAI_BASE_URL=http://127.0.0.1:8787/v1</code></td></tr>
+<tr><td>Claude library</td><td><code>ANTHROPIC_BASE_URL=http://127.0.0.1:8787</code></td></tr>
+<tr><td>OpenRouter or another OpenAI-style service</td><td>The OpenAI setting, and start Ossify with <code>--upstream https://openrouter.ai/api/v1</code></td></tr>
+</tbody></table></li>
+<li><h3>Watch the dashboard</h3><p>Open <code>http://127.0.0.1:8787/dashboard</code>.</p></li>
+<li><h3>Go live</h3><p>Start it again without <code>--shadow</code>.</p></li>
+</ol>
+<h3>Or set it in code</h3>
+<div class="code" data-lang="python"><pre><code>from openai import OpenAI
+client = OpenAI(base_url="http://127.0.0.1:8787/v1")</code></pre></div><div class="code" data-lang="javascript"><pre><code>const client = new OpenAI({ baseURL: "http://127.0.0.1:8787/v1" });</code></pre></div><div class="code" data-lang="python"><pre><code>from anthropic import Anthropic
+client = Anthropic(base_url="http://127.0.0.1:8787")</code></pre></div>
+<h3>What happens to each call</h3>
+<ul class="plain">
+<li>A call it knows and is sure about is answered here. The reply has the same shape your provider uses.</li>
+<li>Each reply has an <code>X-Ossify-Tier</code> header saying who answered: <code>code</code>, <code>model</code>, <code>cache</code> or <code>llm</code> (the big AI).</li>
+<li>If your examples did not say which prompt they belong to, each new prompt is tested on 20 live calls first. A prompt that asks for something else, such as writing a reply, is left alone.</li>
+<li>Calls that ask for JSON are answered here only if the learned answer is JSON too.</li>
+<li>Streaming, tool calls, images and every other kind of call go straight to your provider, unchanged.</li>
+<li>If Ossify's own model breaks, calls go to the big AI.</li>
+</ul>
+<a class="nxt" href="#shadow"><span>Next: Shadow mode</span><i>&rarr;</i></a>
+</section>
+<section id="shadow" data-k="Put it in your app">
+<h2>Shadow mode</h2>
+<div class="chips"><span>No risk</span><span>The big AI still answers every call</span></div>
+<p>Shadow mode only watches. Your customers get the same answers as today, and you see what Ossify would have done.</p>
+<div class="code" data-lang="terminal"><pre><code>python3 ossify.pyz serve --shadow</code></pre></div><p>Leave it running on real calls for a day or two. The dashboard shows how many calls it could have answered, how often it matched, and what that would have saved. Mismatches are saved in <code>logs.jsonl.misses</code> so you can read them.</p>
+<p>Happy with it? Start it again without <code>--shadow</code>. Using the no-server file? Its version of this is <code>{ shadow: true }</code>.</p>
+<a class="nxt" href="#server"><span>Next: Run it on a server</span><i>&rarr;</i></a>
+</section>
+<section id="server" data-k="Put it in your app">
+<h2>Run it on a server</h2>
+<div class="chips"><span>Only for the full version</span></div>
+<h3>Your app is on another machine</h3>
+<p>Start Ossify so other machines can reach it, then use that machine's address instead of <code>127.0.0.1</code>. Keep the port inside your private network.</p>
+<div class="code" data-lang="terminal"><pre><code>python3 ossify.pyz serve --host 0.0.0.0</code></pre></div><h3>Calls must come over the internet</h3>
+<p>For example from Supabase or Vercel functions. Set a long random password, put HTTPS in front, and have your app send the password in an <code>X-Ossify-Key</code> header. Ossify removes that header before it passes a call on.</p>
+<div class="code" data-lang="terminal"><pre><code>export OSSIFY_KEY="a-long-random-password"
+python3 ossify.pyz serve --host 0.0.0.0</code></pre></div><div class="code" data-lang="javascript"><pre><code>const client = new OpenAI({
+  baseURL: "https://ossify.your-company.com/v1",
+  defaultHeaders: { "X-Ossify-Key": process.env.OSSIFY_KEY },
+});</code></pre></div><div class="callout warn"><b>Your app now depends on Ossify running.</b> Start it with something that restarts it, such as systemd or Docker. If you do not want that job, use the <a href="#noserver">no-server file</a>.</div>
 <a class="nxt" href="#prepare"><span>Next: Get your data ready</span><i>&rarr;</i></a>
 </section>
-
 <section id="prepare" data-k="Guide">
 <h2>Get your data ready</h2>
-<div class="chips"><span>Works with most exports</span><span>Runs on your computer</span></div>
-<p>Ossify learns from past messages and the answer your AI gave each one. If your data is not already a CSV with <code>input</code> and <code>output</code> columns, let Ossify turn it into one.</p>
-<div class="code" data-lang="terminal"><pre><code>python3 ossify.pyz prepare my-export.jsonl</code></pre></div>
-<p>It writes <code>tickets.csv</code> and tells you how many examples it found, how many different answers they have, and whether they look like categories Ossify can learn.</p>
-<h3>What it can read</h3>
+<div class="chips"><span>CSV, Excel or JSON</span></div>
+<p>Most exports work as they are. Ossify finds the message and answer columns itself, and asks if it is not sure.</p>
 <table class="t">
 <thead><tr><th>You have</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td>Saved OpenAI calls (JSON lines)</td><td><code>{"request": {"messages": [...]}, "response": {...}}</code></td></tr>
+<tr><td>CSV or Excel (.xlsx)</td><td>Any column names</td></tr>
+<tr><td>Saved OpenAI or Claude calls</td><td><code>{"request": {"messages": [...]}, "response": {...}}</code></td></tr>
 <tr><td>Fine-tuning files</td><td><code>{"messages": [system, user, assistant]}</code></td></tr>
 <tr><td>Simple JSON</td><td><code>{"text": "...", "label": "..."}</code></td></tr>
-<tr><td>A CSV or spreadsheet export</td><td>Any column names: it guesses, or you tell it</td></tr>
 </tbody></table>
-<p>If it cannot tell which columns to use, name them:</p>
-<div class="code" data-lang="terminal"><pre><code>python3 ossify.pyz prepare export.csv --input-col "Ticket Body" --output-col Category</code></pre></div>
-<p>Add <code>--system prompt.txt</code> with the instructions your app sends, if your export does not include them. That matters only when your app has more than one AI task.</p>
-<a class="nxt" href="#scan"><span>Next: Scan your data</span><i>&rarr;</i></a>
+<p>In the terminal you can name the columns:</p>
+<div class="code" data-lang="terminal"><pre><code>python3 ossify.pyz tickets.xlsx --input-col "Ticket Body" --output-col Category</code></pre></div><p>To only check and convert a file, without scanning it:</p>
+<div class="code" data-lang="terminal"><pre><code>python3 ossify.pyz prepare export.jsonl</code></pre></div><p>Add <code>--system prompt.txt</code> with the instructions your app sends if you have more than one AI job and your export does not include them.</p>
+<a class="nxt" href="#label"><span>Next: Make examples</span><i>&rarr;</i></a>
 </section>
-
-<section id="scan" data-k="Guide">
-<h2>Scan your data</h2>
-<div class="chips"><span>Runs on your computer</span><span>Nothing is sent anywhere</span></div>
-<p>The scan trains the small model on your examples and measures it on messages it has not seen. Everything runs on your computer. Nothing is sent anywhere.</p>
-<h3>Your CSV</h3>
-<table class="t">
-<thead><tr><th>Column</th><th>Holds</th><th>Also accepted</th></tr></thead>
-<tbody>
-<tr><td><code>input</code></td><td>The message</td><td><code>text</code>, <code>message</code></td></tr>
-<tr><td><code>output</code></td><td>The label it got</td><td><code>label</code>, <code>tag</code>, <code>category</code></td></tr>
-<tr><td><code>system</code> (optional)</td><td>The instructions your app sends</td><td><code>instructions</code></td></tr>
-</tbody></table>
-<h3>What you get</h3>
-<p>Two files: <code>ossify_report.txt</code> and <code>ossify_report.html</code>. They hold only summary numbers and category names, so you can share them.</p>
-<p>The first run downloads an open-source model, <code>BAAI/bge-small-en-v1.5</code> (MIT license, about 130 MB), from Hugging Face. Without a graphics chip, training takes about 10 minutes for 10,000 examples.</p>
+<section id="label" data-k="Guide">
+<h2>Make examples</h2>
+<div class="chips"><span>Asks your AI once per message</span><span>Costs what those calls cost</span></div>
+<p>You have messages but no saved answers? Ossify can ask your AI for them. Put one message on each line of a text file.</p>
+<div class="code" data-lang="terminal"><pre><code>export OPENAI_API_KEY=...
+python3 ossify.pyz label messages.txt --prompt prompt.txt --model your-model</code></pre></div><p>On Windows, use <code>set</code> instead of <code>export</code>. Use the same prompt and model your app uses. It writes <code>labeled.csv</code>, ready to scan. If it stops, run it again and it carries on. Add <code>--upstream</code> for another OpenAI-style service.</p>
 <a class="nxt" href="#nodata"><span>Next: Start with no data</span><i>&rarr;</i></a>
 </section>
-
 <section id="nodata" data-k="Guide">
 <h2>Start with no data</h2>
-<div class="chips"><span>No labeled examples needed</span><span>Collects them from live traffic</span></div>
-<p>No labeled examples yet? Let Ossify collect them from live traffic.</p>
+<div class="chips"><span>Collects examples from live calls</span></div>
 <ol class="steps">
-<li><h3>Start the proxy</h3><div class="code" data-lang="terminal"><pre><code>python3 ossify.pyz serve</code></pre></div><p>Point your app at <code>http://127.0.0.1:8787/v1</code>. Every call goes to your AI provider and is saved to <code>logs.jsonl</code>.</p></li>
-<li><h3>Build after a few hundred calls</h3><div class="code" data-lang="terminal"><pre><code>python3 ossify.pyz build logs.jsonl</code></pre></div></li>
-<li><h3>Start the proxy again</h3><div class="code" data-lang="terminal"><pre><code>python3 ossify.pyz serve</code></pre></div><p>Each system prompt is its own task with its own rules and model. If one task's local answers stop matching, only that task goes back to the big AI.</p></li>
+<li><h3>Start Ossify</h3><div class="code" data-lang="terminal"><pre><code>python3 ossify.pyz serve</code></pre></div><p><a href="#connect">Point your app at it.</a> Every call goes to your AI and is saved to <code>logs.jsonl</code>.</p></li>
+<li><h3>After a few hundred calls, scan the log</h3><div class="code" data-lang="terminal"><pre><code>python3 ossify.pyz logs.jsonl</code></pre></div></li>
+<li><h3>Start it again</h3><div class="code" data-lang="terminal"><pre><code>python3 ossify.pyz serve --shadow</code></pre></div><p>Each prompt your app sends is its own task, with its own rules and model.</p></li>
 </ol>
-<a class="nxt" href="#connect"><span>Next: Connect your app</span><i>&rarr;</i></a>
-</section>
-
-<section id="connect" data-k="Guide">
-<h2>Connect your app</h2>
-<div class="chips"><span>One line of code</span><span>Same key, same prompts</span></div>
-<p>Your app keeps its code, prompts and API key. You only change the address it sends AI calls to.</p>
-<h3>Python</h3>
-<div class="code" data-lang="python"><pre><code>from openai import OpenAI
-client = OpenAI(base_url="http://127.0.0.1:8787/v1")</code></pre></div>
-<h3>JavaScript</h3>
-<div class="code" data-lang="javascript"><pre><code>const client = new OpenAI({ baseURL: "http://127.0.0.1:8787/v1" });</code></pre></div>
-<h3>No code change</h3>
-<div class="code" data-lang="terminal"><pre><code>OPENAI_BASE_URL=http://127.0.0.1:8787/v1</code></pre></div>
-<h3>App on another machine</h3>
-<p>If your app runs on a different server or container, start Ossify with <code>--host 0.0.0.0</code> and use that machine's address instead of <code>127.0.0.1</code>. Keep the port inside your private network.</p>
-<div class="code" data-lang="terminal"><pre><code>python3 ossify.pyz serve --host 0.0.0.0</code></pre></div>
-<h3>Check it works</h3>
-<p>Every reply has an <code>X-Ossify-Tier</code> header saying who answered: <code>code</code>, <code>model</code> or <code>llm</code> (the big AI). Streaming, tool calls and JSON-mode requests always go straight to the big AI, so nothing in your app breaks.</p>
-<a class="nxt" href="#shadow"><span>Next: Shadow mode</span><i>&rarr;</i></a>
-</section>
-
-<section id="shadow" data-k="Guide">
-<h2>Shadow mode</h2>
-<div class="chips"><span>No risk</span><span>The big AI still answers every call</span></div>
-<p>Shadow mode lets you try Ossify with no risk. The big AI still answers every call. Ossify only records what it would have said.</p>
-<div class="code" data-lang="terminal"><pre><code>python3 ossify.pyz serve --shadow</code></pre></div>
-<p>Open <code>http://127.0.0.1:8787/</code> to see how often it would have answered, how often that matched, and the money it would have saved. Every disagreement is saved to <code>logs.jsonl.misses</code> so you can read what it got wrong.</p>
 <a class="nxt" href="#fixes"><span>Next: Fix wrong answers</span><i>&rarr;</i></a>
 </section>
-
 <section id="fixes" data-k="Guide">
 <h2>Fix wrong answers</h2>
-<div class="chips"><span>Needs a fixes CSV</span><span>Fixes always win</span></div>
-<p>If your examples contain mistakes, the model learns the mistakes. Put corrected examples in a CSV with <code>input</code> and <code>output</code> columns, then build with it.</p>
-<div class="code" data-lang="terminal"><pre><code>python3 ossify.pyz build tickets.csv --fixes fixes.csv</code></pre></div>
-<p>A fix always wins over the same message anywhere else in your data. To keep fixes in every retraining while serving, add <code>--fixes fixes.csv</code> to the <code>serve</code> command.</p>
-<div class="callout"><b>Where to start.</b> The scan report lists the categories that get mixed up most. Fix or merge those first.</div>
+<div class="chips"><span>Your fixes always win</span></div>
+<p>Put corrections in a file with <code>input</code> and <code>output</code> columns, then scan again with it.</p>
+<div class="code" data-lang="terminal"><pre><code>python3 ossify.pyz tickets.csv --fixes fixes.csv</code></pre></div><p>A corrected message always gets the corrected answer. This works with <code>export</code> and <code>serve</code> too.</p>
+<div class="callout"><b>Where to look.</b> The scan report lists the categories that get mixed up most. In the full version, <code>logs.jsonl.misses</code> has every live mismatch.</div>
 <a class="nxt" href="#learn"><span>Next: Keep learning</span><i>&rarr;</i></a>
 </section>
-
 <section id="learn" data-k="Guide">
 <h2>Keep learning</h2>
-<div class="chips"><span>Retrains in the background</span><span>Each task can switch itself off</span></div>
-<div class="code" data-lang="terminal"><pre><code>python3 ossify.pyz serve --learn 500 --data tickets.csv</code></pre></div>
-<p>After every 500 new calls, Ossify retrains in the background on your examples plus the calls the big AI answered, then switches to the new version. Retraining takes minutes to tens of minutes and uses the computer's processor meanwhile.</p>
-<p>Every 20th local answer is also checked against the big AI. If a task's agreement drops below target, that task switches itself back to the big AI.</p>
+<div class="chips"><span>Full version only</span><span>Retrains in the background</span></div>
+<div class="code" data-lang="terminal"><pre><code>python3 ossify.pyz serve --learn 500</code></pre></div><p>After every 500 new calls, Ossify retrains on your examples plus what the big AI answered since, then switches to the new version. This takes minutes to tens of minutes and uses the processor meanwhile.</p>
+<p>About 1 in 20 of its own answers is also checked against the big AI. If a task stops matching, that task goes back to the big AI by itself. It returns once it matches again.</p>
 <a class="nxt" href="#save"><span>Next: Save more</span><i>&rarr;</i></a>
 </section>
-
 <section id="save" data-k="Guide">
 <h2>Save more</h2>
-<div class="chips"><span>Optional</span><span>Watch it live on the dashboard</span></div>
-<div class="code" data-lang="terminal"><pre><code>python3 ossify.pyz serve --cache --cap-output --shrink</code></pre></div>
-<p>Open <code>http://127.0.0.1:8787/dashboard</code> to watch tier shares, agreement and money saved live.</p>
-<h3>Shorten a prompt</h3>
+<div class="chips"><span>Full version only</span><span>Off unless you turn them on</span></div>
+<table class="t">
+<thead><tr><th>Add to serve</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>--cache</code></td><td>Answers an exact repeat of any call from memory for a day. Leave it off if you want a different reply each time.</td></tr>
+<tr><td><code>--cap-output</code></td><td>Limits the big AI to the length of your longest category name on sorting calls. If that cuts an answer short, the call is sent again without it.</td></tr>
+<tr><td><code>--shrink</code></td><td>Removes filler words from your prompts before they reach the big AI.</td></tr>
+</tbody></table><p>See what shrinking does to a prompt before you use it:</p>
 <div class="code" data-lang="terminal"><pre><code>python3 ossify.pyz shrink prompt.txt</code></pre></div>
-<p>Removes filler words and extra spacing. Test your answers before you rely on it.</p>
-<a class="nxt" href="#flags"><span>Next: Flags</span><i>&rarr;</i></a>
+<a class="nxt" href="#qa"><span>Next: Common questions</span><i>&rarr;</i></a>
 </section>
-
 <section id="qa" data-k="Reference">
 <h2>Common questions</h2>
 <div class="qa">
-<details><summary>Do I need a graphics chip?</summary><p>No. Without one, training takes about 10 minutes for 10,000 examples on a normal laptop.</p></details>
-<details><summary>Is my data sent anywhere?</summary><p>Not by <code>scan</code> or <code>build</code>. Those run entirely on your computer. With <code>serve</code>, calls Ossify cannot answer go to your AI provider, as your app does today, and are saved to <code>logs.jsonl</code>, which contains customer text.</p></details>
-<details><summary>What if it gets an answer wrong?</summary><p>Try shadow mode first: the big AI answers everything and Ossify only records what it would have said. When it does answer, every 20th local answer is checked against the big AI, and a task that drops below its agreement target switches itself back. You can also <a href="#fixes">fix wrong examples</a>.</p></details>
-<details><summary>Does it write replies?</summary><p>No. It picks one category from a list. Calls where the AI writes text go to the big AI.</p></details>
-<details><summary>What if I skip the model libraries?</summary><p>A much weaker model is used. Install <code>torch</code> and <code>transformers</code> for the full one.</p></details>
-<details><summary>Which model does it use?</summary><p>The default is <code>BAAI/bge-small-en-v1.5</code> (MIT license, English only). Set <code>OSSIFY_MODEL</code> to use another, for example a <a href="#langs">multilingual one</a>.</p></details>
+<details><summary>Do I need a server?</summary><p>No. The scan runs on your laptop, and the <a href="#noserver">no-server file</a> lives inside your app. Only the full version needs somewhere to run.</p></details>
+<details><summary>Do I need a graphics chip?</summary><p>No, and Ossify does not use one. Training takes about 10 minutes for 10,000 examples on a normal processor.</p></details>
+<details><summary>Which one should I pick?</summary><p>If your app runs on Supabase, Vercel or Cloudflare functions, start with the no-server file. If you already run your own server and want the biggest saving, use the full version.</p></details>
+<details><summary>What if it gets an answer wrong?</summary><p>Start in shadow mode, where it cannot. Once live, it only answers when it is sure and double-checks about 1 in 20. You can also <a href="#fixes">fix wrong answers</a>.</p></details>
+<details><summary>Does it write replies?</summary><p>No. It picks one answer from a fixed set. Calls where the AI writes text stay on the big AI.</p></details>
+<details><summary>Which model does it use?</summary><p><code>BAAI/bge-small-en-v1.5</code>, an open model with an MIT license. It is about 130 MB and comes from Hugging Face on your first scan.</p></details>
 </div>
 </section>
-
 <section id="flags" data-k="Reference">
 <h2>Flags</h2>
-<p>Add these to <code>serve</code>.</p>
+<p>Run any command with <code>--help</code> to see all of its flags.</p>
 <table class="t">
 <thead><tr><th>Flag</th><th>What it does</th></tr></thead>
 <tbody>
-<tr class="grp"><td colspan="2">Run and learn</td></tr>
-<tr><td><code>--shadow</code></td><td>Never answers. Only records what it would have done.</td></tr>
-<tr><td><code>--learn N</code></td><td>Retrains in the background after every N new calls.</td></tr>
-<tr><td><code>--data FILE</code></td><td>Your labeled examples, used in every retraining.</td></tr>
+<tr class="grp"><td colspan="2">For scan and export</td></tr>
+<tr><td><code>--target 0.95</code></td><td>How often it must match your AI before it is allowed to answer.</td></tr>
 <tr><td><code>--fixes FILE</code></td><td>Corrected examples that win over everything else.</td></tr>
-<tr class="grp"><td colspan="2">Save money</td></tr>
-<tr><td><code>--cache</code></td><td>Answers an exact repeat of any call from memory, including calls where the AI writes a reply. Leave it off if you want a different reply each time.</td></tr>
-<tr><td><code>--cap-output</code></td><td>Limits the big AI's answer on sorting tasks to the length of your longest category name. If your provider rejects the limit, the call is sent again without it.</td></tr>
-<tr><td><code>--shrink</code></td><td>Removes filler from system prompts sent to the big AI.</td></tr>
-<tr><td><code>--price-in N<br>--price-out N</code></td><td>Dollars per million tokens, from your provider's price list. The savings counter then uses your real average call cost instead of a guess.</td></tr>
-<tr class="grp"><td colspan="2">Routing</td></tr>
-<tr><td><code>--host 0.0.0.0</code></td><td>Lets apps on other machines reach Ossify. By default only the same machine can. Keep the port inside your private network.</td></tr>
-<tr><td><code>--port N</code></td><td>The port to listen on. Default 8787.</td></tr>
-<tr><td><code>--upstream URL</code></td><td>Where unhandled calls go. Use it to sit in front of OpenRouter or any OpenAI-style service, for example <code>https://openrouter.ai/api/v1</code>.</td></tr>
+<tr><td><code>--input-col NAME<br>--output-col NAME</code></td><td>Which columns hold the message and the answer.</td></tr>
+<tr><td><code>--calls N</code></td><td>Scan only. Your AI calls per month, for the savings number.</td></tr>
+<tr><td><code>--file ossify.ts</code></td><td>Export only. The file to write, ending in .js or .ts.</td></tr>
+<tr class="grp"><td colspan="2">For serve: run and learn</td></tr>
+<tr><td><code>--shadow</code></td><td>Never answers. Only records what it would have done.</td></tr>
+<tr><td><code>--check-every N</code></td><td>Double-check 1 in N of its own answers. Default 20.</td></tr>
+<tr><td><code>--learn N</code></td><td>Retrain in the background after every N new calls.</td></tr>
+<tr><td><code>--data FILE</code></td><td>More examples to use in each retraining.</td></tr>
+<tr><td><code>--no-log</code></td><td>Do not save any messages.</td></tr>
+<tr><td><code>--price-in N<br>--price-out N</code></td><td>Your AI's prices in dollars per million tokens, so the savings counter is right. Works with scan too.</td></tr>
+<tr class="grp"><td colspan="2">For serve: network</td></tr>
+<tr><td><code>--upstream URL</code></td><td>Where the other calls go. Default is OpenAI, or Anthropic for Claude calls.</td></tr>
+<tr><td><code>--host 0.0.0.0</code></td><td>Lets other machines reach it. By default only the same machine can.</td></tr>
+<tr><td><code>--port N</code></td><td>Default 8787.</td></tr>
+<tr><td><code>--key PASSWORD</code></td><td>A password callers must send in the <code>X-Ossify-Key</code> header. You can set <code>OSSIFY_KEY</code> instead.</td></tr>
 </tbody></table>
 </section>
-
 <section id="privacy" data-k="Reference">
 <h2>Your data</h2>
 <table class="t">
-<thead><tr><th>Command</th><th>Where your messages go</th></tr></thead>
+<thead><tr><th>What you run</th><th>Where your messages go</th></tr></thead>
 <tbody>
-<tr><td><code>scan</code>, <code>build</code></td><td>Nowhere. They run entirely on your computer.</td></tr>
-<tr><td><code>serve</code></td><td>Calls Ossify cannot answer go to your AI provider, as your app does today. They are also saved to <code>logs.jsonl</code>, which contains customer text.</td></tr>
+<tr><td>Scan, export, prepare</td><td>Nowhere. They run entirely on your computer.</td></tr>
+<tr><td><code>label</code></td><td>To your own AI provider, with your own key.</td></tr>
+<tr><td>The no-server file</td><td>Unsure calls and double-checks go to your AI provider, as today.</td></tr>
+<tr><td><code>serve</code></td><td>Unsure calls and double-checks go to your AI provider, as today. Calls it passes on are saved to <code>logs.jsonl</code> on your machine unless you use <code>--no-log</code>.</td></tr>
 </tbody></table>
+<div class="callout"><b>Keep these private.</b> <code>logs.jsonl</code>, <code>logs.jsonl.misses</code> and the <code>out</code> folder can hold customer text.</div>
+<p>Ossify never sends anything to us. What this website counts is on the <a href="privacy.html">privacy page</a>.</p>
 </section>
-
 <section id="format" data-k="Reference">
 <h2>Log format</h2>
-<p>Logs are one JSON object per line.</p>
-<div class="code" data-lang="json"><pre><code>{"system": "...", "input": "...", "output": "..."}</code></pre></div>
+<p>One JSON object per line.</p><div class="code" data-lang="json"><pre><code>{"system": "...", "input": "...", "output": "..."}</code></pre></div>
 </section>
-
 <section id="langs" data-k="Reference">
 <h2>Languages</h2>
-<p>The default model is English only. For other languages, set <code>OSSIFY_MODEL</code> to a multilingual model such as <code>BAAI/bge-m3</code>. This has not been tested.</p>
+<p>The full version's model is English only. For other languages, set <code>OSSIFY_MODEL</code> to one such as <code>BAAI/bge-m3</code>. We have not tested this.</p>
 </section>
-
 <section id="limits" data-k="Reference">
 <h2>Limits</h2>
 <ul class="plain">
-<li>It picks a category. It does not write text.</li>
-<li>A message unlike anything in your examples goes to the big AI. A few off-topic ones can still slip through.</li>
-<li>"Matched" means it agreed with the big AI, not that the big AI was right.</li>
-<li>The default model is English only.</li>
-<li>All benchmark numbers come from public datasets, not customer data.</li>
+<li>It picks one answer from a fixed set. It does not write text.</li>
+<li>Calls with example conversations in the messages, and streaming calls, always go to the big AI.</li>
+<li>A message unlike your examples goes to the big AI. A few off-topic ones can still slip through.</li>
+<li>&ldquo;Matched&rdquo; means it agreed with the answer in the data, not that the answer was right.</li>
+<li>All our numbers come from public test data. We have no customer data yet.</li>
 </ul>
-<div class="callout">Questions or stuck? Email <a href="mailto:hello@tryossify.com">hello@tryossify.com</a> or <a href="mailto:arnavarvind4@gmail.com">arnavarvind4@gmail.com</a>.</div>
+<div class="callout">Stuck? Email <a href="mailto:hello@tryossify.com">hello@tryossify.com</a>.</div>
 </section>
 </main>
 </div>
 
-<footer><div class="wrap"><span>&copy; 2026 Ossify</span><span><a href="https://github.com/3arnv/ossify" target="_blank" rel="noopener">GitHub</a> &nbsp;&middot;&nbsp; <a href="index.html">Home</a> &nbsp;&middot;&nbsp; <a href="mailto:hello@tryossify.com">hello@tryossify.com</a> &nbsp;&middot;&nbsp; <a href="mailto:arnavarvind4@gmail.com">arnavarvind4@gmail.com</a></span></div></footer>
+<footer><div class="wrap"><span>&copy; 2026 Ossify</span><span><a href="index.html">Home</a> &nbsp;&middot;&nbsp; <a href="privacy.html">Privacy</a> &nbsp;&middot;&nbsp; <a href="https://github.com/3arnv/ossify" target="_blank" rel="noopener">GitHub</a></span></div></footer>
 <script>
 var L=[].slice.call(document.querySelectorAll(".dside a[href^=\"#\"]")),S=L.map(function(a){return document.querySelector(a.getAttribute("href"))});
 function sp(){var y=scrollY+150,k=0;S.forEach(function(s,i){if(s&&s.offsetTop<=y)k=i});L.forEach(function(a,i){a.classList.toggle("on",i===k)})}
 addEventListener("scroll",sp,{passive:true});sp();
 document.querySelectorAll(".code").forEach(function(c){var b=document.createElement("button");b.type="button";b.textContent="Copy";b.onclick=function(){var t=c.querySelector("code").textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent="Copied"},function(){b.textContent="Press Ctrl+C"});setTimeout(function(){b.textContent="Copy"},1600)};c.appendChild(b)});
 </script>
-<script src="docs.js" defer></script>
-<script src="track.js" defer></script>
+<script src="docs.js?v=32" defer></script>
+<script src="track.js?v=32" defer></script>
 <script data-goatcounter="https://tryossify.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
