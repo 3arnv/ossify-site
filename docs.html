@@ -21,7 +21,7 @@
 <meta name="twitter:description" content="How to scan your AI calls, add Ossify to your app with no server, or run the full version beside it.">
 <meta name="twitter:image" content="https://tryossify.com/og.png">
 <link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=32">
+<link rel="stylesheet" href="style.css?v=33">
 <link rel="stylesheet" href="docs.css?v=32">
 </head>
 <body class="dp">
@@ -106,7 +106,7 @@
 <div class="code" data-lang="terminal"><pre><code>python3 ossify.pyz setup
 python3 ossify.pyz tickets.csv</code></pre></div><p><code>setup</code> installs the better model. The second line scans your file and saves <code>ossify_report.html</code>.</p>
 <h3>Check the file is the real one</h3>
-<p>46 KB, version 0.3.0. SHA-256: <code class="sha">3f4c80681debc3436aae37dd6b56ed0188a15f6d0b950afe5f9698441dbe3968</code></p>
+<p>46 KB, version 0.3.1. SHA-256: <code class="sha">23fd4f2ab8d6b77377380ebd0bfd8498a3f8f09b91dad4dd34d62fb5c16de1bb</code></p>
 <p>On Mac run <code>shasum -a 256 ossify.pyz</code>. On Linux run <code>sha256sum ossify.pyz</code>. On Windows run <code>certutil -hashfile ossify.pyz SHA256</code>. The result should match.</p>
 <h3>If something goes wrong</h3>
 <div class="qa">
@@ -155,7 +155,7 @@ const label = await sort(message, () =&gt; askMyAI(message), { shadow: true });<
 <tr><td>Voice commands, 18 answers</td><td>1,500</td><td>45%</td><td>96%</td></tr>
 <tr><td>Voice commands, 4 answers</td><td>1,000</td><td>38%</td><td>97%</td></tr>
 </tbody></table>
-<div class="callout warn"><b>Know this first.</b> It is easier to fool than the full version. Between 3% and 13% of messages that had nothing to do with the task got an answer anyway. It also cannot retrain or switch itself off, so watch the mismatches and export again when you have new examples.</div>
+<div class="callout warn"><b>Know this first.</b> It is easier to fool than the full version. Between 3% and 13% of messages that had nothing to do with the task got an answer anyway. Raise <code>coverage</code> to make it stricter, at the cost of answering fewer calls. It cannot retrain itself, so save your AI's answers with <code>onAI</code> and export again when you have new examples.</div>
 <h3>Options</h3>
 <table class="t">
 <thead><tr><th>Option</th><th>What it does</th></tr></thead>
@@ -164,7 +164,12 @@ const label = await sort(message, () =&gt; askMyAI(message), { shadow: true });<
 <tr><td><code>checkEvery: 20</code></td><td>How often to double-check a live answer. 1 in 20 is the default.</td></tr>
 <tr><td><code>task: 2</code></td><td>Which prompt to use, if your examples had more than one. <code>export</code> prints the numbers.</td></tr>
 <tr><td><code>onCheck: (c) =&gt; {}</code></td><td>Your own code to run on each comparison, instead of printing it.</td></tr>
+<tr><td><code>coverage: 0.8</code></td><td>How much of a message must be words it has seen before it answers. Raise it toward 1 to answer less and fool it less. Try 0.9 first.</td></tr>
+<tr><td><code>guard: true</code></td><td>If 3 of its last 10 checked answers differ from your AI, it stops answering and your AI handles everything. It starts again when 9 of 10 match. Turn it off with <code>false</code>.</td></tr>
+<tr><td><code>onAI: (message, answer) =&gt; {}</code></td><td>Runs each time your AI answers. Save the pair to a file or table, then export again to teach it.</td></tr>
 </tbody></table>
+<h3>Keep it learning</h3>
+<p>Save what <code>onAI</code> gives you, add it to your examples file, and run <code>export</code> again. Put the new file in your app. Do this weekly at first. The switch-off remembers only while your program runs, so on a service that restarts for every call (some serverless setups), save <code>onCheck</code> results yourself and watch them.</p>
 <p>The file holds single words and short phrases from your examples, but no whole messages. Keep it in your server code, not in a public web page.</p>
 <a class="nxt" href="#connect"><span>Next: Full version</span><i>&rarr;</i></a>
 </section>
