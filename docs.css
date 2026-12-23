@@ -106,3 +106,21 @@
 .dlrow a.s{background:rgba(247,240,228,.04);border-color:rgba(247,240,228,.22);color:#f7f0e4}
 .dlrow a.s:hover{border-color:var(--violet);color:#fff}
 code.sha{display:block;white-space:normal;overflow-wrap:anywhere;word-break:break-all;margin-top:6px;font-size:.82rem}
+
+/* docs v30 */
+.t td:first-child{width:auto}
+.t td code{word-break:break-word}
+.steps .t{margin-top:6px}
+.dside .g{margin-top:20px}
+.t td code{word-break:normal;overflow-wrap:anywhere}
+#flags .t td:first-child code,#save .t td:first-child code,#noserver .t td:first-child code{white-space:nowrap}
+@media(max-width:900px){
+.t:not(:has(th:nth-child(3))) thead{display:none}
+.t:not(:has(th:nth-child(3))),.t:not(:has(th:nth-child(3))) tbody{display:block}
+.t:not(:has(th:nth-child(3))) tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
+.t:not(:has(th:nth-child(3))) td{display:block;padding:0;border:0}
+.t:not(:has(th:nth-child(3))) td:first-child{margin-bottom:6px}
+.t tr.grp{padding:22px 0 8px!important}
+.t:has(th:nth-child(3)) th,.t:has(th:nth-child(3)) td{display:table-cell;padding:12px 7px;font-size:14px}
+.t:has(th:nth-child(3)) th{font-size:10.5px;letter-spacing:.03em}
+}

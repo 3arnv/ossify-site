@@ -62,31 +62,11 @@ function loop(ts){if(vis)frame(ts);requestAnimationFrame(loop)}
 if(rm)frame(2000);else requestAnimationFrame(loop);
 new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(fx)}
 
-var dc=0,dsv=0,dl=0;
-function dash(){dc+=1+Math.floor(Math.random()*3);dl+=Math.random()<.94?1+Math.floor(Math.random()*3):0;if(dl>dc)dl=dc;dsv=dl*.002;$("dc").textContent=dc.toLocaleString();$("dp").textContent=Math.round(dl/dc*100)+"%";$("ds").textContent="$"+dsv.toFixed(2)}
-if($("dc")){dc=1200;dl=1128;dash();if(!rm)setInterval(dash,900)}
+var film=$("film");
+if(film&&!rm&&"IntersectionObserver" in window)new IntersectionObserver(function(e){if(e[0].isIntersecting){var p=film.play();if(p)p.catch(function(){})}else film.pause()},{threshold:.35}).observe(film);
 
-var R=[["my card got stolen yesterday","card got stolen","lost_or_stolen_card"],["how do i top up by bank transfer","top up by bank transfer","top_up_by_bank_transfer"],["why was my transfer reversed","transfer reversed","reverted_transfer"],["i want to cancel a payment","cancel a payment","cancel_transfer"]];
-var ri=0;function rule(){var x=R[ri++%R.length],m=$("rmsg"),o=$("rout");o.style.opacity=0;m.innerHTML=x[0].replace(x[1],'<span class="hl">'+x[1]+"</span>");setTimeout(function(){o.textContent=x[2];o.style.opacity=1},700)}
-if($("rmsg")){rule();if(!rm)setInterval(rule,3200)}
-
-var M=[["why was my transfer reversed",.98,"reverted_transfer","ok"],["what is the weather like today",.31,"sent to the big AI","up"],["i lost my card abroad",.97,"lost_or_stolen_card","ok"],["can you write me a poem",.22,"sent to the big AI","up"]];
-var mi=0;function mod(){var x=M[mi++%M.length];$("mmsg").textContent=x[0];$("mfill").style.width="0";$("mval").textContent="...";var o=$("mout");o.className="tag";o.innerHTML="&nbsp;";setTimeout(function(){$("mfill").style.width=x[1]*100+"%";$("mfill").style.background=x[1]>=.95?"var(--green)":"var(--peach)";$("mval").textContent=x[1].toFixed(2);o.className="tag "+x[3];o.textContent=x[2]},500)}
-if($("mmsg")){mod();if(!rm)setInterval(mod,3400)}
-
-var L=[["spot-check 1 of 20: local = big AI","g"],["agreement 97% over last 50","g"],["new case logged for retraining",""],["spot-check 1 of 20: local = big AI","g"],["agreement 71% over last 50","b"],["task switched back to big AI","r"],["retrained on 500 new calls","g"],["task back on local, agreement 96%","g"]];
-var li=0,lg=$("log");function logn(){var x=L[li++%L.length],d=document.createElement("div");d.className=x[1];d.textContent="> "+x[0];lg.appendChild(d);while(lg.children.length>7)lg.removeChild(lg.firstChild)}
-if(lg){for(var k=0;k<5;k++)logn();if(!rm)setInterval(logn,1300)}
-
-var T=[["$ python3 ossify.pyz serve --shadow",1],["listening on http://127.0.0.1:8787/v1",0],["big AI still answers every call",0],["",0],["calls seen            2,400",0],["would answer locally   91%",0],["matched the big AI     95%",0],["would have saved     $4.37",2],["disagreements saved to logs.jsonl.misses",0]];
-var tm=$("term");
-function typeTerm(){tm.innerHTML="";var i=0;(function next(){if(i>=T.length){var c=document.createElement("span");c.className="caret";tm.lastChild.appendChild(c);setTimeout(typeTerm,5000);return}
-var row=document.createElement("div"),s=T[i][0],j=0,ty=T[i][1];if(ty==2)row.style.color="var(--teal)";tm.appendChild(row);
-if(rm||!s){row.textContent=s||"\u00a0";i++;next();return}
-(function t(){row.textContent=s.slice(0,++j);if(j<s.length)setTimeout(t,ty==1?30:9);else{i++;setTimeout(next,ty==1?500:110)}})()})()}
-if(tm){var tio=new IntersectionObserver(function(e){if(e[0].isIntersecting){typeTerm();tio.disconnect()}});tio.observe(tm)}
-
-function calc(){var q=+$("q").value||0,c=+$("c").value||0,h=Math.min(100,Math.max(0,+$("h").value||0))/100,s=q*c*h;
-$("sv").textContent="$"+Math.round(s).toLocaleString();$("sv2").textContent="$"+Math.round(s*12).toLocaleString()+" a year \u00b7 spend today $"+Math.round(q*c).toLocaleString()+" a month"}
-if($("q")){["q","c","h"].forEach(function(i){$(i).addEventListener("input",calc)});calc()}
+function calc(){var p=$("m").value.split(","),q=Math.max(0,+$("q").value||0),w=Math.max(0,+$("w").value||0),h=Math.min(100,Math.max(0,+$("h").value||0))/100;
+var c=(w*4/3*p[0]+5*p[1])/1e6,s=q*c*h*.95;
+$("sv").textContent="$"+Math.round(s).toLocaleString();$("sv2").textContent="$"+Math.round(s*12).toLocaleString()+" a year \u00b7 spend today about $"+Math.round(q*c).toLocaleString()+" a month"}
+if($("q")){["m","q","w","h"].forEach(function(i){$(i).addEventListener("input",calc)});calc()}
 })();
