@@ -21,8 +21,8 @@
 <meta name="twitter:description" content="How to scan your AI calls, add Ossify to your app with no server, or run the full version beside it.">
 <meta name="twitter:image" content="https://tryossify.com/og.png">
 <link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=35">
-<link rel="stylesheet" href="docs.css?v=35">
+<link rel="stylesheet" href="style.css?v=36">
+<link rel="stylesheet" href="docs.css?v=36">
 </head>
 <body class="dp">
 <header class="nav">
@@ -83,7 +83,7 @@
 <tbody>
 <tr><td>What it is</td><td>One code file inside your app</td><td>A small program beside your app</td></tr>
 <tr><td>Needs a server</td><td>No</td><td>Yes, any machine with Python</td></tr>
-<tr><td>Calls it handled in our tests</td><td>46 to 89%</td><td>62 to 93%</td></tr>
+<tr><td>Calls it handled in our tests</td><td>66 to 91%</td><td>68 to 93%</td></tr>
 <tr><td>Keeps learning by itself</td><td>No, you export a new file</td><td>Yes, with <code>--learn</code></td></tr>
 <tr><td>Goes back to the big AI by itself if it slips</td><td>Yes, while your program stays running</td><td>Yes, and it remembers after a restart</td></tr>
 <tr><td>Dashboard</td><td>No</td><td>Yes</td></tr>
@@ -106,14 +106,14 @@
 <div class="code" data-lang="terminal"><pre><code>python3 ossify.pyz setup
 python3 ossify.pyz tickets.csv</code></pre></div><p><code>setup</code> installs the better model. The second line scans your file and saves <code>ossify_report.html</code>.</p>
 <h3>Check the file is the real one</h3>
-<p>56 KB, version 0.4.0. SHA-256: <code class="sha">435a3fb795a35acd4be82325433f2e44e1bf02772f732eb08857d27e5987e22b</code></p>
+<p>2.7 MB, version 0.5.0. SHA-256: <code class="sha">9a50f274420fbfd7a8c5fe48bf74c10eefc72ea08e66c7de6759fe794d4c2f9c</code></p>
 <p>On Mac run <code>shasum -a 256 ossify.pyz</code>. On Linux run <code>sha256sum ossify.pyz</code>. On Windows run <code>certutil -hashfile ossify.pyz SHA256</code>. The result should match.</p>
 <h3>If something goes wrong</h3>
 <div class="qa">
 <details><summary>&ldquo;python3 is not recognized&rdquo; on Windows</summary><p>Use <code>py</code> instead of <code>python3</code> in every command.</p></details>
 <details><summary>It says Python is too old</summary><p>Install a newer one from python.org, then open a new terminal.</p></details>
 <details><summary>It says it is using the simple small model</summary><p>The better model is not installed. Click the install button in the app, or run <code>python3 ossify.pyz setup</code>.</p></details>
-<details><summary>It is slow</summary><p>That is normal. Training uses your processor: about 10 minutes for 10,000 examples. Try a smaller file first.</p></details>
+<details><summary>It is slow</summary><p>That is normal. Training uses your processor: about 10 to 15 minutes, for 1,000 examples or for 10,000. Small files get trained four times, so that every example is tested while it is new.</p></details>
 <details><summary>The model will not download</summary><p>Your network may be blocking huggingface.co or pypi.org. Try another network, or email <a href="mailto:hello@tryossify.com?subject=Ossify%20install%20help">hello@tryossify.com</a>.</p></details>
 </div>
 <p>Tested on Windows, Mac and Linux.</p>
@@ -138,7 +138,7 @@ python3 ossify.pyz tickets.csv</code></pre></div><p><code>setup</code> installs 
 <div class="chips"><span>Supabase, Vercel, Cloudflare, Node, Deno, Python</span><span>No dependencies</span><span>Nothing to host</span></div>
 <p>Ossify can turn what it learned into one plain code file that lives inside your app. It answers the easy calls right there. The rest go to your AI as they do today.</p>
 <ol class="steps">
-<li><h3>Make the file</h3><div class="code" data-lang="terminal"><pre><code>python3 ossify.pyz export tickets.csv</code></pre></div><p>Or press <b>Get the file</b> in the app after a scan. This needs no <code>setup</code>. Add <code>--file ossify.ts</code> for TypeScript, <code>--file ossify.py</code> for Python, or <code>--file ossify.cjs</code> for older Node code that uses <code>require</code>.</p></li>
+<li><h3>Make the file</h3><div class="code" data-lang="terminal"><pre><code>python3 ossify.pyz export tickets.csv</code></pre></div><p>Or press <b>Get the file</b> in the app after a scan. If the better model is installed, it teaches the file first by rewording your examples thousands of ways. That takes about 10 to 15 minutes and the file answers more calls. Add <code>--quick</code> to skip it. Add <code>--file ossify.ts</code> for TypeScript, <code>--file ossify.py</code> for Python, or <code>--file ossify.cjs</code> for older Node code that uses <code>require</code>.</p></li>
 <li><h3>Put it next to your code and use it</h3><div class="code" data-lang="javascript"><pre><code>import { sort } from "./ossify.js";
 
 const label = await sort(message, () =&gt; askMyAI(message), { shadow: true });</code></pre></div><div class="code" data-lang="python"><pre><code>from ossify import sort
@@ -148,18 +148,20 @@ label = sort(message, lambda: ask_my_ai(message), shadow=True)</code></pre></div
 <li><h3>Go live</h3><p>Remove <code>shadow</code>. Now it answers when it is sure and asks your AI when it is not. It still double-checks about 1 in 20 of its own answers.</p></li>
 </ol>
 <h3>How well it works</h3>
-<p>It uses a simpler small model than the full version, so it answers fewer calls. These are public test messages it had never seen:</p>
+<p>It is smaller than the full version, so it answers a few calls less. It now knows how about 26,000 English words relate, so it can understand words that are not in your examples. These are public test messages it had never seen, with the better model installed:</p>
 <table class="t">
 <thead><tr><th>Data</th><th>Examples</th><th>Answered</th><th>Matched</th></tr></thead>
 <tbody>
-<tr><td>Bank support, 77 answers</td><td>10,000</td><td>86%</td><td>96%</td></tr>
-<tr><td>Assistant requests, 150 answers</td><td>18,000</td><td>89%</td><td>96%</td></tr>
-<tr><td>Voice commands, 18 answers</td><td>11,500</td><td>75%</td><td>97%</td></tr>
-<tr><td>Voice commands, 18 answers</td><td>1,500</td><td>53%</td><td>96%</td></tr>
-<tr><td>Voice commands, 4 answers</td><td>1,000</td><td>66%</td><td>99%</td></tr>
-<tr><td>Voice commands, 4 answers</td><td>300</td><td>46%</td><td>99%</td></tr>
+<tr><td>Bank support, 77 answers</td><td>10,000</td><td>90%</td><td>96%</td></tr>
+<tr><td>Assistant requests, 150 answers</td><td>18,000</td><td>91%</td><td>97%</td></tr>
+<tr><td>Voice commands, 18 answers</td><td>11,500</td><td>81%</td><td>96%</td></tr>
+<tr><td>Voice commands, 18 answers</td><td>1,500</td><td>67%</td><td>96%</td></tr>
+<tr><td>Voice commands, 4 answers</td><td>1,000</td><td>80%</td><td>99.7%</td></tr>
+<tr><td>Voice commands, 4 answers</td><td>300</td><td>66%</td><td>99.8%</td></tr>
 </tbody></table>
-<div class="callout warn"><b>Know this first.</b> It is easier to fool than the full version. In our tests up to 4% of messages that had nothing to do with the task still got an answer, and 12% of trick questions written to sound close to the task did. If your categories include a catch-all such as <code>general</code>, off-topic messages often land there: with two of those, 14% got an answer.</div>
+<p>Without the better model it still works, but answers less when you have few examples: 53% on the 1,500-example set and 46% on the 300-example set.</p>
+<p>The file is about 50 KB for a small task and 2 MB for one with 77 answers.</p>
+<div class="callout warn"><b>Know this first.</b> It is easier to fool than the full version. In our tests up to 4% of messages that had nothing to do with the task still got an answer, and 12% of trick questions written to sound close to the task did. If your categories include a catch-all such as <code>general</code>, off-topic messages often land there: with two of those, 17% got an answer.</div>
 <h3>Options</h3>
 <p>In Python the names are <code>check_every</code>, <code>on_check</code> and <code>on_ai</code>. The rest are the same.</p>
 <table class="t">
@@ -315,7 +317,7 @@ python3 ossify.pyz label messages.txt --prompt prompt.txt --model your-model</co
 <h2>Common questions</h2>
 <div class="qa">
 <details><summary>Do I need a server?</summary><p>No. The scan runs on your laptop, and the <a href="#noserver">no-server file</a> lives inside your app. Only the full version needs somewhere to run.</p></details>
-<details><summary>Do I need a graphics chip?</summary><p>No, and Ossify does not use one. Training takes about 10 minutes for 10,000 examples on a normal processor.</p></details>
+<details><summary>Do I need a graphics chip?</summary><p>No, and Ossify does not use one. Training takes about 10 to 15 minutes on a normal processor.</p></details>
 <details><summary>Which one should I pick?</summary><p>If your app runs on Supabase, Vercel or Cloudflare functions, start with the no-server file. If you already run your own server and want the biggest saving, use the full version.</p></details>
 <details><summary>What if it gets an answer wrong?</summary><p>Start in shadow mode, where it cannot. Once live, it only answers when it is sure and double-checks about 1 in 20. You can also <a href="#fixes">fix wrong answers</a>.</p></details>
 <details><summary>Does it write replies?</summary><p>No. It picks one answer from a fixed set. Calls where the AI writes text stay on the big AI.</p></details>
@@ -367,20 +369,20 @@ python3 ossify.pyz label messages.txt --prompt prompt.txt --model your-model</co
 </section>
 <section id="langs" data-k="Reference">
 <h2>Languages</h2>
-<p>The one-file version was tested in English and 10 more languages: Spanish, French, German, Portuguese, Hindi, Arabic, Thai, Japanese, Chinese and Korean. It matched 96 to 98% of the time and answered 58 to 81% of messages. The full version picks an English or a multilingual model by itself. We have tested that one in English and Spanish.</p>
+<p>The one-file version was tested in English and 10 more languages: Spanish, French, German, Portuguese, Hindi, Arabic, Thai, Japanese, Chinese and Korean. It matched 96 to 98% of the time and answered 58 to 83% of messages. The full version picks an English or a multilingual model by itself. We have tested that one in English and Spanish.</p>
 <p>Examples: MASSIVE voice commands, 18 answers, about 11,500 examples per language.</p>
 <table class="t">
 <thead><tr><th>Language, one-file version</th><th>Answered</th><th>Matched</th></tr></thead>
 <tbody>
-<tr><td>Japanese</td><td>81%</td><td>96%</td></tr>
-<tr><td>Chinese</td><td>77%</td><td>98%</td></tr>
-<tr><td>Thai</td><td>76%</td><td>96%</td></tr>
+<tr><td>Japanese</td><td>83%</td><td>96%</td></tr>
+<tr><td>Chinese</td><td>80%</td><td>97%</td></tr>
+<tr><td>Thai</td><td>78%</td><td>96%</td></tr>
 <tr><td>French</td><td>76%</td><td>97%</td></tr>
-<tr><td>Spanish</td><td>74%</td><td>97%</td></tr>
-<tr><td>Hindi</td><td>74%</td><td>97%</td></tr>
-<tr><td>Portuguese</td><td>73%</td><td>98%</td></tr>
+<tr><td>Spanish</td><td>75%</td><td>97%</td></tr>
+<tr><td>Hindi</td><td>76%</td><td>97%</td></tr>
+<tr><td>Portuguese</td><td>74%</td><td>98%</td></tr>
 <tr><td>German</td><td>70%</td><td>97%</td></tr>
-<tr><td>Arabic</td><td>59%</td><td>96%</td></tr>
+<tr><td>Arabic</td><td>60%</td><td>96%</td></tr>
 <tr><td>Korean</td><td>58%</td><td>97%</td></tr>
 </tbody></table>
 <p>To choose the full version's model yourself, set <code>OSSIFY_MODEL</code> before you scan.</p>
@@ -407,8 +409,8 @@ function sp(){var y=scrollY+150,k=0;S.forEach(function(s,i){if(s&&s.offsetTop<=y
 addEventListener("scroll",sp,{passive:true});sp();
 document.querySelectorAll(".code").forEach(function(c){var b=document.createElement("button");b.type="button";b.textContent="Copy";b.onclick=function(){var t=c.querySelector("code").textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent="Copied"},function(){b.textContent="Press Ctrl+C"});setTimeout(function(){b.textContent="Copy"},1600)};c.appendChild(b)});
 </script>
-<script src="docs.js?v=35" defer></script>
-<script src="track.js?v=35" defer></script>
+<script src="docs.js?v=36" defer></script>
+<script src="track.js?v=36" defer></script>
 <script data-goatcounter="https://tryossify.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
