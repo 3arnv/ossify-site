@@ -1,0 +1,10 @@
+# Ossify
+
+> Ossify answers the repeat AI calls that sort text into categories on your own computer: code rules first, a small model second, the big AI last. It is a local program that speaks the OpenAI, Claude and Gemini APIs, or one code file inside your app. Free to use, closed source.
+
+- [Guides](https://tryossify.com/docs.html): install, scan, no-server file, full version, Docker, servers, recipes
+- [API reference](https://tryossify.com/api.html): requests, replies, headers, errors, the code file, commands, settings, files
+- [Everything as plain text](https://tryossify.com/llms-full.txt)
+- [OpenAPI file for the local API](https://tryossify.com/openapi.json)
+- [Changelog](https://tryossify.com/changelog.html)
+- [License](https://tryossify.com/license.html)

@@ -1,0 +1,827 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Ossify local API",
+  "version": "0.6.0",
+  "description": "Runs on your own machine with `ossify serve`. It takes OpenAI, Claude and Gemini requests, answers the ones it is sure about, and passes the rest to your provider. Full docs: https://tryossify.com/api.html",
+  "license": {
+   "name": "Ossify Free Use License",
+   "url": "https://tryossify.com/license.html"
+  }
+ },
+ "servers": [
+  {
+   "url": "http://127.0.0.1:8787",
+   "description": "The default address"
+  }
+ ],
+ "security": [
+  {},
+  {
+   "OssifyKey": []
+  }
+ ],
+ "paths": {
+  "/v1/chat/completions": {
+   "post": {
+    "operationId": "createChatCompletion",
+    "summary": "Chat completions",
+    "description": "The same body as OpenAI's Chat Completions API.",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "description": "The same body as OpenAI's Chat Completions API.",
+        "additionalProperties": true
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "A reply in the provider's own shape. With stream it is text/event-stream.",
+      "headers": {
+       "X-Ossify-Tier": {
+        "description": "Who answered",
+        "schema": {
+         "type": "string",
+         "enum": [
+          "code",
+          "model",
+          "cache",
+          "llm"
+         ]
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true
+        },
+        "example": {
+         "id": "chatcmpl-ossify-3bbffd35bb8a4bac918fa6c6564b12c3",
+         "object": "chat.completion",
+         "created": 1798140314,
+         "model": "ossify-model",
+         "choices": [
+          {
+           "index": 0,
+           "finish_reason": "stop",
+           "logprobs": null,
+           "message": {
+            "role": "assistant",
+            "content": "refund",
+            "refusal": null
+           }
+          }
+         ],
+         "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+         }
+        }
+       },
+       "text/event-stream": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/BadRequest"
+     },
+     "403": {
+      "$ref": "#/components/responses/NeedsKey"
+     },
+     "502": {
+      "$ref": "#/components/responses/Unreachable"
+     }
+    }
+   }
+  },
+  "/v1/responses": {
+   "post": {
+    "operationId": "createResponse",
+    "summary": "Responses",
+    "description": "The same body as OpenAI's Responses API.",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "description": "The same body as OpenAI's Responses API.",
+        "additionalProperties": true
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "A reply in the provider's own shape. With stream it is text/event-stream.",
+      "headers": {
+       "X-Ossify-Tier": {
+        "description": "Who answered",
+        "schema": {
+         "type": "string",
+         "enum": [
+          "code",
+          "model",
+          "cache",
+          "llm"
+         ]
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true
+        }
+       },
+       "text/event-stream": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/BadRequest"
+     },
+     "403": {
+      "$ref": "#/components/responses/NeedsKey"
+     },
+     "502": {
+      "$ref": "#/components/responses/Unreachable"
+     }
+    }
+   }
+  },
+  "/v1/messages": {
+   "post": {
+    "operationId": "createMessage",
+    "summary": "Claude messages",
+    "description": "The same body as Anthropic's Messages API.",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "description": "The same body as Anthropic's Messages API.",
+        "additionalProperties": true
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "A reply in the provider's own shape. With stream it is text/event-stream.",
+      "headers": {
+       "X-Ossify-Tier": {
+        "description": "Who answered",
+        "schema": {
+         "type": "string",
+         "enum": [
+          "code",
+          "model",
+          "cache",
+          "llm"
+         ]
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true
+        }
+       },
+       "text/event-stream": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/BadRequest"
+     },
+     "403": {
+      "$ref": "#/components/responses/NeedsKey"
+     },
+     "502": {
+      "$ref": "#/components/responses/Unreachable"
+     }
+    }
+   }
+  },
+  "/v1beta/models/{model}:generateContent": {
+   "post": {
+    "operationId": "generateContent",
+    "summary": "Gemini",
+    "description": "The same body as Google's generateContent.",
+    "parameters": [
+     {
+      "name": "model",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "description": "The same body as Google's generateContent.",
+        "additionalProperties": true
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "A reply in the provider's own shape. With stream it is text/event-stream.",
+      "headers": {
+       "X-Ossify-Tier": {
+        "description": "Who answered",
+        "schema": {
+         "type": "string",
+         "enum": [
+          "code",
+          "model",
+          "cache",
+          "llm"
+         ]
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true
+        }
+       },
+       "text/event-stream": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/BadRequest"
+     },
+     "403": {
+      "$ref": "#/components/responses/NeedsKey"
+     },
+     "502": {
+      "$ref": "#/components/responses/Unreachable"
+     }
+    }
+   }
+  },
+  "/v1beta/models/{model}:streamGenerateContent": {
+   "post": {
+    "operationId": "streamGenerateContent",
+    "summary": "Gemini, streaming",
+    "description": "The same body as generateContent. Needs alt=sse to be answered here.",
+    "parameters": [
+     {
+      "name": "model",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "alt",
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "sse"
+       ]
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "description": "The same body as generateContent. Needs alt=sse to be answered here.",
+        "additionalProperties": true
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "A reply in the provider's own shape. With stream it is text/event-stream.",
+      "headers": {
+       "X-Ossify-Tier": {
+        "description": "Who answered",
+        "schema": {
+         "type": "string",
+         "enum": [
+          "code",
+          "model",
+          "cache",
+          "llm"
+         ]
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true
+        }
+       },
+       "text/event-stream": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/BadRequest"
+     },
+     "403": {
+      "$ref": "#/components/responses/NeedsKey"
+     },
+     "502": {
+      "$ref": "#/components/responses/Unreachable"
+     }
+    }
+   }
+  },
+  "/openai/deployments/{deployment}/chat/completions": {
+   "post": {
+    "operationId": "createAzureChatCompletion",
+    "summary": "Azure OpenAI",
+    "description": "The same body as Chat Completions. Start Ossify with --upstream.",
+    "parameters": [
+     {
+      "name": "deployment",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "api-version",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "description": "The same body as Chat Completions. Start Ossify with --upstream.",
+        "additionalProperties": true
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "A reply in the provider's own shape. With stream it is text/event-stream.",
+      "headers": {
+       "X-Ossify-Tier": {
+        "description": "Who answered",
+        "schema": {
+         "type": "string",
+         "enum": [
+          "code",
+          "model",
+          "cache",
+          "llm"
+         ]
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true
+        }
+       },
+       "text/event-stream": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/BadRequest"
+     },
+     "403": {
+      "$ref": "#/components/responses/NeedsKey"
+     },
+     "502": {
+      "$ref": "#/components/responses/Unreachable"
+     }
+    }
+   }
+  },
+  "/": {
+   "get": {
+    "operationId": "getNumbers",
+    "summary": "Get the numbers",
+    "responses": {
+     "200": {
+      "description": "Everything on the dashboard",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Numbers"
+        },
+        "example": {
+         "tasks": 1,
+         "switched_off": 0,
+         "code": 412,
+         "model": 508,
+         "cache": 0,
+         "llm": 80,
+         "errors": 0,
+         "cost_per_call": 0.002,
+         "cost_source": "estimate",
+         "saved_dollars": 1.84,
+         "mode": "on",
+         "learning": false,
+         "learned_at": null,
+         "by_task": [
+          {
+           "task": "Label the support ticket as billing, bug, refund or account. Reply with the labe",
+           "status": "on",
+           "local": 920,
+           "big_ai": 80,
+           "checked": 48,
+           "agreed": 47,
+           "would_answer": 0,
+           "would_agree": 0,
+           "cost_per_call": 0.002,
+           "saved": 1.84,
+           "would_save": 0.0
+          }
+         ],
+         "days": {
+          "2026-12-24": {
+           "local": 920,
+           "llm": 80,
+           "saved": 1.84
+          }
+         },
+         "events": [
+          {
+           "at": 1798140314.2,
+           "task": "Label the support ticket as billing, bug, refund or account. R",
+           "tier": "code",
+           "label": "refund",
+           "ms": 1
+          }
+         ]
+        }
+       }
+      }
+     },
+     "403": {
+      "$ref": "#/components/responses/NeedsKey"
+     }
+    }
+   }
+  },
+  "/dashboard": {
+   "get": {
+    "operationId": "getDashboard",
+    "summary": "Dashboard page",
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "A web page",
+      "content": {
+       "text/html": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/health": {
+   "get": {
+    "operationId": "getHealth",
+    "summary": "Health check",
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "It is up",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "ok"
+         ]
+        },
+        "example": {
+         "ok": true
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "securitySchemes": {
+   "OssifyKey": {
+    "type": "apiKey",
+    "in": "header",
+    "name": "X-Ossify-Key",
+    "description": "Only if you set one. Your provider's own key goes in its usual header."
+   }
+  },
+  "responses": {
+   "BadRequest": {
+    "description": "The body was broken or larger than 100 MB",
+    "content": {
+     "application/json": {
+      "schema": {
+       "$ref": "#/components/schemas/Error"
+      },
+      "example": {
+       "error": {
+        "message": "bad or oversized request body"
+       }
+      }
+     }
+    }
+   },
+   "NeedsKey": {
+    "description": "The X-Ossify-Key header is missing or wrong",
+    "content": {
+     "application/json": {
+      "schema": {
+       "$ref": "#/components/schemas/Error"
+      },
+      "example": {
+       "error": {
+        "message": "Ossify needs its key in the X-Ossify-Key header",
+        "type": "ossify_key",
+        "code": 403
+       }
+      }
+     }
+    }
+   },
+   "Unreachable": {
+    "description": "Your AI provider could not be reached",
+    "content": {
+     "application/json": {
+      "schema": {
+       "$ref": "#/components/schemas/Error"
+      },
+      "example": {
+       "error": {
+        "message": "Ossify could not reach the AI provider: ...",
+        "type": "upstream_unreachable",
+        "code": 502
+       }
+      }
+     }
+    }
+   }
+  },
+  "schemas": {
+   "Error": {
+    "type": "object",
+    "required": [
+     "error"
+    ],
+    "properties": {
+     "error": {
+      "type": "object",
+      "required": [
+       "message"
+      ],
+      "properties": {
+       "message": {
+        "type": "string"
+       },
+       "type": {
+        "type": "string"
+       },
+       "code": {
+        "type": "integer"
+       }
+      }
+     }
+    }
+   },
+   "Task": {
+    "type": "object",
+    "properties": {
+     "task": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "on",
+       "trial",
+       "off",
+       "none",
+       "switched off"
+      ]
+     },
+     "local": {
+      "type": "integer"
+     },
+     "big_ai": {
+      "type": "integer"
+     },
+     "checked": {
+      "type": "integer"
+     },
+     "agreed": {
+      "type": "integer"
+     },
+     "would_answer": {
+      "type": "integer"
+     },
+     "would_agree": {
+      "type": "integer"
+     },
+     "cost_per_call": {
+      "type": "number"
+     },
+     "saved": {
+      "type": "number"
+     },
+     "would_save": {
+      "type": "number"
+     }
+    }
+   },
+   "Numbers": {
+    "type": "object",
+    "properties": {
+     "mode": {
+      "type": "string",
+      "enum": [
+       "on",
+       "shadow",
+       "collecting"
+      ]
+     },
+     "tasks": {
+      "type": "integer"
+     },
+     "switched_off": {
+      "type": "integer"
+     },
+     "code": {
+      "type": "integer"
+     },
+     "model": {
+      "type": "integer"
+     },
+     "cache": {
+      "type": "integer"
+     },
+     "llm": {
+      "type": "integer"
+     },
+     "errors": {
+      "type": "integer"
+     },
+     "cost_per_call": {
+      "type": "number"
+     },
+     "cost_source": {
+      "type": "string",
+      "enum": [
+       "measured",
+       "estimate"
+      ]
+     },
+     "saved_dollars": {
+      "type": "number"
+     },
+     "learning": {
+      "type": "boolean"
+     },
+     "learned_at": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "by_task": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Task"
+      }
+     },
+     "days": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "object",
+       "properties": {
+        "local": {
+         "type": "integer"
+        },
+        "llm": {
+         "type": "integer"
+        },
+        "saved": {
+         "type": "number"
+        }
+       }
+      }
+     },
+     "events": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "at": {
+         "type": "number"
+        },
+        "task": {
+         "type": "string"
+        },
+        "tier": {
+         "type": "string"
+        },
+        "label": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "ms": {
+         "type": "integer"
+        }
+       }
+      }
+     },
+     "shadow": {
+      "type": "object",
+      "properties": {
+       "would_answer": {
+        "type": "integer"
+       },
+       "agreed": {
+        "type": "integer"
+       },
+       "would_save_dollars": {
+        "type": "number"
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

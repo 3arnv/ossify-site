@@ -21,8 +21,8 @@
 .code::before{content:attr(data-lang);display:block;padding:9px 16px;border-bottom:1px solid var(--line);font:500 11.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
 .code pre{margin:0;padding:16px;overflow:auto}
 .code code{background:none;border:0;padding:0;font:400 14px/1.6 var(--px);color:var(--cream);white-space:pre}
-.code button{position:absolute;top:5px;right:6px;height:28px;padding:0 11px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--mut);font:600 12px var(--sans);cursor:pointer}
-.code button:hover{color:var(--hi);border-color:rgba(247,240,228,.25)}
+
+.code button.copy:hover{color:var(--hi);border-color:rgba(247,240,228,.25)}
 .callout{border:1px solid var(--line);border-left:3px solid var(--violet);background:rgba(160,140,255,.06);border-radius:12px;padding:16px 20px;margin:22px 0;font:400 .98rem/1.7 var(--sans);color:#c9d2de}
 .callout.warn{border-left-color:var(--peach);background:rgba(250,179,135,.06)}
 .steps{list-style:none;counter-reset:s;padding:0;margin:22px 0 0}
@@ -121,3 +121,69 @@ code.sha{display:block;white-space:normal;overflow-wrap:anywhere;word-break:brea
 }
 
 code{font-variant-ligatures:none}
+
+/* docs v37 */
+.code button.copy,.tabs button.copy{position:absolute;top:5px;right:6px;height:28px;padding:0 11px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--mut);font:600 12px var(--sans);cursor:pointer}
+.tabs button.copy:hover{color:var(--hi);border-color:rgba(247,240,228,.25)}
+.code pre code .xc,.tabs pre code .xc{color:#8d9ab0}
+.code pre code .xk,.tabs pre code .xk{color:#b9acff}
+.code pre code .xs,.tabs pre code .xs{color:#ffc79f}
+.code pre code .xn,.tabs pre code .xn{color:#8fd6ff}
+.code pre code .xt,.tabs pre code .xt{color:#a9c4ff}
+.code pre code .xf,.tabs pre code .xf{color:#f7f0e4}
+.tabs{position:relative;margin:14px 0 18px;border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}
+.tabs .th{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;padding:5px 78px 5px 16px;min-height:38px;border-bottom:1px solid var(--line)}
+.dmain .tabs .th b{font:500 12.5px/1.3 var(--sans);color:var(--mut)}
+.tabs .th span{display:flex;gap:2px;flex-wrap:wrap}
+.tabs .th span button{height:28px;padding:0 10px;border:0;border-radius:8px;background:none;color:#94a0b3;font:600 12.5px var(--sans);cursor:pointer}
+.tabs .th span button:hover{color:var(--hi)}
+.tabs .th span button.on{background:var(--panel2);color:var(--peach)}
+.tabs pre{margin:0;padding:16px;overflow:auto}
+.tabs pre[hidden]{display:none}
+.dmain .tabs pre code{background:none;border:0;padding:0;font:400 14px/1.6 var(--px);color:var(--cream);white-space:pre}
+.tabs button:focus-visible,.code button:focus-visible,.code pre:focus-visible,.tabs pre:focus-visible{outline:2px solid var(--violet);outline-offset:-2px}
+.oses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0}
+.os{border:1px solid rgba(247,240,228,.16);border-radius:16px;background:var(--panel);padding:20px;scroll-margin-top:100px;min-width:0}
+.os>b,.dmain .os>b{display:block;font:500 22px/1.15 var(--disp);letter-spacing:-.03em}
+.os>small{display:block;margin:6px 0 16px;font:400 13.5px/1.5 var(--sans);color:var(--mut)}
+.dmain .os a.p{display:inline-flex;padding:13px 20px;border-radius:12px;background:var(--peach);color:#0b1220;font:600 15px/1 var(--sans);text-decoration:none}
+.dmain .os a.p:hover{background:#fbc19b}
+.os .code{margin:0;background:var(--bg)}.os .code pre code{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+.dmain .os p{margin:14px 0 0;font-size:.94rem;line-height:1.6}
+.dmain h3[id],.dmain h4[id]{scroll-margin-top:100px}
+.dmain h4{font:600 13px/1.3 var(--sans);color:var(--hi);margin:30px 0 4px}
+.attrs{list-style:none;padding:0;margin:0 0 10px;border-top:1px solid var(--line)}
+.dmain .attrs>li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);font-size:.95rem;line-height:1.65}
+.attrs .an{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:4px}
+.dmain .attrs .an code{background:none;border:0;padding:0;color:var(--hi);font:600 13.5px/1.5 var(--px);white-space:normal;overflow-wrap:anywhere}
+.attrs .an i{font:400 13px var(--sans);font-style:normal;color:#94a0b3}
+.attrs .an em{font:500 12.5px var(--sans);font-style:normal;color:#b9acff}
+.v{font:600 10.5px/1 var(--px);font-style:normal;letter-spacing:.04em;padding:4px 6px;border-radius:5px;background:rgba(160,140,255,.16);color:#c6bcff}
+.v.get{background:rgba(143,214,255,.13);color:#a5defe}.v.any{background:rgba(247,240,228,.1);color:var(--mut)}
+.dside a .v{float:right;font-size:9.5px;padding:3px 5px;margin-top:2px}
+.dmain .ep{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-4px 0 18px}
+.dmain .ep code{white-space:normal;overflow-wrap:anywhere}
+.dwrap.api{max-width:1440px;grid-template-columns:220px minmax(0,1fr);gap:56px}
+.api .dmain{max-width:none}
+.api .dmain section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:52px;align-items:start;scroll-margin-top:84px}
+.api .dmain section:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.api .dmain section>.atext:has(+.acode:empty){grid-column:1/-1;max-width:760px}
+.api .acode:empty{display:none}
+.api .acode{position:sticky;top:96px;max-height:calc(100vh - 112px);overflow:auto;scrollbar-width:thin;min-width:0}
+.api .atext{min-width:0}
+.api .acode>:first-child{margin-top:0}
+.api .acode pre{max-height:420px}
+.api .acode pre code,.dmain.api .acode pre code{font-size:13px}
+.api .dmain .acode .code code,.api .dmain .acode .tabs pre code{font-size:13px}
+.api .dmain h2{scroll-margin-top:100px}
+.api .dmain h2 .ha{left:-22px}
+.t.wide td:first-child{white-space:nowrap}
+.when{color:var(--dim)!important;margin-top:-8px!important}
+.lic p{color:#c9d2de}
+ol.plain[type=a]{list-style:lower-alpha}
+.dside .ext{color:var(--peach)}
+@media(max-width:1180px){.api .dmain section{grid-template-columns:minmax(0,1fr);gap:20px}.api .acode{position:static;max-height:none}}
+@media(max-width:900px){.dwrap.api{display:block}.oses{grid-template-columns:1fr}.tabs .th{padding-right:74px}.dmain section{scroll-margin-top:130px}.dmain h2,.os,.dmain h3[id]{scroll-margin-top:140px}}
+@media(max-width:900px){.t.wide th,.t.wide td{min-width:132px}}
+.code::before{padding:13px 16px 12px}
+@media(max-width:900px){.api .dmain section{scroll-margin-top:120px}}

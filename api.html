@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ossify API reference</title>
+<meta name="description" content="Every request, reply, option, command and error in Ossify, with examples in cURL, Python and Node.">
+<meta name="theme-color" content="#070b11">
+<link rel="canonical" href="https://tryossify.com/api.html">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ossify">
+<meta property="og:title" content="Ossify API reference">
+<meta property="og:description" content="Every request, reply, option, command and error in Ossify, with examples in cURL, Python and Node.">
+<meta property="og:url" content="https://tryossify.com/api.html">
+<meta property="og:image" content="https://tryossify.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ossify API reference">
+<meta name="twitter:description" content="Every request, reply, option, command and error in Ossify, with examples in cURL, Python and Node.">
+<meta name="twitter:image" content="https://tryossify.com/og.png">
+<link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=37">
+<link rel="stylesheet" href="docs.css?v=37">
+</head>
+<body class="dp">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+<a class="logo" href="index.html" aria-label="Ossify home"><svg class="mark" viewBox="-40 -46 80 92" aria-hidden="true"><g stroke="#0a0f17" stroke-width="1" stroke-linejoin="round"><polygon points="-38.1,0 -19.1,11 -19.1,33 -38.1,22" fill="#6f5fd6"/><polygon points="38.1,0 19.1,11 19.1,33 38.1,22" fill="#a08cff"/><polygon points="0,-44 19.1,-33 0,-22 -19.1,-33" fill="#fab387"/><polygon points="-19.1,11 0,22 0,44 -19.1,33" fill="#6f5fd6"/><polygon points="19.1,11 0,22 0,44 19.1,33" fill="#a08cff"/><polygon points="0,0 19.1,11 0,22 -19.1,11" fill="#fab387"/><polygon points="-38.1,-22 -19.1,-11 -19.1,11 -38.1,0" fill="#6f5fd6"/><polygon points="0,-22 -19.1,-11 -19.1,11 0,0" fill="#a08cff"/><polygon points="-19.1,-33 0,-22 -19.1,-11 -38.1,-22" fill="#fab387"/><polygon points="0,-22 19.1,-11 19.1,11 0,0" fill="#6f5fd6"/><polygon points="38.1,-22 19.1,-11 19.1,11 38.1,0" fill="#a08cff"/><polygon points="19.1,-33 38.1,-22 19.1,-11 0,-22" fill="#fab387"/></g></svg><span>Ossify</span></a>
+<nav class="r"><a class="pill pe" href="index.html#test">Free scan</a><a class="pill" href="docs.html">Docs</a><a class="pill cur" href="api.html" aria-current=page>API</a><a class="pill" href="docs.html#install">Download</a><a class="pill hide-s" href="docs.html#quickstart">Quick start</a><a class="pill hide-s" href="index.html#faq">FAQ</a><a class="pill hide-s" href="index.html#contact">Contact</a></nav>
+</header>
+<div class="dwrap api">
+<aside class="dside" aria-label="API menu">
+<input id="dq" class="dsearch" type="search" placeholder="Search the API" aria-label="Search the API" autocomplete="off">
+<div class="g">Start</div>
+<a href="#intro">Introduction</a>
+<div class="g">Local API</div>
+<a href="#base">Base URLs</a>
+<a href="#auth">Keys</a>
+<a href="#tier">Who answered</a>
+<a href="#eligible">Which calls it answers</a>
+<a href="#errors">Errors</a>
+<a href="#stream">Streaming</a>
+<a href="#structured">JSON and tools</a>
+<a href="#capacity">Limits</a>
+<div class="g">Endpoints</div>
+<a href="#chat">Chat completions<em class="v post">POST</em></a>
+<a href="#responses">Responses<em class="v post">POST</em></a>
+<a href="#messages">Claude messages<em class="v post">POST</em></a>
+<a href="#gemini">Gemini<em class="v post">POST</em></a>
+<a href="#azure">Azure OpenAI<em class="v post">POST</em></a>
+<a href="#other">Everything else<em class="v any">ANY</em></a>
+<a href="#stats">Get the numbers<em class="v get">GET</em></a>
+<a href="#dashboard">Dashboard<em class="v get">GET</em></a>
+<a href="#health">Health check<em class="v get">GET</em></a>
+<div class="g">The code file</div>
+<a href="#file">Overview</a>
+<a href="#sort">sort()</a>
+<a href="#answer">answer()</a>
+<div class="g">Commands</div>
+<a href="#cli">Overview</a>
+<a href="#cli-scan">ossify FILE</a>
+<a href="#cli-export">ossify export</a>
+<a href="#cli-serve">ossify serve</a>
+<a href="#cli-label">ossify label</a>
+<a href="#cli-prepare">ossify prepare</a>
+<a href="#cli-more">Small helpers</a>
+<div class="g">More</div>
+<a href="#env">Environment variables</a>
+<a href="#files">Files</a>
+<a href="#versions">Versions</a>
+<div class="g">More</div>
+<a class="ext" href="docs.html">Guides &rarr;</a>
+<p id="dnone" class="dnone" style="display:none">Nothing matches.</p>
+</aside>
+<main class="dmain" id="main">
+<section id="intro"><div class="atext"><h1>API reference</h1><p class="lede">Ossify has two ways in. Both give the answer you would have got from your AI, in the shape you already use.</p>
+<table class="t"><thead><tr><th></th><th>Local API</th><th>Code file</th></tr></thead><tbody><tr><td>What it is</td><td>A web address on your own machine that speaks your AI provider's language</td><td>A function inside your app</td></tr><tr><td>You change</td><td>One setting: the base URL</td><td>One line: wrap your AI call in <code>sort()</code></td></tr><tr><td>Works from</td><td>Any language</td><td>JavaScript, TypeScript, Python</td></tr><tr><td>Go to</td><td><a href="#base">Local API</a></td><td><a href="#file">The code file</a></td></tr></tbody></table>
+<p>You do not learn a new request format. You keep sending OpenAI, Claude or Gemini requests, and you keep getting OpenAI, Claude or Gemini replies.</p>
+<p>New here? <a href="docs.html#install">Install Ossify</a> and <a href="docs.html#quickstart">scan your data</a> first. For your AI coding tool, there is a <a href="llms-full.txt">plain text version</a> and an <a href="openapi.json">OpenAPI file</a>.</p></div><div class="acode"><div class="code" data-lang="Base URL"><pre tabindex="0"><code>http://127.0.0.1:8787/v1</code></pre></div><div class="code" data-lang="Try every example on this page"><pre tabindex="0"><code><span class="xc"># 1. Train on the made-up tickets</span>
+ossify demo
+ossify demo.jsonl
+
+<span class="xc"># 2. Start the local API</span>
+ossify serve</code></pre></div></div></section>
+<section id="base"><div class="atext"><h2>Base URLs</h2><p>Start the local API with <code>ossify serve</code>. It listens on <code>127.0.0.1:8787</code>, so only programs on the same computer can reach it until you <a href="#cli-serve">say otherwise</a>.</p>
+<p>Which address to use depends on your library, because some add <code>/v1</code> themselves.</p>
+<table class="t"><thead><tr><th>Library</th><th>Base URL</th></tr></thead><tbody><tr><td>OpenAI, and anything OpenAI-style</td><td><code>http://127.0.0.1:8787/v1</code></td></tr><tr><td>Claude</td><td><code>http://127.0.0.1:8787</code></td></tr><tr><td>Gemini</td><td><code>http://127.0.0.1:8787</code></td></tr><tr><td>Azure OpenAI</td><td><code>http://127.0.0.1:8787</code> as the endpoint</td></tr></tbody></table>
+<h3>Where calls go when Ossify does not answer</h3>
+<p>If you do not set <code>--upstream</code>, Ossify picks by looking at the request:</p>
+<table class="t"><thead><tr><th>The request has</th><th>It goes to</th></tr></thead><tbody><tr><td>An <code>x-goog-api-key</code> header, or a path starting with <code>/v1beta/</code></td><td><code>https://generativelanguage.googleapis.com</code></td></tr><tr><td>An <code>x-api-key</code> or <code>anthropic-version</code> header</td><td><code>https://api.anthropic.com/v1</code></td></tr><tr><td>Anything else</td><td><code>https://api.openai.com/v1</code></td></tr></tbody></table>
+<p>With <code>--upstream</code>, every call goes to that one address. Ossify removes <code>/v1</code> from the start of the path and adds the rest to it.</p></div><div class="acode"><div class="tabs"><div class="th"><b>Set the base URL</b><span><button type="button" data-l="python" class=on>Python</button><button type="button" data-l="javascript">Node</button><button type="button" data-l="go">Go</button><button type="button" data-l="java">Java</button><button type="button" data-l="ruby">Ruby</button></span></div><pre tabindex="0" data-l="python"><code><span class="xk">from</span> openai <span class="xk">import</span> OpenAI
+
+client = OpenAI(base_url=<span class="xs">"http://127.0.0.1:8787/v1"</span>)</code></pre><pre tabindex="0" data-l="javascript" hidden><code><span class="xk">import</span> OpenAI <span class="xk">from</span> <span class="xs">"openai"</span>;
+
+<span class="xk">const</span> client = <span class="xk">new</span> OpenAI({ baseURL: <span class="xs">"http://127.0.0.1:8787/v1"</span> });</code></pre><pre tabindex="0" data-l="go" hidden><code>client := openai.NewClient(
+    option.WithBaseURL(<span class="xs">"http://127.0.0.1:8787/v1"</span>),
+)</code></pre><pre tabindex="0" data-l="java" hidden><code>OpenAIClient client = OpenAIOkHttpClient.<span class="xt">builder</span>()
+    .<span class="xt">fromEnv</span>()
+    .<span class="xt">baseUrl</span>(<span class="xs">"http://127.0.0.1:8787/v1"</span>)
+    .<span class="xt">build</span>();</code></pre><pre tabindex="0" data-l="ruby" hidden><code>client = OpenAI::Client.new(
+  api_key: ENV[<span class="xs">"OPENAI_API_KEY"</span>],
+  base_url: <span class="xs">"http://127.0.0.1:8787/v1"</span>
+)</code></pre></div><div class="code" data-lang="Another provider"><pre tabindex="0"><code>ossify serve --upstream https://openrouter.ai/api/v1
+ossify serve --upstream https://YOUR-NAME.openai.azure.com</code></pre></div></div></section>
+<section id="auth"><div class="atext"><h2>Keys</h2><p>Two different keys can be involved.</p>
+<h4>Headers you send</h4><ul class="attrs"><li><div class="an"><code>Authorization, x-api-key, api-key, x-goog-api-key</code><i>header</i><em>from your app</em></div><div>Your AI provider's own key, as you send it today. Ossify passes it on unchanged and never saves it.</div></li><li><div class="an"><code>X-Ossify-Key</code><i>header</i><em>only if you set one</em></div><div>A password for Ossify itself. Set it with <code>OSSIFY_KEY</code> or <code>--key</code>, at least 16 characters. Ossify removes this header before a call goes to your provider.</div></li></ul>
+<p>Without an Ossify key, anyone who can reach the port can use it. That is fine on your own computer or a private network. Set a key before you open it to more than that.</p>
+<p><a href="#health"><code>/health</code></a> and the empty <a href="#dashboard">dashboard page</a> never need the key. The numbers on the dashboard do.</p></div><div class="acode"><div class="tabs"><div class="th"><b>Send both keys</b><span><button type="button" data-l="curl" class=on>cURL</button><button type="button" data-l="python">Python</button><button type="button" data-l="javascript">Node</button></span></div><pre tabindex="0" data-l="curl"><code>curl http://127.0.0.1:8787/v1/chat/completions <span class="xs">\</span>
+  -H <span class="xs">"Authorization: Bearer </span>$OPENAI_API_KEY<span class="xs">"</span> <span class="xs">\</span>
+  -H <span class="xs">"X-Ossify-Key: </span>$OSSIFY_KEY<span class="xs">"</span> <span class="xs">\</span>
+  -H <span class="xs">"Content-Type: application/json"</span> <span class="xs">\</span>
+  -d <span class="xs">'{</span>
+<span class="xs">    "model": "your-model",</span>
+<span class="xs">    "messages": [</span>
+<span class="xs">      {"role": "system", "content": "Label the support ticket as billing, bug, refund or account. Reply with the label only."},</span>
+<span class="xs">      {"role": "user", "content": "want my money back please help"}</span>
+<span class="xs">    ]</span>
+<span class="xs">  }'</span></code></pre><pre tabindex="0" data-l="python" hidden><code><span class="xk">import</span> os
+
+<span class="xk">from</span> openai <span class="xk">import</span> OpenAI
+
+client = OpenAI(
+    base_url=<span class="xs">"http://127.0.0.1:8787/v1"</span>,
+    default_headers={<span class="xs">"X-Ossify-Key"</span>: os.environ[<span class="xs">"OSSIFY_KEY"</span>]},
+)</code></pre><pre tabindex="0" data-l="javascript" hidden><code><span class="xk">import</span> OpenAI <span class="xk">from</span> <span class="xs">"openai"</span>;
+
+<span class="xk">const</span> client = <span class="xk">new</span> OpenAI({
+  baseURL: <span class="xs">"http://127.0.0.1:8787/v1"</span>,
+  defaultHeaders: { <span class="xs">"X-Ossify-Key"</span>: process.env.OSSIFY_KEY },
+});</code></pre></div><div class="code" data-lang="403 without the key"><pre tabindex="0"><code>{
+  <span class="xt">"error"</span>: {
+    <span class="xt">"message"</span>: <span class="xs">"Ossify needs its key in the X-Ossify-Key header"</span>,
+    <span class="xt">"type"</span>: <span class="xs">"ossify_key"</span>,
+    <span class="xt">"code"</span>: <span class="xn">403</span>
+  }
+}</code></pre></div></div></section>
+<section id="tier"><div class="atext"><h2>Who answered</h2><p>Every reply has an <code>X-Ossify-Tier</code> header.</p>
+<h4>Values</h4><ul class="attrs"><li><div class="an"><code>code</code><i></i><em>free</em></div><div>Code rules answered, or one of your <a href='docs.html#fixes'>fixes</a>.</div></li><li><div class="an"><code>model</code><i></i><em>free</em></div><div>The small model on your computer answered.</div></li><li><div class="an"><code>cache</code><i></i><em>free</em></div><div>An exact repeat, answered from memory. Only with <code>--cache</code>.</div></li><li><div class="an"><code>llm</code><i></i><em>your usual price</em></div><div>Your AI provider answered. This includes double-checks and everything in shadow mode.</div></li><li><div class="an"><code>ossify</code><i></i></div><div>Ossify's own pages and errors, such as <code>/health</code> or a missing key.</div></li></ul>
+<h3>How a local answer looks</h3>
+<p>It has the same fields your provider sends. Three things tell it apart:</p>
+<ul class="plain"><li><code>model</code> is <code>ossify-code</code> or <code>ossify-model</code>.</li><li>Every token count is <code>0</code>, because you paid for none.</li><li>The <code>id</code> has <code>ossify</code> in it.</li></ul>
+<p>If your code checks the model name or adds up tokens, allow for these.</p></div><div class="acode"><div class="tabs"><div class="th"><b>Read the header</b><span><button type="button" data-l="curl" class=on>cURL</button><button type="button" data-l="python">Python</button><button type="button" data-l="javascript">Node</button></span></div><pre tabindex="0" data-l="curl"><code>curl -si http://127.0.0.1:8787/v1/chat/completions <span class="xs">\</span>
+  -H <span class="xs">"Authorization: Bearer </span>$OPENAI_API_KEY<span class="xs">"</span> <span class="xs">\</span>
+  -H <span class="xs">"Content-Type: application/json"</span> <span class="xs">\</span>
+  -d <span class="xs">'{"model": "your-model", "messages": [</span>
+<span class="xs">        {"role": "system", "content": "Label the support ticket as billing, bug, refund or account. Reply with the label only."},</span>
+<span class="xs">        {"role": "user", "content": "want my money back please help"}]}'</span> | grep -i x-ossify-tier</code></pre><pre tabindex="0" data-l="python" hidden><code><span class="xk">from</span> openai <span class="xk">import</span> OpenAI
+
+client = OpenAI(base_url=<span class="xs">"http://127.0.0.1:8787/v1"</span>)
+raw = client.chat.completions.with_raw_response.create(
+    model=<span class="xs">"your-model"</span>,
+    messages=[
+        {<span class="xs">"role"</span>: <span class="xs">"system"</span>, <span class="xs">"content"</span>: <span class="xs">"Label the support ticket as billing, bug, refund or account. Reply with the label only."</span>},
+        {<span class="xs">"role"</span>: <span class="xs">"user"</span>, <span class="xs">"content"</span>: <span class="xs">"want my money back please help"</span>},
+    ],
+)
+print(raw.headers[<span class="xs">"x-ossify-tier"</span>])
+print(raw.parse().choices[<span class="xn">0</span>].message.content)</code></pre><pre tabindex="0" data-l="javascript" hidden><code><span class="xk">import</span> OpenAI <span class="xk">from</span> <span class="xs">"openai"</span>;
+
+<span class="xk">const</span> client = <span class="xk">new</span> OpenAI({ baseURL: <span class="xs">"http://127.0.0.1:8787/v1"</span> });
+<span class="xk">const</span> { data, response } = <span class="xk">await</span> client.chat.completions.create({
+  model: <span class="xs">"your-model"</span>,
+  messages: [
+    { role: <span class="xs">"system"</span>, content: <span class="xs">"Label the support ticket as billing, bug, refund or account. Reply with the label only."</span> },
+    { role: <span class="xs">"user"</span>, content: <span class="xs">"want my money back please help"</span> },
+  ],
+}).withResponse();
+console.log(response.headers.get(<span class="xs">"x-ossify-tier"</span>));
+console.log(data.choices[<span class="xn">0</span>].message.content);</code></pre></div><div class="code" data-lang="Headers"><pre tabindex="0"><code>HTTP/1.1 200 OK
+Content-Type: application/json
+X-Ossify-Tier: model</code></pre></div></div></section>
+<section id="eligible"><div class="atext"><h2>Which calls it answers</h2><p>Ossify answers a call only when all of these are true. Any other call goes to your provider unchanged.</p>
+<ul class="plain">
+<li>It is a <a href="#chat">Chat</a>, <a href="#responses">Responses</a>, <a href="#messages">Claude Messages</a> or <a href="#gemini">Gemini</a> call.</li>
+<li>It has instructions Ossify was trained on, and one new user message. Example messages before it are fine if they are the same on every call.</li>
+<li>It is text only: no images, audio or files.</li>
+<li>It asks for one reply, not several.</li>
+<li>It has no tools, or it forces exactly one tool.</li>
+<li>Ossify is sure of the answer.</li>
+</ul>
+<h3>Always sent to your provider</h3>
+<table class="t"><thead><tr><th>Kind of call</th><th>Why</th></tr></thead><tbody><tr><td>Longer chats</td><td>The answer depends on what was said before</td></tr><tr><td>Tools the AI may choose between</td><td>Ossify picks answers, not actions</td></tr><tr><td><code>n</code> above 1, or <code>candidateCount</code> above 1</td><td>Ossify has one answer</td></tr><tr><td><code>logprobs</code>, <code>top_logprobs</code>, <code>functions</code>, <code>audio</code>, <code>web_search_options</code>, <code>previous_response_id</code>, <code>conversation</code>, <code>background</code>, <code>mcp_servers</code>, <code>cachedContent</code></td><td>They need the real provider</td></tr><tr><td>Embeddings, images, files, batches, models and every other address</td><td>Passed straight through</td></tr></tbody></table>
+<h3>How prompts are matched</h3>
+<p>Each different prompt is its own task. Dates, times, weekdays, long numbers and ids inside a prompt are ignored, so <code>Today is March 3</code> does not make a new task each day. Any other change to the wording does.</p>
+<p>If your training file had no prompts in it, Ossify tries each new prompt on 20 live calls first and only answers it if they match.</p>
+<p>A tool's definition and a JSON format count as part of the prompt. Change them and it is a new task.</p></div><div class="acode"><div class="code" data-lang="Can be answered here"><pre tabindex="0"><code>{
+  <span class="xt">"model"</span>: <span class="xs">"your-model"</span>,
+  <span class="xt">"messages"</span>: [
+    {
+      <span class="xt">"role"</span>: <span class="xs">"system"</span>,
+      <span class="xt">"content"</span>: <span class="xs">"Label the support ticket as billing, bug, refund or account. Reply with the label only."</span>
+    },
+    {
+      <span class="xt">"role"</span>: <span class="xs">"user"</span>,
+      <span class="xt">"content"</span>: <span class="xs">"want my money back please help"</span>
+    }
+  ]
+}</code></pre></div><div class="code" data-lang="Goes to your provider: a longer chat"><pre tabindex="0"><code>{
+  <span class="xt">"model"</span>: <span class="xs">"your-model"</span>,
+  <span class="xt">"messages"</span>: [
+    {
+      <span class="xt">"role"</span>: <span class="xs">"system"</span>,
+      <span class="xt">"content"</span>: <span class="xs">"Label the support ticket as billing, bug, refund or account. Reply with the label only."</span>
+    },
+    {
+      <span class="xt">"role"</span>: <span class="xs">"user"</span>,
+      <span class="xt">"content"</span>: <span class="xs">"hi"</span>
+    },
+    {
+      <span class="xt">"role"</span>: <span class="xs">"assistant"</span>,
+      <span class="xt">"content"</span>: <span class="xs">"account"</span>
+    },
+    {
+      <span class="xt">"role"</span>: <span class="xs">"user"</span>,
+      <span class="xt">"content"</span>: <span class="xs">"no, I meant my invoice"</span>
+    }
+  ]
+}</code></pre></div></div></section>
+<section id="errors"><div class="atext"><h2>Errors</h2><p>Errors from your AI provider reach your app unchanged: same status, same body, same headers. Your retry code keeps working. Ossify adds four of its own.</p>
+<table class="t wide"><thead><tr><th>Status</th><th><code>error.type</code></th><th>What happened</th><th>What to do</th></tr></thead><tbody><tr><td><code>400</code></td><td>none</td><td>The request body was broken, or larger than 100 MB</td><td>Fix the request. Do not retry</td></tr><tr><td><code>403</code></td><td><code>ossify_key</code></td><td>The <code>X-Ossify-Key</code> header is missing or wrong</td><td>Send the right key</td></tr><tr><td><code>403</code></td><td>none</td><td><code>GET /</code> was opened through another website's name</td><td>Use <code>127.0.0.1</code> or <code>localhost</code>, or set a key</td></tr><tr><td><code>502</code></td><td><code>upstream_unreachable</code></td><td>Ossify could not reach your AI provider</td><td>Retry. Official libraries do this by themselves</td></tr></tbody></table>
+<h3>When something breaks inside Ossify</h3>
+<p>If the small model fails or the trained files cannot be read, calls go to your provider. If the disk is full, calls still get answered and only the saving stops. The terminal says what happened.</p>
+<p>If Ossify itself is not running, your app gets a connection error. Use something that <a href="docs.html#server">restarts it</a>, and keep your library's retries on.</p></div><div class="acode"><div class="code" data-lang="502"><pre tabindex="0"><code>{
+  <span class="xt">"error"</span>: {
+    <span class="xt">"message"</span>: <span class="xs">"Ossify could not reach the AI provider: [Errno 111] Connection refused"</span>,
+    <span class="xt">"type"</span>: <span class="xs">"upstream_unreachable"</span>,
+    <span class="xt">"code"</span>: <span class="xn">502</span>
+  }
+}</code></pre></div><div class="tabs"><div class="th"><b>Go straight to your AI if Ossify is down</b><span><button type="button" data-l="python" class=on>Python</button><button type="button" data-l="javascript">Node</button></span></div><pre tabindex="0" data-l="python"><code><span class="xk">from</span> openai <span class="xk">import</span> APIConnectionError, APIStatusError, OpenAI
+
+direct = OpenAI()
+ossify = OpenAI(base_url=<span class="xs">"http://127.0.0.1:8787/v1"</span>, max_retries=<span class="xn">2</span>)
+
+
+<span class="xk">def</span> <span class="xf">ask</span>(**call):
+    <span class="xk">try</span>:
+        <span class="xk">return</span> ossify.chat.completions.create(**call)
+    <span class="xk">except</span> APIConnectionError:
+        <span class="xk">return</span> direct.chat.completions.create(**call)
+    <span class="xk">except</span> APIStatusError <span class="xk">as</span> error:
+        <span class="xk">if</span> (error.body <span class="xk">or</span> {}).get(<span class="xs">"type"</span>) == <span class="xs">"upstream_unreachable"</span>:
+            <span class="xk">return</span> direct.chat.completions.create(**call)
+        <span class="xk">raise</span></code></pre><pre tabindex="0" data-l="javascript" hidden><code><span class="xk">import</span> OpenAI <span class="xk">from</span> <span class="xs">"openai"</span>;
+
+<span class="xk">const</span> direct = <span class="xk">new</span> OpenAI();
+<span class="xk">const</span> ossify = <span class="xk">new</span> OpenAI({ baseURL: <span class="xs">"http://127.0.0.1:8787/v1"</span>, maxRetries: <span class="xn">2</span> });
+
+<span class="xk">async</span> <span class="xk">function</span> ask(call) {
+  <span class="xk">try</span> {
+    <span class="xk">return</span> <span class="xk">await</span> ossify.chat.completions.create(call);
+  } <span class="xk">catch</span> (error) {
+    <span class="xk">const</span> down = error <span class="xk">instanceof</span> OpenAI.APIConnectionError || error.type === <span class="xs">"upstream_unreachable"</span>;
+    <span class="xk">if</span> (!down) <span class="xk">throw</span> error;
+    <span class="xk">return</span> direct.chat.completions.create(call);
+  }
+}</code></pre></div></div></section>
+<section id="stream"><div class="atext"><h2>Streaming</h2><p>Streaming works as it does today. If Ossify answers, the whole label comes in one piece, followed by the usual ending. If your AI answers, its pieces are passed on as they arrive.</p>
+<table class="t"><thead><tr><th>API</th><th>How a local answer streams</th></tr></thead><tbody><tr><td>Chat</td><td>One chunk with the label, one with <code>finish_reason</code>, a usage chunk if you asked for it, then <code>[DONE]</code></td></tr><tr><td>Responses</td><td>Every event from <code>response.created</code> to <code>response.completed</code></td></tr><tr><td>Claude</td><td>Every event from <code>message_start</code> to <code>message_stop</code></td></tr><tr><td>Gemini</td><td>One chunk. Needs <code>alt=sse</code>, which Google's libraries send</td></tr></tbody></table></div><div class="acode"><div class="tabs"><div class="th"><b>Stream a reply</b><span><button type="button" data-l="python" class=on>Python</button><button type="button" data-l="javascript">Node</button></span></div><pre tabindex="0" data-l="python"><code><span class="xk">from</span> openai <span class="xk">import</span> OpenAI
+
+client = OpenAI(base_url=<span class="xs">"http://127.0.0.1:8787/v1"</span>)
+stream = client.chat.completions.create(
+    model=<span class="xs">"your-model"</span>,
+    stream=<span class="xn">True</span>,
+    messages=[
+        {<span class="xs">"role"</span>: <span class="xs">"system"</span>, <span class="xs">"content"</span>: <span class="xs">"Label the support ticket as billing, bug, refund or account. Reply with the label only."</span>},
+        {<span class="xs">"role"</span>: <span class="xs">"user"</span>, <span class="xs">"content"</span>: <span class="xs">"want my money back please help"</span>},
+    ],
+)
+<span class="xk">for</span> chunk <span class="xk">in</span> stream:
+    <span class="xk">if</span> chunk.choices:
+        print(chunk.choices[<span class="xn">0</span>].delta.content <span class="xk">or</span> <span class="xs">""</span>, end=<span class="xs">""</span>)</code></pre><pre tabindex="0" data-l="javascript" hidden><code><span class="xk">import</span> OpenAI <span class="xk">from</span> <span class="xs">"openai"</span>;
+
+<span class="xk">const</span> client = <span class="xk">new</span> OpenAI({ baseURL: <span class="xs">"http://127.0.0.1:8787/v1"</span> });
+<span class="xk">const</span> stream = <span class="xk">await</span> client.chat.completions.create({
+  model: <span class="xs">"your-model"</span>,
+  stream: <span class="xn">true</span>,
+  messages: [
+    { role: <span class="xs">"system"</span>, content: <span class="xs">"Label the support ticket as billing, bug, refund or account. Reply with the label only."</span> },
+    { role: <span class="xs">"user"</span>, content: <span class="xs">"want my money back please help"</span> },
+  ],
+});
+<span class="xk">for</span> <span class="xk">await</span> (<span class="xk">const</span> chunk <span class="xk">of</span> stream) {
+  process.stdout.write(chunk.choices[<span class="xn">0</span>]?.delta?.content ?? <span class="xs">""</span>);
+}</code></pre></div><div class="code" data-lang="What arrives"><pre tabindex="0"><code>data: {"id": "chatcmpl-ossify-...", "choices": [{"index": 0, "delta": {"role": "assistant", "content": "refund"}, "logprobs": null, "finish_reason": null}], ...}
+
+data: {"id": "chatcmpl-ossify-...", "choices": [{"index": 0, "delta": {}, "logprobs": null, "finish_reason": "stop"}], ...}
+
+data: [DONE]</code></pre></div></div></section>
+<section id="structured"><div class="atext"><h2>JSON and tools</h2><p>If your app asks for JSON, or forces one tool, Ossify learns the whole JSON answer and gives it back.</p>
+<ul class="plain">
+<li>It answers only when the learned answer is valid JSON. Plain text never lands in a JSON reply.</li>
+<li>It works best when the JSON holds only the category. If it also has a free text field such as <code>reason</code>, every answer is different and Ossify cannot learn it.</li>
+<li>Your library still checks the answer against your schema, as it does today.</li>
+</ul>
+<table class="t wide"><thead><tr><th>API</th><th>JSON answers</th><th>Forced tool</th></tr></thead><tbody><tr><td>Chat</td><td><code>response_format</code></td><td><code>tool_choice</code> naming a function, or <code>"required"</code> with one tool</td></tr><tr><td>Responses</td><td><code>text.format</code></td><td><code>tool_choice</code> naming a function, or <code>"required"</code> with one tool</td></tr><tr><td>Claude</td><td><code>output_config.format</code></td><td><code>tool_choice</code> of type <code>tool</code>, or <code>any</code> with one tool</td></tr><tr><td>Gemini</td><td><code>responseMimeType</code> and <code>responseSchema</code></td><td>Goes to Gemini</td></tr></tbody></table></div><div class="acode"><div class="tabs"><div class="th"><b>Ask for JSON</b><span><button type="button" data-l="python" class=on>Python</button><button type="button" data-l="javascript">Node</button></span></div><pre tabindex="0" data-l="python"><code><span class="xk">from</span> typing <span class="xk">import</span> Literal
+
+<span class="xk">from</span> openai <span class="xk">import</span> OpenAI
+<span class="xk">from</span> pydantic <span class="xk">import</span> BaseModel
+
+
+<span class="xk">class</span> Ticket(BaseModel):
+    category: Literal[<span class="xs">"billing"</span>, <span class="xs">"bug"</span>, <span class="xs">"refund"</span>, <span class="xs">"account"</span>]
+
+
+client = OpenAI(base_url=<span class="xs">"http://127.0.0.1:8787/v1"</span>)
+reply = client.chat.completions.parse(
+    model=<span class="xs">"your-model"</span>,
+    response_format=Ticket,
+    messages=[
+        {<span class="xs">"role"</span>: <span class="xs">"system"</span>, <span class="xs">"content"</span>: <span class="xs">"Label the support ticket."</span>},
+        {<span class="xs">"role"</span>: <span class="xs">"user"</span>, <span class="xs">"content"</span>: <span class="xs">"want my money back please help"</span>},
+    ],
+)
+print(reply.choices[<span class="xn">0</span>].message.parsed.category)</code></pre><pre tabindex="0" data-l="javascript" hidden><code><span class="xk">import</span> OpenAI <span class="xk">from</span> <span class="xs">"openai"</span>;
+<span class="xk">import</span> { zodResponseFormat } <span class="xk">from</span> <span class="xs">"openai/helpers/zod"</span>;
+<span class="xk">import</span> { z } <span class="xk">from</span> <span class="xs">"zod"</span>;
+
+<span class="xk">const</span> Ticket = z.object({ category: z.<span class="xk">enum</span>([<span class="xs">"billing"</span>, <span class="xs">"bug"</span>, <span class="xs">"refund"</span>, <span class="xs">"account"</span>]) });
+
+<span class="xk">const</span> client = <span class="xk">new</span> OpenAI({ baseURL: <span class="xs">"http://127.0.0.1:8787/v1"</span> });
+<span class="xk">const</span> reply = <span class="xk">await</span> client.chat.completions.parse({
+  model: <span class="xs">"your-model"</span>,
+  response_format: zodResponseFormat(Ticket, <span class="xs">"ticket"</span>),
+  messages: [
+    { role: <span class="xs">"system"</span>, content: <span class="xs">"Label the support ticket."</span> },
+    { role: <span class="xs">"user"</span>, content: <span class="xs">"want my money back please help"</span> },
+  ],
+});
+console.log(reply.choices[<span class="xn">0</span>].message.parsed.category);</code></pre></div></div></section>
+<section id="capacity"><div class="atext"><h2>Limits</h2><p>Ossify has no rate limit. Your provider's limits still apply to the calls it passes on.</p>
+<table class="t"><thead><tr><th>What</th><th>Limit</th></tr></thead><tbody><tr><td>Request body</td><td>100 MB</td></tr><tr><td>Waiting for your provider</td><td>10 minutes without data</td></tr><tr><td>Reply it can learn from</td><td>1 MB. Longer ones are passed on and not learned</td></tr><tr><td>Memory for <code>--cache</code></td><td>5,000 replies, 200 KB each, kept for 24 hours</td></tr><tr><td>Log file</td><td>500 MB, then saving stops and the terminal says so</td></tr><tr><td>Days kept in the numbers</td><td>400, with the last 30 in the report</td></tr><tr><td>Examples used in training</td><td>At least 100 different ones for each task</td></tr></tbody></table>
+<p>Not supported: WebSockets and OpenAI's Realtime API, and Amazon Bedrock's own API.</p>
+<h3>Speed</h3>
+<p>Code rules take under 1 ms and the small model about 35 ms, on 2 processor cores with no graphics chip.</p></div><div class="acode"></div></section>
+<section id="chat"><div class="atext"><h2>Chat completions</h2><p class="ep"><em class="v post">POST</em><code>/v1/chat/completions</code></p><p>Send the same body you send today. Ossify reads these fields and ignores the rest. The whole body goes to your provider if Ossify does not answer.</p><h4>Body</h4><ul class="attrs"><li><div class="an"><code>messages</code><i>array</i><em>required</em></div><div>One <code>system</code> or <code>developer</code> message with your instructions, then one <code>user</code> message. Same example messages in between are fine.</div></li><li><div class="an"><code>model</code><i>string</i><em>optional</em></div><div>Used only when the call goes to your provider.</div></li><li><div class="an"><code>stream</code><i>boolean</i><em>optional</em></div><div><a href='#stream'>Stream</a> the reply.</div></li><li><div class="an"><code>stream_options.include_usage</code><i>boolean</i><em>optional</em></div><div>Adds a last chunk with token counts, all <code>0</code> for a local answer.</div></li><li><div class="an"><code>response_format</code><i>object</i><em>optional</em></div><div><a href='#structured'>JSON answers</a>.</div></li><li><div class="an"><code>tools, tool_choice</code><i>array, object</i><em>optional</em></div><div>Can be answered here only if one tool is forced.</div></li><li><div class="an"><code>n</code><i>integer</i><em>optional</em></div><div>Must be 1 or missing to be answered here.</div></li></ul><h4>A local reply</h4><ul class="attrs"><li><div class="an"><code>id</code><i>string</i></div><div>Starts with <code>chatcmpl-ossify-</code>.</div></li><li><div class="an"><code>model</code><i>string</i></div><div><code>ossify-code</code> or <code>ossify-model</code>.</div></li><li><div class="an"><code>choices</code><i>array</i></div><div>Always one choice. <code>message.content</code> is the label, exactly as it was in your examples. For a forced tool, it is in <code>message.tool_calls</code>.</div></li><li><div class="an"><code>usage</code><i>object</i></div><div>All <code>0</code>.</div></li></ul></div><div class="acode"><div class="tabs"><div class="th"><b>Label a ticket</b><span><button type="button" data-l="curl" class=on>cURL</button><button type="button" data-l="python">Python</button><button type="button" data-l="javascript">Node</button><button type="button" data-l="go">Go</button></span></div><pre tabindex="0" data-l="curl"><code>curl http://127.0.0.1:8787/v1/chat/completions <span class="xs">\</span>
+  -H <span class="xs">"Authorization: Bearer </span>$OPENAI_API_KEY<span class="xs">"</span> <span class="xs">\</span>
+  -H <span class="xs">"Content-Type: application/json"</span> <span class="xs">\</span>
+  -d <span class="xs">'{</span>
+<span class="xs">    "model": "your-model",</span>
+<span class="xs">    "messages": [</span>
+<span class="xs">      {"role": "system", "content": "Label the support ticket as billing, bug, refund or account. Reply with the label only."},</span>
+<span class="xs">      {"role": "user", "content": "want my money back please help"}</span>
+<span class="xs">    ]</span>
+<span class="xs">  }'</span></code></pre><pre tabindex="0" data-l="python" hidden><code><span class="xk">from</span> openai <span class="xk">import</span> OpenAI
+
+client = OpenAI(base_url=<span class="xs">"http://127.0.0.1:8787/v1"</span>)
+reply = client.chat.completions.create(
+    model=<span class="xs">"your-model"</span>,
+    messages=[
+        {<span class="xs">"role"</span>: <span class="xs">"system"</span>, <span class="xs">"content"</span>: <span class="xs">"Label the support ticket as billing, bug, refund or account. Reply with the label only."</span>},
+        {<span class="xs">"role"</span>: <span class="xs">"user"</span>, <span class="xs">"content"</span>: <span class="xs">"want my money back please help"</span>},
+    ],
+)
+print(reply.choices[<span class="xn">0</span>].message.content)</code></pre><pre tabindex="0" data-l="javascript" hidden><code><span class="xk">import</span> OpenAI <span class="xk">from</span> <span class="xs">"openai"</span>;
+
+<span class="xk">const</span> client = <span class="xk">new</span> OpenAI({ baseURL: <span class="xs">"http://127.0.0.1:8787/v1"</span> });
+<span class="xk">const</span> reply = <span class="xk">await</span> client.chat.completions.create({
+  model: <span class="xs">"your-model"</span>,
+  messages: [
+    { role: <span class="xs">"system"</span>, content: <span class="xs">"Label the support ticket as billing, bug, refund or account. Reply with the label only."</span> },
+    { role: <span class="xs">"user"</span>, content: <span class="xs">"want my money back please help"</span> },
+  ],
+});
+console.log(reply.choices[<span class="xn">0</span>].message.content);</code></pre><pre tabindex="0" data-l="go" hidden><code><span class="xk">package</span> main
+
+<span class="xk">import</span> (
+	<span class="xs">"context"</span>
+	<span class="xs">"fmt"</span>
+
+	<span class="xs">"github.com/openai/openai-go/v3"</span>
+	<span class="xs">"github.com/openai/openai-go/v3/option"</span>
+)
+
+<span class="xk">func</span> main() {
+	client := openai.NewClient(option.WithBaseURL(<span class="xs">"http://127.0.0.1:8787/v1"</span>))
+	reply, err := client.Chat.Completions.New(context.Background(), openai.ChatCompletionNewParams{
+		Model: <span class="xs">"your-model"</span>,
+		Messages: []openai.ChatCompletionMessageParamUnion{
+			openai.SystemMessage(<span class="xs">"Label the support ticket as billing, bug, refund or account. Reply with the label only."</span>),
+			openai.UserMessage(<span class="xs">"want my money back please help"</span>),
+		},
+	})
+	<span class="xk">if</span> err != <span class="xn">nil</span> {
+		panic(err)
+	}
+	fmt.Println(reply.Choices[<span class="xn">0</span>].Message.Content)
+}</code></pre></div><div class="code" data-lang="Reply"><pre tabindex="0"><code>{
+  <span class="xt">"id"</span>: <span class="xs">"chatcmpl-ossify-3bbffd35bb8a4bac918fa6c6564b12c3"</span>,
+  <span class="xt">"object"</span>: <span class="xs">"chat.completion"</span>,
+  <span class="xt">"created"</span>: <span class="xn">1798140314</span>,
+  <span class="xt">"model"</span>: <span class="xs">"ossify-model"</span>,
+  <span class="xt">"choices"</span>: [
+    {
+      <span class="xt">"index"</span>: <span class="xn">0</span>,
+      <span class="xt">"finish_reason"</span>: <span class="xs">"stop"</span>,
+      <span class="xt">"logprobs"</span>: <span class="xn">null</span>,
+      <span class="xt">"message"</span>: {
+        <span class="xt">"role"</span>: <span class="xs">"assistant"</span>,
+        <span class="xt">"content"</span>: <span class="xs">"refund"</span>,
+        <span class="xt">"refusal"</span>: <span class="xn">null</span>
+      }
+    }
+  ],
+  <span class="xt">"usage"</span>: {
+    <span class="xt">"prompt_tokens"</span>: <span class="xn">0</span>,
+    <span class="xt">"completion_tokens"</span>: <span class="xn">0</span>,
+    <span class="xt">"total_tokens"</span>: <span class="xn">0</span>
+  }
+}</code></pre></div></div></section>
+<section id="responses"><div class="atext"><h2>Responses</h2><p class="ep"><em class="v post">POST</em><code>/v1/responses</code></p><p>Send the same body you send today. Ossify reads these fields and ignores the rest. The whole body goes to your provider if Ossify does not answer.</p><h4>Body</h4><ul class="attrs"><li><div class="an"><code>input</code><i>string or array</i><em>required</em></div><div>The message, or a list with one user message.</div></li><li><div class="an"><code>instructions</code><i>string</i><em>optional</em></div><div>Your instructions. A <code>system</code> or <code>developer</code> message in <code>input</code> works too.</div></li><li><div class="an"><code>model</code><i>string</i><em>optional</em></div><div>Used only when the call goes to your provider.</div></li><li><div class="an"><code>stream</code><i>boolean</i><em>optional</em></div><div><a href='#stream'>Stream</a> the reply.</div></li><li><div class="an"><code>text.format</code><i>object</i><em>optional</em></div><div><a href='#structured'>JSON answers</a>.</div></li><li><div class="an"><code>tools, tool_choice</code><i>array, object</i><em>optional</em></div><div>Can be answered here only if one tool is forced.</div></li></ul><h4>A local reply</h4><ul class="attrs"><li><div class="an"><code>id</code><i>string</i></div><div>Starts with <code>resp_ossify</code>. It exists only in this reply, so you cannot fetch it later or use it as <code>previous_response_id</code>.</div></li><li><div class="an"><code>output</code><i>array</i></div><div>One <code>message</code>, or one <code>function_call</code> for a forced tool.</div></li><li><div class="an"><code>status</code><i>string</i></div><div>Always <code>completed</code>.</div></li><li><div class="an"><code>usage</code><i>object</i></div><div>All <code>0</code>.</div></li></ul></div><div class="acode"><div class="tabs"><div class="th"><b>Label a ticket</b><span><button type="button" data-l="curl" class=on>cURL</button><button type="button" data-l="python">Python</button><button type="button" data-l="javascript">Node</button></span></div><pre tabindex="0" data-l="curl"><code>curl http://127.0.0.1:8787/v1/responses <span class="xs">\</span>
+  -H <span class="xs">"Authorization: Bearer </span>$OPENAI_API_KEY<span class="xs">"</span> <span class="xs">\</span>
+  -H <span class="xs">"Content-Type: application/json"</span> <span class="xs">\</span>
+  -d <span class="xs">'{</span>
+<span class="xs">    "model": "your-model",</span>
+<span class="xs">    "instructions": "Label the support ticket as billing, bug, refund or account. Reply with the label only.",</span>
+<span class="xs">    "input": "want my money back please help"</span>
+<span class="xs">  }'</span></code></pre><pre tabindex="0" data-l="python" hidden><code><span class="xk">from</span> openai <span class="xk">import</span> OpenAI
+
+client = OpenAI(base_url=<span class="xs">"http://127.0.0.1:8787/v1"</span>)
+reply = client.responses.create(
+    model=<span class="xs">"your-model"</span>,
+    instructions=<span class="xs">"Label the support ticket as billing, bug, refund or account. Reply with the label only."</span>,
+    input=<span class="xs">"want my money back please help"</span>,
+)
+print(reply.output_text)</code></pre><pre tabindex="0" data-l="javascript" hidden><code><span class="xk">import</span> OpenAI <span class="xk">from</span> <span class="xs">"openai"</span>;
+
+<span class="xk">const</span> client = <span class="xk">new</span> OpenAI({ baseURL: <span class="xs">"http://127.0.0.1:8787/v1"</span> });
+<span class="xk">const</span> reply = <span class="xk">await</span> client.responses.create({
+  model: <span class="xs">"your-model"</span>,
+  instructions: <span class="xs">"Label the support ticket as billing, bug, refund or account. Reply with the label only."</span>,
+  input: <span class="xs">"want my money back please help"</span>,
+});
+console.log(reply.output_text);</code></pre></div><div class="code" data-lang="Reply, main fields"><pre tabindex="0"><code>{
+  <span class="xt">"id"</span>: <span class="xs">"resp_ossify4a1c..."</span>,
+  <span class="xt">"object"</span>: <span class="xs">"response"</span>,
+  <span class="xt">"created_at"</span>: <span class="xn">1798140314</span>,
+  <span class="xt">"status"</span>: <span class="xs">"completed"</span>,
+  <span class="xt">"model"</span>: <span class="xs">"ossify-model"</span>,
+  <span class="xt">"output"</span>: [
+    {
+      <span class="xt">"id"</span>: <span class="xs">"msg_ossify9be2..."</span>,
+      <span class="xt">"type"</span>: <span class="xs">"message"</span>,
+      <span class="xt">"status"</span>: <span class="xs">"completed"</span>,
+      <span class="xt">"role"</span>: <span class="xs">"assistant"</span>,
+      <span class="xt">"content"</span>: [
+        {<span class="xt">"type"</span>: <span class="xs">"output_text"</span>, <span class="xt">"text"</span>: <span class="xs">"refund"</span>, <span class="xt">"annotations"</span>: [], <span class="xt">"logprobs"</span>: []}
+      ]
+    }
+  ],
+  <span class="xt">"usage"</span>: {
+    <span class="xt">"input_tokens"</span>: <span class="xn">0</span>,
+    <span class="xt">"input_tokens_details"</span>: {<span class="xt">"cached_tokens"</span>: <span class="xn">0</span>},
+    <span class="xt">"output_tokens"</span>: <span class="xn">0</span>,
+    <span class="xt">"output_tokens_details"</span>: {<span class="xt">"reasoning_tokens"</span>: <span class="xn">0</span>},
+    <span class="xt">"total_tokens"</span>: <span class="xn">0</span>
+  }
+}</code></pre></div></div></section>
+<section id="messages"><div class="atext"><h2>Claude messages</h2><p class="ep"><em class="v post">POST</em><code>/v1/messages</code></p><p>Send the same body you send today. Ossify reads these fields and ignores the rest. The whole body goes to your provider if Ossify does not answer.</p><h4>Body</h4><ul class="attrs"><li><div class="an"><code>messages</code><i>array</i><em>required</em></div><div>One <code>user</code> message. Same example messages before it are fine.</div></li><li><div class="an"><code>system</code><i>string or array</i><em>optional</em></div><div>Your instructions.</div></li><li><div class="an"><code>max_tokens</code><i>integer</i><em>required by Claude</em></div><div>Used only when the call goes to Claude.</div></li><li><div class="an"><code>stream</code><i>boolean</i><em>optional</em></div><div><a href='#stream'>Stream</a> the reply.</div></li><li><div class="an"><code>tools, tool_choice</code><i>array, object</i><em>optional</em></div><div>Can be answered here only if one tool is forced.</div></li></ul><h4>A local reply</h4><ul class="attrs"><li><div class="an"><code>id</code><i>string</i></div><div>Starts with <code>msg_ossify</code>.</div></li><li><div class="an"><code>content</code><i>array</i></div><div>One <code>text</code> block with the label, or one <code>tool_use</code> block.</div></li><li><div class="an"><code>stop_reason</code><i>string</i></div><div><code>end_turn</code>, or <code>tool_use</code> for a forced tool.</div></li><li><div class="an"><code>usage</code><i>object</i></div><div>All <code>0</code>.</div></li></ul></div><div class="acode"><div class="tabs"><div class="th"><b>Label a ticket</b><span><button type="button" data-l="curl" class=on>cURL</button><button type="button" data-l="python">Python</button><button type="button" data-l="javascript">Node</button></span></div><pre tabindex="0" data-l="curl"><code>curl http://127.0.0.1:8787/v1/messages <span class="xs">\</span>
+  -H <span class="xs">"x-api-key: </span>$ANTHROPIC_API_KEY<span class="xs">"</span> <span class="xs">\</span>
+  -H <span class="xs">"anthropic-version: 2023-06-01"</span> <span class="xs">\</span>
+  -H <span class="xs">"Content-Type: application/json"</span> <span class="xs">\</span>
+  -d <span class="xs">'{</span>
+<span class="xs">    "model": "your-claude-model",</span>
+<span class="xs">    "max_tokens": 20,</span>
+<span class="xs">    "system": "Label the support ticket as billing, bug, refund or account. Reply with the label only.",</span>
+<span class="xs">    "messages": [{"role": "user", "content": "want my money back please help"}]</span>
+<span class="xs">  }'</span></code></pre><pre tabindex="0" data-l="python" hidden><code><span class="xk">from</span> anthropic <span class="xk">import</span> Anthropic
+
+client = Anthropic(base_url=<span class="xs">"http://127.0.0.1:8787"</span>)
+reply = client.messages.create(
+    model=<span class="xs">"your-claude-model"</span>,
+    max_tokens=<span class="xn">20</span>,
+    system=<span class="xs">"Label the support ticket as billing, bug, refund or account. Reply with the label only."</span>,
+    messages=[{<span class="xs">"role"</span>: <span class="xs">"user"</span>, <span class="xs">"content"</span>: <span class="xs">"want my money back please help"</span>}],
+)
+print(reply.content[<span class="xn">0</span>].text)</code></pre><pre tabindex="0" data-l="javascript" hidden><code><span class="xk">import</span> Anthropic <span class="xk">from</span> <span class="xs">"@anthropic-ai/sdk"</span>;
+
+<span class="xk">const</span> client = <span class="xk">new</span> Anthropic({ baseURL: <span class="xs">"http://127.0.0.1:8787"</span> });
+<span class="xk">const</span> reply = <span class="xk">await</span> client.messages.create({
+  model: <span class="xs">"your-claude-model"</span>,
+  max_tokens: <span class="xn">20</span>,
+  system: <span class="xs">"Label the support ticket as billing, bug, refund or account. Reply with the label only."</span>,
+  messages: [{ role: <span class="xs">"user"</span>, content: <span class="xs">"want my money back please help"</span> }],
+});
+console.log(reply.content[<span class="xn">0</span>].text);</code></pre></div><div class="code" data-lang="Reply"><pre tabindex="0"><code>{
+  <span class="xt">"id"</span>: <span class="xs">"msg_ossify7d0e41f2c55b4b0f8d0f3b1c2a9e6d47"</span>,
+  <span class="xt">"type"</span>: <span class="xs">"message"</span>,
+  <span class="xt">"role"</span>: <span class="xs">"assistant"</span>,
+  <span class="xt">"model"</span>: <span class="xs">"ossify-model"</span>,
+  <span class="xt">"content"</span>: [
+    {
+      <span class="xt">"type"</span>: <span class="xs">"text"</span>,
+      <span class="xt">"text"</span>: <span class="xs">"refund"</span>
+    }
+  ],
+  <span class="xt">"stop_reason"</span>: <span class="xs">"end_turn"</span>,
+  <span class="xt">"stop_sequence"</span>: <span class="xn">null</span>,
+  <span class="xt">"usage"</span>: {
+    <span class="xt">"input_tokens"</span>: <span class="xn">0</span>,
+    <span class="xt">"output_tokens"</span>: <span class="xn">0</span>
+  }
+}</code></pre></div></div></section>
+<section id="gemini"><div class="atext"><h2>Gemini</h2><p class="ep"><em class="v post">POST</em><code>/v1beta/models/{model}:generateContent</code></p><p>For streaming, the path ends in <code>:streamGenerateContent?alt=sse</code> instead. Both <code>/v1beta</code> and <code>/v1</code> work.</p><p>Send the same body you send today. Ossify reads these fields and ignores the rest. The whole body goes to your provider if Ossify does not answer.</p><h4>Body</h4><ul class="attrs"><li><div class="an"><code>contents</code><i>array</i><em>required</em></div><div>One <code>user</code> turn. Same example turns before it are fine.</div></li><li><div class="an"><code>systemInstruction</code><i>object</i><em>optional</em></div><div>Your instructions.</div></li><li><div class="an"><code>generationConfig.responseMimeType</code><i>string</i><em>optional</em></div><div><a href='#structured'>JSON answers</a>.</div></li><li><div class="an"><code>generationConfig.responseSchema</code><i>object</i><em>optional</em></div><div>The shape of the JSON. Part of the task, so changing it starts a new one.</div></li></ul><h4>A local reply</h4><ul class="attrs"><li><div class="an"><code>candidates</code><i>array</i></div><div>Always one. <code>content.parts[0].text</code> is the label.</div></li><li><div class="an"><code>modelVersion</code><i>string</i></div><div><code>ossify-code</code> or <code>ossify-model</code>.</div></li><li><div class="an"><code>usageMetadata</code><i>object</i></div><div>All <code>0</code>.</div></li></ul></div><div class="acode"><div class="tabs"><div class="th"><b>Label a ticket</b><span><button type="button" data-l="curl" class=on>cURL</button><button type="button" data-l="python">Python</button><button type="button" data-l="javascript">Node</button></span></div><pre tabindex="0" data-l="curl"><code>curl <span class="xs">"http://127.0.0.1:8787/v1beta/models/your-gemini-model:generateContent"</span> <span class="xs">\</span>
+  -H <span class="xs">"x-goog-api-key: </span>$GEMINI_API_KEY<span class="xs">"</span> <span class="xs">\</span>
+  -H <span class="xs">"Content-Type: application/json"</span> <span class="xs">\</span>
+  -d <span class="xs">'{</span>
+<span class="xs">    "systemInstruction": {"parts": [{"text": "Label the support ticket as billing, bug, refund or account. Reply with the label only."}]},</span>
+<span class="xs">    "contents": [{"role": "user", "parts": [{"text": "want my money back please help"}]}]</span>
+<span class="xs">  }'</span></code></pre><pre tabindex="0" data-l="python" hidden><code><span class="xk">from</span> google <span class="xk">import</span> genai
+
+client = genai.Client(http_options={<span class="xs">"base_url"</span>: <span class="xs">"http://127.0.0.1:8787"</span>})
+reply = client.models.generate_content(
+    model=<span class="xs">"your-gemini-model"</span>,
+    contents=<span class="xs">"want my money back please help"</span>,
+    config={<span class="xs">"system_instruction"</span>: <span class="xs">"Label the support ticket as billing, bug, refund or account. Reply with the label only."</span>},
+)
+print(reply.text)</code></pre><pre tabindex="0" data-l="javascript" hidden><code><span class="xk">import</span> { GoogleGenAI } <span class="xk">from</span> <span class="xs">"@google/genai"</span>;
+
+<span class="xk">const</span> client = <span class="xk">new</span> GoogleGenAI({
+  apiKey: process.env.GEMINI_API_KEY,
+  httpOptions: { baseUrl: <span class="xs">"http://127.0.0.1:8787"</span> },
+});
+<span class="xk">const</span> reply = <span class="xk">await</span> client.models.generateContent({
+  model: <span class="xs">"your-gemini-model"</span>,
+  contents: <span class="xs">"want my money back please help"</span>,
+  config: { systemInstruction: <span class="xs">"Label the support ticket as billing, bug, refund or account. Reply with the label only."</span> },
+});
+console.log(reply.text);</code></pre></div><div class="code" data-lang="Reply"><pre tabindex="0"><code>{
+  <span class="xt">"candidates"</span>: [
+    {
+      <span class="xt">"content"</span>: {
+        <span class="xt">"parts"</span>: [
+          {
+            <span class="xt">"text"</span>: <span class="xs">"refund"</span>
+          }
+        ],
+        <span class="xt">"role"</span>: <span class="xs">"model"</span>
+      },
+      <span class="xt">"finishReason"</span>: <span class="xs">"STOP"</span>,
+      <span class="xt">"index"</span>: <span class="xn">0</span>
+    }
+  ],
+  <span class="xt">"usageMetadata"</span>: {
+    <span class="xt">"promptTokenCount"</span>: <span class="xn">0</span>,
+    <span class="xt">"candidatesTokenCount"</span>: <span class="xn">0</span>,
+    <span class="xt">"totalTokenCount"</span>: <span class="xn">0</span>
+  },
+  <span class="xt">"modelVersion"</span>: <span class="xs">"ossify-model"</span>,
+  <span class="xt">"responseId"</span>: <span class="xs">"ossify1f0c5f7a2b8e4b0c9a3d6e7f8a9b0c1d"</span>
+}</code></pre></div></div></section>
+<section id="azure"><div class="atext"><h2>Azure OpenAI</h2><p class="ep"><em class="v post">POST</em><code>/openai/deployments/{deployment}/chat/completions</code></p><p>Start Ossify with your resource as <code>--upstream</code>, and set the endpoint in your app to Ossify. Bodies and replies are the same as <a href="#chat">Chat completions</a>.</p>
+<p>The newer <code>/openai/v1/</code> address works too, with the normal OpenAI library and <code>http://127.0.0.1:8787/openai/v1/</code> as its base URL.</p></div><div class="acode"><div class="tabs"><div class="th"><b>Label a ticket</b><span><button type="button" data-l="python" class=on>Python</button><button type="button" data-l="javascript">Node</button></span></div><pre tabindex="0" data-l="python"><code><span class="xk">from</span> openai <span class="xk">import</span> AzureOpenAI
+
+client = AzureOpenAI(
+    azure_endpoint=<span class="xs">"http://127.0.0.1:8787"</span>,
+    api_version=<span class="xs">"2024-10-21"</span>,
+)
+reply = client.chat.completions.create(
+    model=<span class="xs">"your-deployment"</span>,
+    messages=[
+        {<span class="xs">"role"</span>: <span class="xs">"system"</span>, <span class="xs">"content"</span>: <span class="xs">"Label the support ticket as billing, bug, refund or account. Reply with the label only."</span>},
+        {<span class="xs">"role"</span>: <span class="xs">"user"</span>, <span class="xs">"content"</span>: <span class="xs">"want my money back please help"</span>},
+    ],
+)
+print(reply.choices[<span class="xn">0</span>].message.content)</code></pre><pre tabindex="0" data-l="javascript" hidden><code><span class="xk">import</span> { AzureOpenAI } <span class="xk">from</span> <span class="xs">"openai"</span>;
+
+<span class="xk">const</span> client = <span class="xk">new</span> AzureOpenAI({
+  endpoint: <span class="xs">"http://127.0.0.1:8787"</span>,
+  apiVersion: <span class="xs">"2024-10-21"</span>,
+});
+<span class="xk">const</span> reply = <span class="xk">await</span> client.chat.completions.create({
+  model: <span class="xs">"your-deployment"</span>,
+  messages: [
+    { role: <span class="xs">"system"</span>, content: <span class="xs">"Label the support ticket as billing, bug, refund or account. Reply with the label only."</span> },
+    { role: <span class="xs">"user"</span>, content: <span class="xs">"want my money back please help"</span> },
+  ],
+});
+console.log(reply.choices[<span class="xn">0</span>].message.content);</code></pre></div><div class="code" data-lang="Start Ossify"><pre tabindex="0"><code>ossify serve --upstream https://YOUR-NAME.openai.azure.com</code></pre></div></div></section>
+<section id="other"><div class="atext"><h2>Everything else</h2><p class="ep"><em class="v any">ANY</em><code>/v1/*</code></p><p>Any other method and path goes to your provider as it is, and its reply comes back as it is: embeddings, images, files, batches, model lists. So you can point your whole app at Ossify, not only the sorting calls.</p>
+<p>These count as calls to your AI in the numbers. They are never learned from.</p></div><div class="acode"><div class="code" data-lang="Passed straight through"><pre tabindex="0"><code>curl http://127.0.0.1:8787/v1/embeddings <span class="xs">\</span>
+  -H <span class="xs">"Authorization: Bearer </span>$OPENAI_API_KEY<span class="xs">"</span> <span class="xs">\</span>
+  -H <span class="xs">"Content-Type: application/json"</span> <span class="xs">\</span>
+  -d <span class="xs">'{"model": "your-embedding-model", "input": "hello"}'</span></code></pre></div></div></section>
+<section id="stats"><div class="atext"><h2>Get the numbers</h2><p class="ep"><em class="v get">GET</em><code>/</code></p><p>Everything on the dashboard, as JSON. It holds counts, prompt names and labels. It never holds a customer's message.</p>
+<p>The numbers are saved in the <code>out</code> folder and carry on after a restart. Shadow mode keeps its own.</p><h4>Fields</h4><ul class="attrs"><li><div class="an"><code>mode</code><i>string</i></div><div><code>on</code>, <code>shadow</code>, or <code>collecting</code> when there is no trained model yet.</div></li><li><div class="an"><code>code, model, cache, llm</code><i>integer</i></div><div>Calls answered by each <a href='#tier'>tier</a>.</div></li><li><div class="an"><code>errors</code><i>integer</i></div><div>Calls your provider refused or that could not reach it, since the last start.</div></li><li><div class="an"><code>saved_dollars</code><i>number</i></div><div>Local answers times what each would have cost.</div></li><li><div class="an"><code>cost_per_call</code><i>number</i></div><div>The average price of one call.</div></li><li><div class="an"><code>cost_source</code><i>string</i></div><div><code>measured</code> from real token counts if you gave <code>--price-in</code> and <code>--price-out</code>. Otherwise <code>estimate</code>, from <code>--cost</code>.</div></li><li><div class="an"><code>tasks</code><i>integer</i></div><div>Prompts it was trained on.</div></li><li><div class="an"><code>switched_off</code><i>integer</i></div><div>Tasks that stopped matching and went back to your AI.</div></li><li><div class="an"><code>learning</code><i>boolean</i></div><div>It is retraining right now.</div></li><li><div class="an"><code>learned_at</code><i>number or null</i></div><div>When the last retraining finished, in seconds since 1970.</div></li><li><div class="an"><code>days</code><i>object</i></div><div>The last 30 days: <code>local</code>, <code>llm</code> and <code>saved</code> for each.</div></li><li><div class="an"><code>events</code><i>array</i></div><div>The last 40 calls, newest first: <code>at</code>, <code>task</code>, <code>tier</code>, <code>label</code>, <code>ms</code>.</div></li><li><div class="an"><code>shadow</code><i>object</i><em>shadow mode only</em></div><div><code>would_answer</code>, <code>agreed</code> and <code>would_save_dollars</code>.</div></li></ul><h4>Each item in by_task, up to 50</h4><ul class="attrs"><li><div class="an"><code>task</code><i>string</i></div><div>The start of the prompt.</div></li><li><div class="an"><code>status</code><i>string</i></div><div><code>on</code>, <code>trial</code> while a new prompt is tested, <code>off</code> if that test failed, <code>switched off</code>, or <code>none</code> if it was never trained.</div></li><li><div class="an"><code>local, big_ai</code><i>integer</i></div><div>Calls answered here and by your AI.</div></li><li><div class="an"><code>checked, agreed</code><i>integer</i></div><div>Double-checks, and how many matched.</div></li><li><div class="an"><code>would_answer, would_agree</code><i>integer</i></div><div>Shadow mode: calls it could have answered, and how many matched.</div></li><li><div class="an"><code>cost_per_call, saved, would_save</code><i>number</i></div><div>In dollars.</div></li></ul></div><div class="acode"><div class="tabs"><div class="th"><b>Read the numbers</b><span><button type="button" data-l="curl" class=on>cURL</button><button type="button" data-l="python">Python</button><button type="button" data-l="javascript">Node</button></span></div><pre tabindex="0" data-l="curl"><code>curl http://127.0.0.1:8787/ <span class="xs">\</span>
+  -H <span class="xs">"X-Ossify-Key: </span>$OSSIFY_KEY<span class="xs">"</span></code></pre><pre tabindex="0" data-l="python" hidden><code><span class="xk">import</span> json
+<span class="xk">import</span> os
+<span class="xk">import</span> urllib.request
+
+request = urllib.request.Request(<span class="xs">"http://127.0.0.1:8787/"</span>, headers={<span class="xs">"X-Ossify-Key"</span>: os.environ.get(<span class="xs">"OSSIFY_KEY"</span>, <span class="xs">""</span>)})
+<span class="xk">with</span> urllib.request.urlopen(request) <span class="xk">as</span> reply:
+    numbers = json.load(reply)
+local = numbers[<span class="xs">"code"</span>] + numbers[<span class="xs">"model"</span>] + numbers[<span class="xs">"cache"</span>]
+print(<span class="xs">f</span><span class="xs">"</span><span class="xs">{</span>local<span class="xs">}</span><span class="xs"> answered here, </span><span class="xs">{</span>numbers[<span class="xs">'llm'</span>]<span class="xs">}</span><span class="xs"> by the big AI, $</span><span class="xs">{</span>numbers[<span class="xs">'saved_dollars'</span>]<span class="xs">}</span><span class="xs"> saved"</span>)</code></pre><pre tabindex="0" data-l="javascript" hidden><code><span class="xk">const</span> reply = <span class="xk">await</span> fetch(<span class="xs">"http://127.0.0.1:8787/"</span>, {
+  headers: { <span class="xs">"X-Ossify-Key"</span>: process.env.OSSIFY_KEY ?? <span class="xs">""</span> },
+});
+<span class="xk">const</span> numbers = <span class="xk">await</span> reply.json();
+<span class="xk">const</span> local = numbers.code + numbers.model + numbers.cache;
+console.log(<span class="xs">`</span><span class="xs">${</span>local<span class="xs">}</span><span class="xs"> answered here, </span><span class="xs">${</span>numbers.llm<span class="xs">}</span><span class="xs"> by the big AI, $</span><span class="xs">${</span>numbers.saved_dollars<span class="xs">}</span><span class="xs"> saved`</span>);</code></pre></div><div class="code" data-lang="Reply"><pre tabindex="0"><code>{
+  <span class="xt">"tasks"</span>: <span class="xn">1</span>,
+  <span class="xt">"switched_off"</span>: <span class="xn">0</span>,
+  <span class="xt">"code"</span>: <span class="xn">412</span>,
+  <span class="xt">"model"</span>: <span class="xn">508</span>,
+  <span class="xt">"cache"</span>: <span class="xn">0</span>,
+  <span class="xt">"llm"</span>: <span class="xn">80</span>,
+  <span class="xt">"errors"</span>: <span class="xn">0</span>,
+  <span class="xt">"cost_per_call"</span>: <span class="xn">0.002</span>,
+  <span class="xt">"cost_source"</span>: <span class="xs">"estimate"</span>,
+  <span class="xt">"saved_dollars"</span>: <span class="xn">1.84</span>,
+  <span class="xt">"mode"</span>: <span class="xs">"on"</span>,
+  <span class="xt">"learning"</span>: <span class="xn">false</span>,
+  <span class="xt">"learned_at"</span>: <span class="xn">null</span>,
+  <span class="xt">"by_task"</span>: [
+    {
+      <span class="xt">"task"</span>: <span class="xs">"Label the support ticket as billing, bug, refund or account. Reply with the labe"</span>,
+      <span class="xt">"status"</span>: <span class="xs">"on"</span>,
+      <span class="xt">"local"</span>: <span class="xn">920</span>,
+      <span class="xt">"big_ai"</span>: <span class="xn">80</span>,
+      <span class="xt">"checked"</span>: <span class="xn">48</span>,
+      <span class="xt">"agreed"</span>: <span class="xn">47</span>,
+      <span class="xt">"would_answer"</span>: <span class="xn">0</span>,
+      <span class="xt">"would_agree"</span>: <span class="xn">0</span>,
+      <span class="xt">"cost_per_call"</span>: <span class="xn">0.002</span>,
+      <span class="xt">"saved"</span>: <span class="xn">1.84</span>,
+      <span class="xt">"would_save"</span>: <span class="xn">0.0</span>
+    }
+  ],
+  <span class="xt">"days"</span>: {
+    <span class="xt">"2026-12-24"</span>: {
+      <span class="xt">"local"</span>: <span class="xn">920</span>,
+      <span class="xt">"llm"</span>: <span class="xn">80</span>,
+      <span class="xt">"saved"</span>: <span class="xn">1.84</span>
+    }
+  },
+  <span class="xt">"events"</span>: [
+    {
+      <span class="xt">"at"</span>: <span class="xn">1798140314.2</span>,
+      <span class="xt">"task"</span>: <span class="xs">"Label the support ticket as billing, bug, refund or account. R"</span>,
+      <span class="xt">"tier"</span>: <span class="xs">"code"</span>,
+      <span class="xt">"label"</span>: <span class="xs">"refund"</span>,
+      <span class="xt">"ms"</span>: <span class="xn">1</span>
+    }
+  ]
+}</code></pre></div></div></section>
+<section id="dashboard"><div class="atext"><h2>Dashboard</h2><p class="ep"><em class="v get">GET</em><code>/dashboard</code></p><p>The numbers above as a page that updates by itself. If you set a key, add <code>#</code> and the key to the end of the address. The part after <code>#</code> stays in your browser.</p></div><div class="acode"><div class="code" data-lang="Open it"><pre tabindex="0"><code>http://127.0.0.1:8787/dashboard
+https://ossify.your-company.com/dashboard#your-ossify-key</code></pre></div></div></section>
+<section id="health"><div class="atext"><h2>Health check</h2><p class="ep"><em class="v get">GET</em><code>/health</code></p><p>Answers when Ossify is up. It needs no key and does not check your provider. Use it for load balancers and containers.</p></div><div class="acode"><div class="code" data-lang="Check it"><pre tabindex="0"><code>curl http://127.0.0.1:8787/health</code></pre></div><div class="code" data-lang="Reply"><pre tabindex="0"><code>{
+  <span class="xt">"ok"</span>: <span class="xn">true</span>
+}</code></pre></div></div></section>
+<section id="file"><div class="atext"><h2>The code file</h2><p><code>ossify export</code> writes one file with no dependencies. It gives your app three functions.</p><table class="t"><thead><tr><th>Function</th><th>Does</th></tr></thead><tbody><tr><td><a href="#sort"><code>sort</code></a></td><td>Answers if it is sure, otherwise calls your AI. Use this one.</td></tr><tr><td><a href="#sort"><code>sort_async</code></a></td><td>The same, for async Python. In JavaScript <code>sort</code> is already async.</td></tr><tr><td><a href="#answer"><code>answer</code></a></td><td>Only looks. Gives you the label or nothing, and never calls your AI.</td></tr></tbody></table><table class="t"><thead><tr><th>File</th><th>Works in</th></tr></thead><tbody><tr><td><code>.js</code> or <code>.mjs</code></td><td>Node 18 and newer, Deno, Bun, browsers, Supabase, Vercel, Cloudflare</td></tr><tr><td><code>.cjs</code></td><td>Node code that uses <code>require</code></td></tr><tr><td><code>.ts</code></td><td>TypeScript, with types included</td></tr><tr><td><code>.py</code></td><td>Python 3.9 and newer</td></tr></tbody></table><p>It makes no network calls of its own. It loads the first time you use it, then answers in a few milliseconds.</p></div><div class="acode"><div class="code" data-lang="Make it"><pre tabindex="0"><code>ossify export tickets.csv --file ossify.mjs</code></pre></div><div class="tabs"><div class="th"><b>Use it</b><span><button type="button" data-l="javascript" class=on>Node</button><button type="button" data-l="python">Python</button></span></div><pre tabindex="0" data-l="javascript"><code><span class="xk">import</span> { sort, answer } <span class="xk">from</span> <span class="xs">"./ossify.mjs"</span>;</code></pre><pre tabindex="0" data-l="python" hidden><code><span class="xk">from</span> ossify <span class="xk">import</span> sort, sort_async, answer</code></pre></div></div></section>
+<section id="sort"><div class="atext"><h2>sort()</h2><h4>Give it</h4><ul class="attrs"><li><div class="an"><code>message</code><i>string</i><em>required</em></div><div>The same text your examples have in their message column.</div></li><li><div class="an"><code>askAI</code><i>function</i><em>required</em></div><div>Runs your normal AI call and returns the label as text. In Python it is <code>ask_ai</code>. Only called when needed.</div></li></ul><h4>Options</h4><ul class="attrs"><li><div class="an"><code>shadow</code><i>boolean</i><em>default false</em></div><div>Your AI answers everything and Ossify only compares.</div></li><li><div class="an"><code>checkEvery</code><i>number</i><em>default 20</em></div><div>Double-check 1 in this many of its own answers, picked at random. <code>1</code> checks all of them. In Python: <code>check_every</code>.</div></li><li><div class="an"><code>task</code><i>number</i><em>default 1</em></div><div>Which prompt to use, if your examples had more than one. <code>export</code> prints the numbers.</div></li><li><div class="an"><code>coverage</code><i>number</i><em>default 0.8</em></div><div>How much of a message must be words it knows. Raise it toward <code>1</code> to be stricter.</div></li><li><div class="an"><code>guard</code><i>boolean</i><em>default true</em></div><div>Stop answering a task by itself if too many checks do not match. It starts again once 95% of its last 50 checks match.</div></li><li><div class="an"><code>onCheck</code><i>function</i><em>default: prints it</em></div><div>Gets each comparison: <code>same</code>, <code>ossify</code>, <code>ai</code>, <code>message</code>, <code>task</code>. In Python: <code>on_check</code>, with a dictionary.</div></li><li><div class="an"><code>onAI</code><i>function</i><em>optional</em></div><div>Gets the message and the answer each time your AI answers. Save them to teach it more. In Python: <code>on_ai</code>.</div></li></ul><h4>What you get back</h4><p>The label as text. It is Ossify's if it was sure and this was not a double-check. Otherwise it is whatever your AI returned.</p>
+<h4>If something fails</h4><table class="t"><thead><tr><th>What fails</th><th>What happens</th></tr></thead><tbody><tr><td>Your AI, when Ossify was not sure</td><td>You get your AI's error</td></tr><tr><td>Your AI, during a double-check</td><td>You get Ossify's answer</td></tr><tr><td>Ossify itself</td><td>Your AI answers, and the error is printed</td></tr><tr><td>Your <code>onCheck</code> or <code>onAI</code></td><td>It is printed. The answer is not affected</td></tr></tbody></table></div><div class="acode"><div class="tabs"><div class="th"><b>With options</b><span><button type="button" data-l="javascript" class=on>Node</button><button type="button" data-l="python">Python</button></span></div><pre tabindex="0" data-l="javascript"><code><span class="xk">import</span> { sort } <span class="xk">from</span> <span class="xs">"./ossify.mjs"</span>;
+
+<span class="xk">const</span> label = <span class="xk">await</span> sort(<span class="xs">"want my money back please help"</span>, () =&gt; askMyAI(), {
+  checkEvery: <span class="xn">50</span>,
+  onCheck: ({ same, ossify, ai }) =&gt; {
+    <span class="xk">if</span> (!same) console.warn(<span class="xs">`Ossify said </span><span class="xs">${</span>ossify<span class="xs">}</span><span class="xs">, the AI said </span><span class="xs">${</span>ai<span class="xs">}</span><span class="xs">`</span>);
+  },
+  onAI: (message, label) =&gt; save({ message, label }),
+});
+console.log(label);</code></pre><pre tabindex="0" data-l="python" hidden><code><span class="xk">from</span> ossify <span class="xk">import</span> sort
+
+
+<span class="xk">def</span> <span class="xf">on_check</span>(check):
+    <span class="xk">if</span> <span class="xk">not</span> check[<span class="xs">"same"</span>]:
+        print(<span class="xs">f</span><span class="xs">"Ossify said </span><span class="xs">{</span>check[<span class="xs">'ossify'</span>]<span class="xs">}</span><span class="xs">, the AI said </span><span class="xs">{</span>check[<span class="xs">'ai'</span>]<span class="xs">}</span><span class="xs">"</span>)
+
+
+label = sort(
+    <span class="xs">"want my money back please help"</span>,
+    <span class="xk">lambda</span>: ask_my_ai(),
+    check_every=<span class="xn">50</span>,
+    on_check=on_check,
+    on_ai=<span class="xk">lambda</span> message, label: save(message, label),
+)
+print(label)</code></pre></div><div class="code" data-lang="Async Python"><pre tabindex="0"><code><span class="xk">import</span> asyncio
+
+<span class="xk">from</span> ossify <span class="xk">import</span> sort_async
+
+
+<span class="xk">async</span> <span class="xk">def</span> <span class="xf">main</span>():
+    label = <span class="xk">await</span> sort_async(<span class="xs">"want my money back please help"</span>, <span class="xk">lambda</span>: ask_my_ai_async())
+    print(label)
+
+
+asyncio.run(main())</code></pre></div><div class="code" data-lang="What onCheck gets"><pre tabindex="0"><code>{
+  <span class="xt">"same"</span>: <span class="xn">false</span>,
+  <span class="xt">"ossify"</span>: <span class="xs">"refund"</span>,
+  <span class="xt">"ai"</span>: <span class="xs">"billing"</span>,
+  <span class="xt">"message"</span>: <span class="xs">"want my money back please help"</span>,
+  <span class="xt">"task"</span>: <span class="xn">1</span>
+}</code></pre></div></div></section>
+<section id="answer"><div class="atext"><h2>answer()</h2><h4>Give it</h4><ul class="attrs"><li><div class="an"><code>message</code><i>string</i><em>required</em></div><div>The text to label.</div></li><li><div class="an"><code>task</code><i>number</i><em>default 1</em></div><div>Which prompt to use.</div></li><li><div class="an"><code>coverage</code><i>number</i><em>default 0.8</em></div><div>How much of a message must be words it knows.</div></li></ul><h4>What you get back</h4><p>The label, or <code>null</code> in JavaScript and <code>None</code> in Python when your AI should decide.</p>
+<p>It has no shadow mode, no double-checks and no switch-off. Use it when you want to control those yourself, or to test the file.</p>
+<p>A <code>task</code> number that is not in the file throws an <code>Error</code>, or a <code>ValueError</code> in Python.</p></div><div class="acode"><div class="tabs"><div class="th"><b>Only look</b><span><button type="button" data-l="javascript" class=on>Node</button><button type="button" data-l="python">Python</button></span></div><pre tabindex="0" data-l="javascript"><code><span class="xk">import</span> { answer } <span class="xk">from</span> <span class="xs">"./ossify.mjs"</span>;
+
+console.log(answer(<span class="xs">"want my money back please help"</span>));
+console.log(answer(<span class="xs">"write a poem about the sea"</span>));</code></pre><pre tabindex="0" data-l="python" hidden><code><span class="xk">from</span> ossify <span class="xk">import</span> answer
+
+print(answer(<span class="xs">"want my money back please help"</span>))
+print(answer(<span class="xs">"write a poem about the sea"</span>))</code></pre></div><div class="code" data-lang="Prints"><pre tabindex="0"><code>refund
+null</code></pre></div></div></section>
+<section id="cli"><div class="atext"><h2>Commands</h2><p>Type <code>ossify</code> alone to open the app in your browser. Everything it does is also a command, for servers and scripts. Add <code>--help</code> to any command.</p><table class="t"><thead><tr><th>Command</th><th>Does</th></tr></thead><tbody><tr><td><code>ossify</code></td><td>Opens the app in your browser</td></tr><tr><td><a href="#cli-scan"><code>ossify FILE</code></a></td><td>Trains on your file and reports what you could save</td></tr><tr><td><a href="#cli-export"><code>ossify export</code></a></td><td>Makes the code file</td></tr><tr><td><a href="#cli-serve"><code>ossify serve</code></a></td><td>Starts the local API</td></tr><tr><td><a href="#cli-label"><code>ossify label</code></a></td><td>Makes examples by asking your AI</td></tr><tr><td><a href="#cli-prepare"><code>ossify prepare</code></a></td><td>Checks and converts a file</td></tr><tr><td><a href="#cli-more"><code>ossify shrink, setup, demo, license</code></a></td><td>Small helpers</td></tr></tbody></table><h4>Exit codes</h4><table class="t"><thead><tr><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td><code>0</code></td><td>Done</td></tr><tr><td><code>1</code></td><td>It could not do it. The reason is on the error output</td></tr><tr><td><code>2</code></td><td>A wrong flag or value</td></tr><tr><td><code>130</code></td><td>You pressed Ctrl+C</td></tr></tbody></table></div><div class="acode"><div class="code" data-lang="Which version"><pre tabindex="0"><code>ossify --version</code></pre></div><div class="code" data-lang="Prints"><pre tabindex="0"><code>ossify 0.6.0</code></pre></div></div></section>
+<section id="cli-scan"><div class="atext"><h2>ossify FILE</h2><p>Trains on your examples, tests itself on ones it had not seen, and saves the trained model. <code>ossify scan FILE</code> is the long way to write it.</p><h4>Options</h4><ul class="attrs"><li><div class="an"><code>FILE</code><i>path</i><em>required</em></div><div>CSV, TSV, Excel (.xlsx) or JSON. <a href='#files'>All the formats</a></div></li><li><div class="an"><code>--target</code><i>number</i><em>default 0.95</em></div><div>How often it must match your AI before it may answer, from 0.5 to 0.99.</div></li><li><div class="an"><code>--fixes</code><i>path</i><em>optional</em></div><div>Corrected examples. They win over everything.</div></li><li><div class="an"><code>--input-col</code><i>name</i><em>optional</em></div><div>The column with the message, if Ossify does not find it.</div></li><li><div class="an"><code>--output-col</code><i>name</i><em>optional</em></div><div>The column with the answer.</div></li><li><div class="an"><code>--calls</code><i>number</i><em>default 100000</em></div><div>Your AI calls a month, for the savings number.</div></li><li><div class="an"><code>--price-in, --price-out</code><i>dollars</i><em>optional</em></div><div>Your AI's prices per million tokens. Use both together.</div></li><li><div class="an"><code>--cost</code><i>dollars</i><em>default 0.002</em></div><div>The price of one call, if you do not know the prices per token.</div></li><li><div class="an"><code>--out</code><i>folder</i><em>default out</em></div><div>Where to save the trained model.</div></li><li><div class="an"><code>--model</code><i>name</i><em>default auto</em></div><div><code>simple</code> trains in seconds and answers fewer calls. <code>neural</code> is the small model, which <code>auto</code> uses too.</div></li></ul><p>It writes <code>ossify_report.html</code>, <code>ossify_report.txt</code> and the <code>out</code> folder.</p></div><div class="acode"><div class="code" data-lang="Examples"><pre tabindex="0"><code>ossify tickets.csv
+ossify tickets.xlsx --input-col "Ticket Body" --output-col Category
+ossify tickets.csv --calls 500000 --price-in 2 --price-out 10
+ossify tickets.csv --fixes fixes.csv --target 0.98</code></pre></div></div></section>
+<section id="cli-export"><div class="atext"><h2>ossify export</h2><p>Makes the <a href="#file">code file</a> from your examples.</p><h4>Options</h4><ul class="attrs"><li><div class="an"><code>FILE</code><i>path</i><em>optional</em></div><div>Your examples. Without it, the ones from your last scan.</div></li><li><div class="an"><code>--file</code><i>path</i><em>default ossify.js</em></div><div>What to write. The ending picks the language: <code>.js</code>, <code>.mjs</code>, <code>.cjs</code>, <code>.ts</code> or <code>.py</code>.</div></li><li><div class="an"><code>--quick</code><i></i></div><div>Skip the lessons from the small model. Done in about a minute, answers fewer calls.</div></li><li><div class="an"><code>--target</code><i>number</i><em>default 0.95</em></div><div>How often it must match your AI.</div></li><li><div class="an"><code>--fixes</code><i>path</i><em>optional</em></div><div>Corrected examples.</div></li><li><div class="an"><code>--input-col</code><i>name</i><em>optional</em></div><div>The column with the message, if Ossify does not find it.</div></li><li><div class="an"><code>--output-col</code><i>name</i><em>optional</em></div><div>The column with the answer.</div></li></ul></div><div class="acode"><div class="code" data-lang="Examples"><pre tabindex="0"><code>ossify export tickets.csv --file ossify.py
+ossify export                               # from your last scan
+ossify export tickets.csv --quick</code></pre></div><div class="code" data-lang="Prints"><pre tabindex="0"><code>task 1: tested on 1,422 examples it had not seen
+  answers 93% of calls by itself, matched your AI 97% of the time
+wrote ossify.py (41 KB). It needs no server, no install and no internet</code></pre></div></div></section>
+<section id="cli-serve"><div class="atext"><h2>ossify serve</h2><p>Starts the <a href="#base">local API</a> and keeps running until you press Ctrl+C.</p><h4>Answering and learning</h4><ul class="attrs"><li><div class="an"><code>--shadow</code><i></i></div><div>Never answer. Only record what it would have said.</div></li><li><div class="an"><code>--upstream</code><i>address</i><em>optional</em></div><div>Where the other calls go. <a href='#base'>How it picks without this</a></div></li><li><div class="an"><code>--check-every</code><i>number</i><em>default 20</em></div><div>Double-check 1 in this many of its own answers. At least 2.</div></li><li><div class="an"><code>--learn</code><i>number</i><em>optional</em></div><div>Retrain in the background after this many new calls.</div></li><li><div class="an"><code>--data</code><i>path</i><em>optional</em></div><div>More examples to add to each retraining.</div></li><li><div class="an"><code>--fixes</code><i>path</i><em>optional</em></div><div>Corrected examples to use in each retraining.</div></li></ul><h4>Network</h4><ul class="attrs"><li><div class="an"><code>--host</code><i>address</i><em>default 127.0.0.1</em></div><div><code>0.0.0.0</code> lets other machines reach it.</div></li><li><div class="an"><code>--port</code><i>number</i><em>default 8787</em></div><div>The port to listen on.</div></li><li><div class="an"><code>--key</code><i>password</i><em>optional</em></div><div>What callers must send in <code>X-Ossify-Key</code>. Better in <code>OSSIFY_KEY</code>, so it does not show in the list of running programs.</div></li></ul><h4>Files</h4><ul class="attrs"><li><div class="an"><code>--out</code><i>folder</i><em>default out</em></div><div>The folder with the trained model and the saved numbers.</div></li><li><div class="an"><code>--log</code><i>path</i><em>default logs.jsonl</em></div><div>Where calls your AI answered are saved.</div></li><li><div class="an"><code>--no-log</code><i></i></div><div>Save no messages. Cannot be used with <code>--learn</code>.</div></li></ul><h4>Saving more, and counting it</h4><ul class="attrs"><li><div class="an"><code>--cache</code><i></i></div><div>Answer exact repeats of any call from memory for a day. Not for streaming calls.</div></li><li><div class="an"><code>--cap-output</code><i></i></div><div>Limit your AI's reply to the length of your longest label.</div></li><li><div class="an"><code>--shrink</code><i></i></div><div>Remove filler words from prompts before they go to your AI.</div></li><li><div class="an"><code>--price-in, --price-out</code><i>dollars</i><em>optional</em></div><div>Your AI's prices per million tokens, for a measured saving.</div></li><li><div class="an"><code>--cost</code><i>dollars</i><em>default 0.002</em></div><div>The price of one call, if you do not give the prices.</div></li></ul></div><div class="acode"><div class="code" data-lang="Examples"><pre tabindex="0"><code>ossify serve --shadow
+ossify serve
+ossify serve --learn 500 --price-in 2 --price-out 10
+ossify serve --host 0.0.0.0 --no-log</code></pre></div><div class="code" data-lang="Prints"><pre tabindex="0"><code>point your app at http://127.0.0.1:8787/v1  (for Claude's own library, leave off the /v1)
+live numbers: http://127.0.0.1:8787/dashboard
+press Ctrl+C to stop</code></pre></div></div></section>
+<section id="cli-label"><div class="atext"><h2>ossify label</h2><p>Asks your AI to answer a list of messages, so you have examples to train on. This costs what those calls cost. If it stops, run it again and it carries on.</p><h4>Options</h4><ul class="attrs"><li><div class="an"><code>FILE</code><i>path</i><em>required</em></div><div>A text file with one message on each line, or a CSV or Excel file.</div></li><li><div class="an"><code>--prompt</code><i>text or path</i><em>required</em></div><div>The instructions your app sends.</div></li><li><div class="an"><code>--model</code><i>name</i><em>required</em></div><div>The AI model your app uses.</div></li><li><div class="an"><code>--out</code><i>path</i><em>default labeled.csv</em></div><div>Where to save the examples.</div></li><li><div class="an"><code>--input-col</code><i>name</i><em>optional</em></div><div>The column with the message.</div></li><li><div class="an"><code>--upstream</code><i>address</i><em>optional</em></div><div>Another OpenAI-style provider.</div></li></ul><p>It reads your key from <code>OPENAI_API_KEY</code> or <code>ANTHROPIC_API_KEY</code>.</p></div><div class="acode"><div class="code" data-lang="Example"><pre tabindex="0"><code>export OPENAI_API_KEY=...
+ossify label messages.txt --prompt prompt.txt --model your-model
+ossify labeled.csv</code></pre></div></div></section>
+<section id="cli-prepare"><div class="atext"><h2>ossify prepare</h2><p>Checks a file and turns it into a CSV Ossify can train on, without training. It says how many examples it found, what it skipped and why.</p><h4>Options</h4><ul class="attrs"><li><div class="an"><code>FILE</code><i>path</i><em>required</em></div><div>Your export. It is never changed.</div></li><li><div class="an"><code>--out</code><i>path</i><em>default tickets.csv</em></div><div>Where to write the result.</div></li><li><div class="an"><code>--system</code><i>text or path</i><em>optional</em></div><div>The instructions your app sends, if the export does not have them.</div></li><li><div class="an"><code>--input-col</code><i>name</i><em>optional</em></div><div>The column with the message, if Ossify does not find it.</div></li><li><div class="an"><code>--output-col</code><i>name</i><em>optional</em></div><div>The column with the answer.</div></li></ul></div><div class="acode"><div class="code" data-lang="Example"><pre tabindex="0"><code>ossify prepare export.jsonl --system prompt.txt</code></pre></div><div class="code" data-lang="Prints"><pre tabindex="0"><code>wrote 1,500 examples to tickets.csv
+task 1: 1,422 different examples, 4 different answers  [Label the support ticket as billing, bug, refund or account....]
+  looks good. most common: account (372), refund (370), billing (362)
+next: ossify tickets.csv</code></pre></div></div></section>
+<section id="cli-more"><div class="atext"><h2>Small helpers</h2><ul class="attrs"><li><div class="an"><code>ossify shrink FILE</code><i></i></div><div>Prints a prompt without its filler words.</div></li><li><div class="an"><code>ossify setup</code><i></i></div><div>Gets the base model now, so training later needs no internet. Add <code>--all</code> for the one for other languages too.</div></li><li><div class="an"><code>ossify demo</code><i></i></div><div>Writes <code>demo.jsonl</code> with 1,500 made-up tickets.</div></li><li><div class="an"><code>ossify license</code><i></i></div><div>Shows the license. Add <code>--third-party</code> for the parts made by others, or <code>--agree</code> to accept it in a script.</div></li><li><div class="an"><code>ossify --version</code><i></i></div><div>Prints the version.</div></li></ul></div><div class="acode"><div class="code" data-lang="Examples"><pre tabindex="0"><code>ossify shrink prompt.txt
+ossify setup --all
+ossify license --agree</code></pre></div></div></section>
+<section id="env"><div class="atext"><h2>Environment variables</h2><h4>Ossify</h4><ul class="attrs"><li><div class="an"><code>OSSIFY_KEY</code><i></i></div><div>The password for the local API. At least 16 characters.</div></li><li><div class="an"><code>OSSIFY_WORK</code><i></i><em>default ~/Ossify</em></div><div>Where the browser app keeps your files.</div></li><li><div class="an"><code>OSSIFY_HOME</code><i></i><em>default ~/.ossify</em></div><div>Where Ossify keeps its own settings.</div></li><li><div class="an"><code>OSSIFY_MODEL</code><i></i></div><div>Another base model to train from: a Hugging Face name or a folder.</div></li><li><div class="an"><code>OSSIFY_NO_BROWSER</code><i></i></div><div>Set to <code>1</code> to print the app's address instead of opening it.</div></li><li><div class="an"><code>OSSIFY_APP_PORT</code><i></i></div><div>A fixed port for the browser app.</div></li></ul><h4>Networks and base model</h4><ul class="attrs"><li><div class="an"><code>OPENAI_API_KEY, ANTHROPIC_API_KEY</code><i></i></div><div>Used only by <code>ossify label</code>. The local API uses the key your app sends.</div></li><li><div class="an"><code>HTTPS_PROXY, NO_PROXY</code><i></i></div><div>Your company's proxy, for calls to your provider and for the base model.</div></li><li><div class="an"><code>SSL_CERT_FILE</code><i></i></div><div>Your company's certificate file, if it checks secure traffic.</div></li><li><div class="an"><code>HF_HOME</code><i></i><em>default ~/.cache/huggingface</em></div><div>Where the base model is kept. Copy this folder to train on a computer with no internet.</div></li><li><div class="an"><code>HF_HUB_OFFLINE</code><i></i></div><div>Set to <code>1</code> to never contact Hugging Face.</div></li></ul><h4>Installer</h4><ul class="attrs"><li><div class="an"><code>OSSIFY_INSTALL_DIR</code><i></i><em>default ~/.local/share/ossify</em></div><div>Where the Mac and Linux installer puts the program.</div></li><li><div class="an"><code>OSSIFY_BIN_DIR</code><i></i><em>default ~/.local/bin</em></div><div>Where it puts the <code>ossify</code> command.</div></li><li><div class="an"><code>OSSIFY_NO_PATH</code><i></i></div><div>Set to <code>1</code> so it does not edit your shell's settings file.</div></li></ul></div><div class="acode"><div class="code" data-lang="Mac and Linux"><pre tabindex="0"><code>export OSSIFY_KEY="$(openssl rand -hex 32)"
+ossify serve --host 0.0.0.0</code></pre></div><div class="code" data-lang="Windows"><pre tabindex="0"><code>$env:OSSIFY_KEY = "a-long-random-password"
+ossify serve --host 0.0.0.0</code></pre></div></div></section>
+<section id="files"><div class="atext"><h2>Files</h2><h3>Files you give it</h3><p>Ossify finds the message and the answer by itself in all of these.</p><table class="t"><thead><tr><th>You have</th><th>It looks like</th></tr></thead><tbody><tr><td>CSV, TSV or Excel (.xlsx)</td><td>A header row with any names. A <code>system</code> column can hold the instructions</td></tr><tr><td>Simple JSON</td><td><code>{"text": "...", "label": "..."}</code></td></tr><tr><td>Saved calls</td><td><code>{"request": {"messages": [...]}, "response": {...}}</code></td></tr><tr><td>Fine-tuning files</td><td><code>{"messages": [system, user, assistant]}</code></td></tr><tr><td>Exports from logging tools</td><td>Whole chats inside <code>input</code> and <code>output</code></td></tr></tbody></table><p>JSON can be one list, or one object on each line.</p>
+<h3 id="format">Files it makes</h3><table class="t"><thead><tr><th>File</th><th>What it holds</th><th>Private?</th></tr></thead><tbody><tr><td><code>ossify_report.html</code>, <code>.txt</code></td><td>Numbers and category names</td><td>Safe to share</td></tr><tr><td><code>out/</code></td><td>The trained model, its rules and your examples</td><td><b>Private</b></td></tr><tr><td><code>out/stats.json</code>, <code>shadow.json</code></td><td>The numbers behind the dashboard, and your prompts</td><td><b>Private</b></td></tr><tr><td><code>logs.jsonl</code></td><td>Each message your AI answered, with the answer</td><td><b>Private</b></td></tr><tr><td><code>logs.jsonl.misses</code></td><td>Each time Ossify and your AI differed</td><td><b>Private</b></td></tr><tr><td><code>ossify.js</code>, <code>.ts</code>, <code>.py</code></td><td>The code file, with words and short phrases from your examples</td><td>Keep in server code</td></tr></tbody></table><p>On Mac and Linux, the log and example files can be read only by your own user account.</p></div><div class="acode"><div class="code" data-lang="tickets.csv"><pre tabindex="0"><code>input,output
+want my money back please help,refund
+app crashes on my phone,bug
+invoice is wrong since monday,billing</code></pre></div><div class="code" data-lang="One line of logs.jsonl"><pre tabindex="0"><code>{<span class="xt">"system"</span>: <span class="xs">"Label the support ticket..."</span>, <span class="xt">"input"</span>: <span class="xs">"want my money back"</span>, <span class="xt">"output"</span>: <span class="xs">"refund"</span>}</code></pre></div><div class="code" data-lang="One line of logs.jsonl.misses"><pre tabindex="0"><code>{<span class="xt">"input"</span>: <span class="xs">"charged for a return"</span>, <span class="xt">"ossify"</span>: <span class="xs">"billing"</span>, <span class="xt">"big_ai"</span>: <span class="xs">"refund"</span>}</code></pre></div></div></section>
+<section id="versions"><div class="atext"><h2>Versions</h2><p>The local API runs on your machine, so it never changes under you. You get a new version only when you install one.</p>
+<ul class="plain"><li>Every change is in the <a href="changelog.html">changelog</a>.</li><li>A new version may need a new scan. If it does, Ossify says so and sends every call to your AI until then.</li><li>A code file keeps working forever. It does not depend on the program that made it.</li></ul>
+<p>Before version 1.0, a new version can change flags and fields. The changelog says so when it happens.</p>
+<div class="callout">Something wrong or missing here? Email <a href="mailto:hello@tryossify.com?subject=API%20docs">hello@tryossify.com</a>.</div></div><div class="acode"></div></section>
+</main>
+</div>
+
+<footer><div class="wrap"><span>&copy; 2026 Ossify</span><span><a href="docs.html">Docs</a> &nbsp;&middot;&nbsp; <a href="api.html">API</a> &nbsp;&middot;&nbsp; <a href="changelog.html">Changelog</a> &nbsp;&middot;&nbsp; <a href="license.html">License</a> &nbsp;&middot;&nbsp; <a href="privacy.html">Privacy</a></span></div></footer>
+<script src="docs.js?v=37" defer></script>
+<script src="track.js?v=37" defer></script>
+<script data-goatcounter="https://tryossify.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

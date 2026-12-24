@@ -1,0 +1,3337 @@
+Documentation
+
+# Ossify docs
+
+Ossify answers the repeat AI calls that pick a category. Code rules go first, a small model second, and the big AI only sees what is left.
+
+Start here Free scan Open it on your laptop, pick a file, and see how many calls it could take. Install → 
+ No server One code file Drop it into Supabase, Vercel, Cloudflare, Node or Python. Nothing to host. No-server steps → 
+ Saves the most Full version Runs beside your app, keeps learning, and has a live dashboard. Connect your app → 
+
+## Overview
+
+Many AI calls are the same job done again and again: label a ticket, route a lead, tag a review. Ossify learns that job from your own past examples and answers the sure ones itself.
+
+- Step 1 Code rules Words that almost always lead to one answer Free, under 1 ms 
+
+- Step 2 Small model An open model trained on your examples Free, about 35 ms 
+
+- Step 3 Big AI Your normal AI provider, for everything else What you pay today 
+
+Times are the middle result for the full version on 2 CPU cores with no graphics chip.
+
+### Two ways to use it in your app
+
+Question | No server | Full version 
+
+What it is | One code file inside your app | A small program beside your app 
+
+Needs a server | No | Yes, a Windows, Mac or Linux machine, or Docker 
+
+Calls it handled in our tests | 66 to 91% | 68 to 93% 
+
+Keeps learning by itself | No, you export a new file | Yes, with `--learn` 
+
+Goes back to the big AI by itself if it slips | Yes, while your program stays running | Yes, and it remembers after a restart 
+
+Dashboard | No | Yes 
+
+Both can be tried in shadow mode, where the big AI still answers everything. You can start with one and move to the other later. They use the same examples.
+
+Good to know. Ossify only handles calls that pick one answer from a fixed set. It does not write replies.
+
+Next: Download and install → 
+
+## Download and install
+
+Free Nothing else to install No account Runs on your computer 
+
+Pick your computer. Each download has everything inside it, so you do not need Python or anything else.
+
+Windows Windows 10 or 11, 64-bit 
+[Download for Windows](https://github.com/3arnv/ossify-site/releases/latest/download/ossify-windows-x64-setup.exe)
+
+Open the file and follow the steps. Ossify is then in your Start menu.
+
+Mac Apple chip (M1 or newer), macOS 14 or newer 
+
+
+```
+curl -fsSL https://tryossify.com/install.sh | sh
+```
+
+
+Open the Terminal app, paste this and press Return. Then type `ossify`.
+
+Linux Intel, AMD or ARM, 64-bit, glibc 2.28 or newer 
+
+
+```
+curl -fsSL https://tryossify.com/install.sh | sh
+```
+
+
+Works on Ubuntu 20.04, Debian 10, RHEL 8 and anything newer. Then type `ossify`.
+
+Docker For servers, Intel Macs and Alpine Linux 
+
+
+```
+docker build -t ossify https://tryossify.com/Dockerfile
+```
+
+
+Then follow Run it with Docker .
+
+The download is about 250 MB. The first time you train, Ossify also gets an open base model of about 130 MB. Leave about 2 GB free.
+
+### Open it
+
+
+```
+ossify
+```
+
+
+It opens in your browser. Accept the [free license](license.html), pick a file and press Scan it . Keep the window you started it from open while you use it.
+
+### Update it
+
+Run the same install step again. Your trained models and files stay. Ossify never updates by itself and never checks for updates. New versions are in the [changelog](changelog.html).
+
+### Remove it
+
+On Windows, use Settings → Apps . On Mac and Linux:
+
+
+```
+rm -rf ~/.local/share/ossify ~/.local/bin/ossify
+```
+
+
+Your own files are in the `Ossify` folder in your home folder, or wherever you ran it. Settings are in `~/.ossify`, and the base model is in `~/.cache/huggingface`.
+
+### Check the file is the real one
+
+The Mac and Linux installer checks this for you. For a file you downloaded yourself, compare it with the official [list of checksums](https://github.com/3arnv/ossify-site/releases/latest/download/SHA256SUMS):
+
+
+```
+sha256sum ossify-linux-x64.tar.gz        # Linux
+shasum -a 256 ossify-macos-arm64.tar.gz  # Mac
+```
+
+
+
+```
+Get-FileHash ossify-windows-x64-setup.exe
+```
+
+
+### Direct downloads
+
+Computer | File 
+
+Windows, 64-bit | [ossify-windows-x64-setup.exe](https://github.com/3arnv/ossify-site/releases/latest/download/ossify-windows-x64-setup.exe) 
+
+Mac, Apple chip | [ossify-macos-arm64.tar.gz](https://github.com/3arnv/ossify-site/releases/latest/download/ossify-macos-arm64.tar.gz) 
+
+Linux, Intel or AMD | [ossify-linux-x64.tar.gz](https://github.com/3arnv/ossify-site/releases/latest/download/ossify-linux-x64.tar.gz) 
+
+Linux, ARM | [ossify-linux-arm64.tar.gz](https://github.com/3arnv/ossify-site/releases/latest/download/ossify-linux-arm64.tar.gz) 
+
+On a Mac, use the Terminal line above. A file downloaded with a browser gets blocked by macOS, because Ossify is not signed by Apple yet. The Terminal line does not have that problem.
+
+Next: Quick start → 
+
+## Quick start
+
+About 15 minutes CSV, Excel or JSON Nothing is sent anywhere 
+
+- ### Get a file of past messages
+
+It needs two columns: the message, and the answer your AI gave. At least 100 different messages, and about 8 for each category. No file? Press Try it with made-up tickets in the app, or use the [sample data](download/sample-tickets.csv).
+
+- ### Scan it
+
+
+```
+ossify tickets.csv
+```
+
+
+Or type `ossify` and do it in your browser. Training takes about 10 to 15 minutes. Every number in the result comes from messages the model had not seen when it answered them.
+
+- ### Read the result
+
+
+```
+task 1: 1,422 different examples, tested on 1,422 it had not seen
+  code           41%, matched your answers 100%
+  small model    52%, matched your answers 95%
+  big AI          7%
+calls kept off the big AI: 93%
+```
+
+
+This one is from the made-up tickets. 93% is the share of calls you could stop paying for. The report holds only numbers and category names, so you can share it.
+
+- ### Pick how to use it
+
+Get the file gives you the no-server file . Start shadow mode starts the full version .
+
+### Get your real savings number
+
+In the app, fill in how many of these calls you make a month and what they cost you. In the terminal, add your calls and your AI's prices in dollars per million tokens:
+
+
+```
+ossify tickets.csv --calls 500000 --price-in 2 --price-out 10
+```
+
+
+Next: No server: one code file → 
+
+## No server: one code file
+
+Supabase, Vercel, Cloudflare, Node, Deno, Python No dependencies Nothing to host 
+
+Ossify can turn what it learned into one plain code file that lives inside your app. It answers the easy calls right there. The rest go to your AI as they do today.
+
+- ### Make the file
+
+
+```
+ossify export tickets.csv                     # ossify.js
+ossify export tickets.csv --file ossify.ts    # TypeScript
+ossify export tickets.csv --file ossify.py    # Python
+ossify export tickets.csv --file ossify.cjs   # Node code that uses require
+```
+
+
+Or press Get the file in the app after a scan. The small model teaches the file first, by rewording your examples thousands of ways. That takes about 10 to 15 minutes. Add `--quick` to skip the lessons.
+
+- ### Put it next to your code and use it
+
+
+```
+import { sort } from "./ossify.js";
+
+const label = await sort(message, () => askMyAI(message), { shadow: true });
+```
+
+
+
+```
+from ossify import sort
+
+label = sort(message, lambda: ask_my_ai(message), shadow=True)
+```
+
+
+`askMyAI` is the call you already make today. It should return the label as text. Give `sort` the same text your examples have in their message column.
+
+- ### Watch first
+
+With `shadow` on, your AI still answers everything. Each comparison prints `ossify match` or `ossify MISMATCH` in your logs.
+
+- ### Go live
+
+Remove `shadow`. Now it answers when it is sure and asks your AI when it is not. It still double-checks about 1 in 20 of its own answers.
+
+### A whole example
+
+
+```
+import OpenAI from "openai";
+import { sort } from "./ossify.mjs";
+
+const client = new OpenAI();
+const prompt = "Label the support ticket as billing, bug, refund or account. Reply with the label only.";
+
+async function askMyAI(message) {
+  const reply = await client.chat.completions.create({
+    model: "your-model",
+    messages: [
+      { role: "system", content: prompt },
+      { role: "user", content: message },
+    ],
+  });
+  return reply.choices[0].message.content;
+}
+
+export async function labelTicket(message) {
+  return sort(message, () => askMyAI(message));
+}
+
+console.log(await labelTicket("want my money back please help"));
+```
+
+
+
+```
+from openai import OpenAI
+from ossify import sort
+
+client = OpenAI()
+PROMPT = "Label the support ticket as billing, bug, refund or account. Reply with the label only."
+
+
+def ask_my_ai(message):
+    reply = client.chat.completions.create(
+        model="your-model",
+        messages=[
+            {"role": "system", "content": PROMPT},
+            {"role": "user", "content": message},
+        ],
+    )
+    return reply.choices[0].message.content
+
+
+def label_ticket(message):
+    return sort(message, lambda: ask_my_ai(message))
+
+
+print(label_ticket("want my money back please help"))
+```
+
+
+Every option, the async version and `answer()` are in the [API reference](api.html#file).
+
+### How well it works
+
+It is smaller than the full version, so it answers a few calls less. It now knows how about 26,000 English words relate, so it can understand words that are not in your examples. These are public test messages it had never seen, after the lessons:
+
+Data | Examples | Answered | Matched 
+
+Bank support, 77 answers | 10,000 | 90% | 96% 
+
+Assistant requests, 150 answers | 18,000 | 91% | 97% 
+
+Voice commands, 18 answers | 11,500 | 81% | 96% 
+
+Voice commands, 18 answers | 1,500 | 67% | 96% 
+
+Voice commands, 4 answers | 1,000 | 80% | 99.7% 
+
+Voice commands, 4 answers | 300 | 66% | 99.8% 
+
+With `--quick`, which skips the lessons, it answers less when you have few examples: 53% on the 1,500-example set and 46% on the 300-example set.
+
+The file is about 50 KB for a small task and 2 MB for one with 77 answers.
+
+Know this first. It is easier to fool than the full version. In our tests up to 4% of messages that had nothing to do with the task still got an answer, and 12% of trick questions written to sound close to the task did. If your categories include a catch-all such as `general`, off-topic messages often land there: with two of those, 17% got an answer.
+
+### Keep it learning
+
+Save what `onAI` gives you, add it to your examples, and run `export` again. Put the new file in your app. Do this weekly at first.
+
+
+```
+const label = await sort(message, () => askMyAI(message), {
+  onAI: (message, answer) => db.insert("ossify_examples", { input: message, output: answer }),
+  onCheck: (check) => db.insert("ossify_checks", check),
+});
+```
+
+
+
+```
+label = sort(
+    message,
+    lambda: ask_my_ai(message),
+    on_ai=lambda message, answer: db.insert("ossify_examples", input=message, output=answer),
+    on_check=lambda check: db.insert("ossify_checks", **check),
+)
+```
+
+
+The switch-off remembers only while your program runs. On a service that restarts for every call, such as some serverless setups, save `onCheck` results as above and watch them.
+
+Keep the file in your server code , not in a public web page. It holds single words and short phrases from your examples, but no whole messages.
+
+Next: Full version → 
+
+## Full version
+
+Change one setting Same key, same prompts OpenAI, Claude, Gemini, Azure 
+
+The full version is a small program between your app and your AI provider. Your code, prompts and API key stay the same. Scan your data first, so it has something to answer with.
+
+- ### Start it in shadow mode
+
+
+```
+ossify serve --shadow
+```
+
+
+Run it in the same folder you scanned in. That is where it finds the trained model, in `out`.
+
+- ### Point your app at it
+
+You use | Change 
+
+OpenAI library, any language | `OPENAI_BASE_URL=http://127.0.0.1:8787/v1` 
+
+Claude library | `ANTHROPIC_BASE_URL=http://127.0.0.1:8787` 
+
+Gemini library | Set its base URL to `http://127.0.0.1:8787` 
+
+Azure OpenAI | Set the endpoint to `http://127.0.0.1:8787`, and start Ossify with `--upstream https://YOUR-NAME.openai.azure.com` 
+
+OpenRouter or another OpenAI-style service | The OpenAI setting, and start Ossify with `--upstream https://openrouter.ai/api/v1` 
+
+- ### Watch the dashboard
+
+Open `http://127.0.0.1:8787/dashboard`.
+
+- ### Go live
+
+Start it again without `--shadow`.
+
+### Or set it in code
+
+
+```
+from openai import OpenAI
+
+client = OpenAI(base_url="http://127.0.0.1:8787/v1")
+```
+
+
+
+```
+import OpenAI from "openai";
+
+const client = new OpenAI({ baseURL: "http://127.0.0.1:8787/v1" });
+```
+
+
+
+```
+from anthropic import Anthropic
+
+client = Anthropic(base_url="http://127.0.0.1:8787")
+```
+
+
+
+```
+import Anthropic from "@anthropic-ai/sdk";
+
+const client = new Anthropic({ baseURL: "http://127.0.0.1:8787" });
+```
+
+
+
+```
+from google import genai
+
+client = genai.Client(http_options={"base_url": "http://127.0.0.1:8787"})
+```
+
+
+
+```
+import { GoogleGenAI } from "@google/genai";
+
+const client = new GoogleGenAI({
+  apiKey: process.env.GEMINI_API_KEY,
+  httpOptions: { baseUrl: "http://127.0.0.1:8787" },
+});
+```
+
+
+LangChain, the Vercel AI SDK and others are in Recipes . Requests, replies and errors are in the [API reference](api.html).
+
+### What happens to each call
+
+- A call it knows and is sure about is answered here. The reply has the same shape your provider uses. 
+
+- Each reply has an `X-Ossify-Tier` header saying who answered: `code`, `model`, `cache` or `llm` (the big AI). 
+
+- If your examples did not say which prompt they belong to, each new prompt is tested on 20 live calls first. A prompt that asks for something else, such as writing a reply, is left alone. 
+
+- Calls that ask for JSON, or force one tool, are answered here only if the learned answer fits. If you change the JSON format or the tool, that counts as a new job, so old answers are not reused. 
+
+- Example messages before the real one are fine, as long as they stay the same on every call. 
+
+- Longer chats, optional tools, images and every other kind of call go straight to your provider, unchanged. 
+
+- If Ossify's own model breaks, calls go to the big AI. 
+
+Next: Shadow mode → 
+
+## Shadow mode
+
+No risk The big AI still answers every call 
+
+Shadow mode only watches. Your customers get the same answers as today, and you see what Ossify would have done.
+
+
+```
+ossify serve --shadow
+```
+
+
+Leave it running on real calls for a day or two. The dashboard shows how many calls it could have answered, how often it matched, and what that would have saved. Mismatches are saved in `logs.jsonl.misses` so you can read them.
+
+Happy with it? Start it again without `--shadow`. Using the no-server file? Its version of this is `{ shadow: true }`.
+
+Next: Recipes → 
+
+## Recipes
+
+Copy, paste, change the model name 
+
+Each one sends the same calls you make today through Ossify.
+
+### LangChain
+
+
+```
+from langchain_openai import ChatOpenAI
+
+llm = ChatOpenAI(model="your-model", base_url="http://127.0.0.1:8787/v1")
+reply = llm.invoke([
+    ("system", "Label the support ticket as billing, bug, refund or account. Reply with the label only."),
+    ("user", "want my money back please help"),
+])
+print(reply.content)
+```
+
+
+### Vercel AI SDK
+
+
+```
+import { createOpenAI } from "@ai-sdk/openai";
+import { generateText } from "ai";
+
+const openai = createOpenAI({ baseURL: "http://127.0.0.1:8787/v1" });
+
+const { text } = await generateText({
+  model: openai.chat("your-model"),
+  system: "Label the support ticket as billing, bug, refund or account. Reply with the label only.",
+  prompt: "want my money back please help",
+});
+console.log(text);
+```
+
+
+### Instructor
+
+
+```
+from typing import Literal
+
+import instructor
+from openai import OpenAI
+from pydantic import BaseModel
+
+
+class Ticket(BaseModel):
+    category: Literal["billing", "bug", "refund", "account"]
+
+
+client = instructor.from_openai(OpenAI(base_url="http://127.0.0.1:8787/v1"))
+ticket = client.chat.completions.create(
+    model="your-model",
+    response_model=Ticket,
+    messages=[
+        {"role": "system", "content": "Label the support ticket."},
+        {"role": "user", "content": "want my money back please help"},
+    ],
+)
+print(ticket.category)
+```
+
+
+### LiteLLM
+
+
+```
+import litellm
+
+reply = litellm.completion(
+    model="openai/your-model",
+    api_base="http://127.0.0.1:8787/v1",
+    messages=[
+        {"role": "system", "content": "Label the support ticket as billing, bug, refund or account. Reply with the label only."},
+        {"role": "user", "content": "want my money back please help"},
+    ],
+)
+print(reply.choices[0].message.content)
+```
+
+
+### Supabase Edge Function
+
+No server needed. Put `ossify.ts` next to your function.
+
+
+```
+import { sort } from "./ossify.ts";
+
+const prompt = "Label the support ticket as billing, bug, refund or account. Reply with the label only.";
+
+async function askMyAI(message: string): Promise<string> {
+  const reply = await fetch("https://api.openai.com/v1/chat/completions", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${Deno.env.get("OPENAI_API_KEY")}` },
+    body: JSON.stringify({ model: "your-model", messages: [{ role: "system", content: prompt }, { role: "user", content: message }] }),
+  });
+  if (!reply.ok) throw new Error(`the AI answered ${reply.status}`);
+  return (await reply.json()).choices[0].message.content;
+}
+
+Deno.serve(async (request) => {
+  const { message } = await request.json();
+  const label = await sort(message, () => askMyAI(message));
+  return Response.json({ label });
+});
+```
+
+
+### Next.js or Vercel
+
+
+```
+import OpenAI from "openai";
+import { sort } from "@/lib/ossify";
+
+const client = new OpenAI();
+const prompt = "Label the support ticket as billing, bug, refund or account. Reply with the label only.";
+
+export async function POST(request: Request) {
+  const { message } = await request.json();
+  const label = await sort(message, async () => {
+    const reply = await client.chat.completions.create({
+      model: "your-model",
+      messages: [{ role: "system", content: prompt }, { role: "user", content: message }],
+    });
+    return reply.choices[0].message.content ?? "";
+  });
+  return Response.json({ label });
+}
+```
+
+
+### Cloudflare Worker
+
+
+```
+import { sort } from "./ossify.js";
+
+const prompt = "Label the support ticket as billing, bug, refund or account. Reply with the label only.";
+
+export default {
+  async fetch(request, env) {
+    const { message } = await request.json();
+    const label = await sort(message, async () => {
+      const reply = await fetch("https://api.openai.com/v1/chat/completions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${env.OPENAI_API_KEY}` },
+        body: JSON.stringify({ model: "your-model", messages: [{ role: "system", content: prompt }, { role: "user", content: message }] }),
+      });
+      if (!reply.ok) throw new Error(`the AI answered ${reply.status}`);
+      return (await reply.json()).choices[0].message.content;
+    });
+    return Response.json({ label });
+  },
+};
+```
+
+
+### FastAPI
+
+
+```
+from fastapi import FastAPI
+from openai import AsyncOpenAI
+from ossify import sort_async
+
+app = FastAPI()
+client = AsyncOpenAI()
+PROMPT = "Label the support ticket as billing, bug, refund or account. Reply with the label only."
+
+
+async def ask_my_ai(message):
+    reply = await client.chat.completions.create(
+        model="your-model",
+        messages=[{"role": "system", "content": PROMPT}, {"role": "user", "content": message}],
+    )
+    return reply.choices[0].message.content
+
+
+@app.post("/label")
+async def label(ticket: dict):
+    return {"label": await sort_async(ticket["message"], lambda: ask_my_ai(ticket["message"]))}
+```
+
+
+Next: Run it with Docker → 
+
+## Run it with Docker
+
+Intel, AMD and ARM Runs without admin rights Has a health check 
+
+- ### Build the image
+
+
+```
+docker build -t ossify https://tryossify.com/Dockerfile
+```
+
+
+This downloads the latest Ossify, checks it, and makes an image called `ossify` on your machine.
+
+- ### Train it
+
+
+```
+docker run --rm -v ossify:/data -v "$PWD:/in:ro" ossify /in/tickets.csv
+```
+
+
+Everything it learns is kept in a Docker volume called `ossify`.
+
+- ### Start it in shadow mode
+
+
+```
+docker run -d --name ossify --restart unless-stopped \
+  -p 127.0.0.1:8787:8787 -v ossify:/data \
+  ossify serve --host 0.0.0.0 --shadow
+```
+
+
+Open `http://127.0.0.1:8787/dashboard`. To go live, remove the container with `docker rm -f ossify` and start it again without `--shadow`.
+
+### With Docker Compose
+
+
+```
+services:
+  ossify:
+    image: ossify
+    command: serve --host 0.0.0.0 --shadow
+    restart: unless-stopped
+    environment:
+      OSSIFY_KEY: ${OSSIFY_KEY}
+    volumes:
+      - ossify:/data
+    ports:
+      - "127.0.0.1:8787:8787"
+
+  app:
+    build: .
+    environment:
+      OPENAI_BASE_URL: http://ossify:8787/v1
+      OSSIFY_KEY: ${OSSIFY_KEY}
+    depends_on:
+      ossify:
+        condition: service_healthy
+
+volumes:
+  ossify:
+```
+
+
+Your app sends `OSSIFY_KEY` in the [`X-Ossify-Key` header](api.html#auth). If you leave the key out, remove both lines, and keep the port private.
+
+### Get files out
+
+
+```
+docker run --rm -v ossify:/data ossify export --file ossify.js
+docker run --rm -v ossify:/data --entrypoint cat ossify ossify.js > ossify.js
+```
+
+
+### Update
+
+
+```
+docker build --pull --no-cache -t ossify https://tryossify.com/Dockerfile
+```
+
+
+Then start the container again. If the new version cannot read the old model it says so, sends every call to your AI, and asks for a new scan.
+
+Keep the image in your own private registry. The license does not allow publishing it.
+
+Next: Run it on a server → 
+
+## Run it on a server
+
+Only for the full version 
+
+Train on your own computer or on the server, then keep `ossify serve` running. If you trained somewhere else, copy the whole `out` folder over.
+
+### How big a server
+
+2 processor cores and 4 GB of memory is a good start. No graphics chip is needed. Training is the heavy part. If the server is small, train on your laptop and copy `out`.
+
+### Your app is on another machine
+
+Start Ossify so other machines can reach it, then use that machine's address instead of `127.0.0.1`. Keep the port inside your private network.
+
+
+```
+ossify serve --host 0.0.0.0
+```
+
+
+### Calls must come over the internet
+
+For example from Supabase or Vercel functions. Set a long random password, put HTTPS in front, and have your app send the password in an `X-Ossify-Key` header. Ossify removes that header before it passes a call on.
+
+
+```
+export OSSIFY_KEY="$(openssl rand -hex 32)"
+echo "$OSSIFY_KEY"
+ossify serve
+```
+
+
+
+```
+const client = new OpenAI({
+  baseURL: "https://ossify.your-company.com/v1",
+  defaultHeaders: { "X-Ossify-Key": process.env.OSSIFY_KEY },
+});
+```
+
+
+
+```
+client = OpenAI(
+    base_url="https://ossify.your-company.com/v1",
+    default_headers={"X-Ossify-Key": os.environ["OSSIFY_KEY"]},
+)
+```
+
+
+For HTTPS, Caddy is the shortest way. It gets the certificate by itself:
+
+
+```
+ossify.your-company.com {
+  reverse_proxy 127.0.0.1:8787 {
+    flush_interval -1
+  }
+}
+```
+
+
+
+```
+server {
+  listen 443 ssl;
+  server_name ossify.your-company.com;
+  ssl_certificate     /etc/letsencrypt/live/ossify.your-company.com/fullchain.pem;
+  ssl_certificate_key /etc/letsencrypt/live/ossify.your-company.com/privkey.pem;
+  client_max_body_size 100m;
+
+  location / {
+    proxy_pass http://127.0.0.1:8787;
+    proxy_http_version 1.1;
+    proxy_set_header Connection "";
+    proxy_buffering off;
+    proxy_read_timeout 600s;
+  }
+}
+```
+
+
+### Keep it running with systemd
+
+
+```
+[Unit]
+Description=Ossify
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ossify
+WorkingDirectory=/srv/ossify
+ExecStart=/home/ossify/.local/bin/ossify serve
+EnvironmentFile=-/etc/ossify.env
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
+```
+
+
+Put `OSSIFY_KEY=...` in `/etc/ossify.env`, keep the `out` folder in `/srv/ossify`, then run `sudo systemctl enable --now ossify`.
+
+### Watch it
+
+`GET /health` answers `{"ok": true}` with no key, for load balancers. [`GET /`](api.html#stats) gives every number on the dashboard as JSON, for your own monitoring.
+
+### Back it up
+
+Copy the `out` folder and `logs.jsonl`. Both can hold customer text, so keep the backup private.
+
+Your app now depends on Ossify running. Start it with something that restarts it, as above. If you do not want that job, use the no-server file .
+
+Next: Get your data ready → 
+
+## Get your data ready
+
+CSV, Excel or JSON 
+
+Most exports work as they are. Ossify finds the message and answer columns itself, and asks if it is not sure.
+
+You have | Example 
+
+CSV or Excel (.xlsx) | Any column names 
+
+Exports from logging tools | Whole chats inside `input` and `output`, in JSON or in CSV cells 
+
+Saved OpenAI or Claude calls | `{"request": {"messages": [...]}, "response": {...}}` 
+
+Fine-tuning files | `{"messages": [system, user, assistant]}` 
+
+Simple JSON | `{"text": "...", "label": "..."}` 
+
+In the terminal you can name the columns:
+
+
+```
+ossify tickets.xlsx --input-col "Ticket Body" --output-col Category
+```
+
+
+To only check and convert a file, without scanning it:
+
+
+```
+ossify prepare export.jsonl
+```
+
+
+Add `--system prompt.txt` with the instructions your app sends if you have more than one AI job and your export does not include them.
+
+### How much you need
+
+At least 100 different messages for each job, at least 2 different answers, and about 8 examples of each answer. More is better. A job with fewer stays on the big AI, and Ossify tells you why.
+
+Next: Make examples → 
+
+## Make examples
+
+Asks your AI once per message Costs what those calls cost 
+
+You have messages but no saved answers? Ossify can ask your AI for them. Put one message on each line of a text file.
+
+
+```
+export OPENAI_API_KEY=...
+ossify label messages.txt --prompt prompt.txt --model your-model
+```
+
+
+In Windows PowerShell, the first line is `$env:OPENAI_API_KEY = "..."`. Use the same prompt and model your app uses. It writes `labeled.csv`, ready to scan. If it stops, run it again and it carries on. Add `--upstream` for another OpenAI-style service.
+
+Next: Start with no data → 
+
+## Start with no data
+
+Collects examples from live calls 
+
+- ### Start Ossify
+
+
+```
+ossify serve
+```
+
+
+Point your app at it. Every call goes to your AI and is saved to `logs.jsonl`.
+
+- ### After a few hundred calls, scan the log
+
+
+```
+ossify logs.jsonl
+```
+
+
+- ### Start it again
+
+
+```
+ossify serve --shadow
+```
+
+
+Each prompt your app sends is its own task, with its own rules and model.
+
+Next: Fix wrong answers → 
+
+## Fix wrong answers
+
+Your fixes always win 
+
+Put corrections in a file with `input` and `output` columns, then scan again with it.
+
+
+```
+ossify tickets.csv --fixes fixes.csv
+```
+
+
+A corrected message always gets the corrected answer. This works with `export` and `serve` too.
+
+Where to look. The scan report lists the categories that get mixed up most. In the full version, `logs.jsonl.misses` has every live mismatch.
+
+Next: Keep learning → 
+
+## Keep learning
+
+Full version only Retrains in the background 
+
+
+```
+ossify serve --learn 500
+```
+
+
+After every 500 new calls, Ossify retrains on your examples plus what the big AI answered since, then switches to the new version. This takes minutes to tens of minutes and uses the processor meanwhile.
+
+About 1 in 20 of its own answers is also checked against the big AI. If a task stops matching, that task goes back to the big AI by itself. It returns once it matches again.
+
+Next: Save more → 
+
+## Save more
+
+Full version only Off unless you turn them on 
+
+Add to serve | What it does 
+
+`--cache` | Answers an exact repeat of any call from memory for a day. Leave it off if you want a different reply each time. 
+
+`--cap-output` | Limits the big AI to the length of your longest category name on sorting calls. If that cuts an answer short, the call is sent again without it. 
+
+`--shrink` | Removes filler words from your prompts before they reach the big AI. 
+
+See what shrinking does to a prompt before you use it:
+
+
+```
+ossify shrink prompt.txt
+```
+
+
+Next: Fix a problem → 
+
+## Fix a problem
+
+### Installing
+
+### Windows says it protected your PC
+
+Press More info , then Run anyway . Windows shows this for programs that are not signed with a paid certificate, and Ossify does not have one yet. You can check the file first.
+
+### Mac says Apple could not check it, or that it is damaged
+
+You opened a file downloaded with a browser. Delete it and use the Terminal line instead.
+
+### “ossify: command not found”
+
+Open a new terminal window. If it still happens on Mac or Linux, run `~/.local/bin/ossify`.
+
+### My Mac has an Intel chip
+
+The Mac version needs an Apple chip. Docker works on Intel Macs.
+
+### It says the download does not match its checksum
+
+The download was cut off or changed on the way. Nothing was installed. Run it again, and try another network if it keeps happening.
+
+### My company blocks the download
+
+Ossify needs `github.com` for the program and `huggingface.co` for the base model. See the settings for company networks .
+
+### Scanning
+
+### “could not tell which columns hold the message and the answer”
+
+Name them: `--input-col "Ticket Body" --output-col Category`. In the app, pick them from the lists.
+
+### “needs at least 100 different examples”
+
+Repeats count once. Add more past messages, make examples , or collect them from live calls .
+
+### “too many different answers for this many examples”
+
+Your answers look like free text, or you have too few examples of each category. Ossify needs about 8 of each.
+
+### It is slow
+
+That is normal. Training uses your processor: about 10 to 15 minutes, for 1,000 examples or for 10,000. Under 5,000 examples it trains four times, so that every example is tested while it is new.
+
+### “could not get the base model”
+
+The first training needs `huggingface.co`. Try another network, or run `ossify setup` on one that works. After that, training needs no internet.
+
+### The share it can take is low
+
+Look at the categories it mixes up most in the report. Merge ones that mean the same, fix wrong examples , or add more.
+
+### Running it in your app
+
+### Every reply says X-Ossify-Tier: llm
+
+Check these in order. Is it in shadow mode? Does your app send exactly the same prompt as your examples? Did you start it in the folder that has `out`? Is the call one Ossify can answer ? The dashboard shows each task and its status.
+
+### A task says “switched off”
+
+Its answers stopped matching your AI. Read `logs.jsonl.misses` to see why. It comes back by itself once 95% of the last 50 checks match.
+
+### Error 403 ossify_key
+
+Your app must send the password in the `X-Ossify-Key` header.
+
+### Error 502 upstream_unreachable
+
+Ossify could not reach your AI provider. Check the internet, and the address you gave to `--upstream`.
+
+### “could not start on port 8787”
+
+Something else uses that port. Pick another: `ossify serve --port 8790`.
+
+### My app cannot reach it from Docker
+
+Inside a container, `127.0.0.1` is the container itself. Use `http://host.docker.internal:8787/v1`, or put both in one Compose file .
+
+### “the model was made by a different version”
+
+Run the scan again. Until then every call goes to your AI, so nothing breaks.
+
+Still stuck? Email [hello@tryossify.com](mailto:hello@tryossify.com?subject=Ossify%20help) with the message you see. If Ossify saved an `error.txt`, attach it.
+
+Next: Common questions → 
+
+## Common questions
+
+### Do I need a server?
+
+No. The scan runs on your laptop, and the no-server file lives inside your app. Only the full version needs somewhere to run.
+
+### Do I need Python?
+
+No. Everything is inside the download. You only need Python if your own app uses it.
+
+### Do I need a graphics chip?
+
+No, and Ossify does not use one. Training takes about 10 to 15 minutes on a normal processor.
+
+### Which one should I pick?
+
+If your app runs on Supabase, Vercel or Cloudflare functions, start with the no-server file. If you already run your own server and want the biggest saving, use the full version.
+
+### What if it gets an answer wrong?
+
+Start in shadow mode, where it cannot. Once live, it only answers when it is sure and double-checks about 1 in 20. You can also fix wrong answers .
+
+### Does it write replies?
+
+No. It picks one answer from a fixed set. Calls where the AI writes text stay on the big AI.
+
+### Can I use it in something I sell?
+
+Yes. You can put the code file in your app and sell the app, and you can run Ossify behind your own product. You cannot share or sell Ossify itself. [Read the license](license.html).
+
+### Can I see the source code?
+
+No. Ossify is free to use, but the code is private. The one exception is the file it makes for your app, which you can read.
+
+### Which model does it use?
+
+`BAAI/bge-small-en-v1.5`, an open model with an MIT license. It is about 130 MB and comes from Hugging Face on your first scan. If your messages are mostly not in English, it uses `intfloat/multilingual-e5-small` instead, also MIT, about 490 MB. 
+
+Next: Your data → 
+
+## Your data
+
+What you run | Where your messages go 
+
+Scan, export, prepare | Nowhere. They run entirely on your computer. 
+
+`label` | To your own AI provider, with your own key. 
+
+The no-server file | Unsure calls and double-checks go to your AI provider, as today. 
+
+`serve` | Unsure calls and double-checks go to your AI provider, as today. Calls it passes on are saved to `logs.jsonl` on your machine unless you use `--no-log`. 
+
+Keep these private. `logs.jsonl`, `logs.jsonl.misses` and the `out` folder can hold customer text.
+
+### What it connects to
+
+When | Where 
+
+You install or update | `github.com` and `tryossify.com` 
+
+The first time you train | `huggingface.co`, to get the base model 
+
+`serve` and `label` | Your AI provider only 
+
+Everything else | Nothing. It works with the internet off 
+
+Ossify never sends anything to us. It has no account, no tracking and no update check. What this website counts is on the [privacy page](privacy.html).
+
+Next: Languages → 
+
+## Languages
+
+The one-file version was tested in English and 10 more languages: Spanish, French, German, Portuguese, Hindi, Arabic, Thai, Japanese, Chinese and Korean. It matched 96 to 98% of the time and answered 58 to 83% of messages. The full version picks an English or a multilingual model by itself. We have tested that one in English and Spanish.
+
+Examples: MASSIVE voice commands, 18 answers, about 11,500 examples per language.
+
+Language, one-file version | Answered | Matched 
+
+Japanese | 83% | 96% 
+
+Chinese | 80% | 97% 
+
+Thai | 78% | 96% 
+
+French | 76% | 97% 
+
+Spanish | 75% | 97% 
+
+Hindi | 76% | 97% 
+
+Portuguese | 74% | 98% 
+
+German | 70% | 97% 
+
+Arabic | 60% | 96% 
+
+Korean | 58% | 97% 
+
+To choose the full version's model yourself, set `OSSIFY_MODEL` before you scan.
+
+Next: Limits → 
+
+## Limits
+
+- It picks one answer from a fixed set. It does not write text. 
+
+- Long chats, and calls where your AI may choose between tools, always go to the big AI. 
+
+- A message unlike your examples goes to the big AI. A few off-topic ones can still slip through, most of all ones that sound close to your task. 
+
+- “Matched” means it agreed with the answer in the data, not that the answer was right. 
+
+- All our numbers come from public test data. We have no customer data yet. 
+
+Stuck? Email [hello@tryossify.com](mailto:hello@tryossify.com).
+
+Next: Everything else → 
+
+## Everything else
+
+The [API reference](api.html) has every request, reply, option and setting.
+
+Looking for | Go to 
+
+Each command and all of its flags | [Commands](api.html#cli) 
+
+Settings such as `OSSIFY_KEY` | [Environment variables](api.html#env) 
+
+File formats, logs and the `out` folder | [Files](api.html#files) 
+
+Error messages and codes | [Errors](api.html#errors) 
+
+`sort()` and `answer()` | [The code file](api.html#file) 
+
+The whole docs as plain text, for your AI coding tool | [llms-full.txt](llms-full.txt) 
+
+A machine-readable description of the local API | [openapi.json](openapi.json)
+
+
+# API reference
+
+Ossify has two ways in. Both give the answer you would have got from your AI, in the shape you already use.
+
+| Local API | Code file 
+
+What it is | A web address on your own machine that speaks your AI provider's language | A function inside your app 
+
+You change | One setting: the base URL | One line: wrap your AI call in `sort()` 
+
+Works from | Any language | JavaScript, TypeScript, Python 
+
+Go to | Local API | The code file 
+
+You do not learn a new request format. You keep sending OpenAI, Claude or Gemini requests, and you keep getting OpenAI, Claude or Gemini replies.
+
+New here? [Install Ossify](docs.html#install) and [scan your data](docs.html#quickstart) first. For your AI coding tool, there is a [plain text version](llms-full.txt) and an [OpenAPI file](openapi.json).
+
+
+```
+http://127.0.0.1:8787/v1
+```
+
+
+
+```
+# 1. Train on the made-up tickets
+ossify demo
+ossify demo.jsonl
+
+# 2. Start the local API
+ossify serve
+```
+
+
+## Base URLs
+
+Start the local API with `ossify serve`. It listens on `127.0.0.1:8787`, so only programs on the same computer can reach it until you say otherwise .
+
+Which address to use depends on your library, because some add `/v1` themselves.
+
+Library | Base URL 
+
+OpenAI, and anything OpenAI-style | `http://127.0.0.1:8787/v1` 
+
+Claude | `http://127.0.0.1:8787` 
+
+Gemini | `http://127.0.0.1:8787` 
+
+Azure OpenAI | `http://127.0.0.1:8787` as the endpoint 
+
+### Where calls go when Ossify does not answer
+
+If you do not set `--upstream`, Ossify picks by looking at the request:
+
+The request has | It goes to 
+
+An `x-goog-api-key` header, or a path starting with `/v1beta/` | `https://generativelanguage.googleapis.com` 
+
+An `x-api-key` or `anthropic-version` header | `https://api.anthropic.com/v1` 
+
+Anything else | `https://api.openai.com/v1` 
+
+With `--upstream`, every call goes to that one address. Ossify removes `/v1` from the start of the path and adds the rest to it.
+
+
+```
+from openai import OpenAI
+
+client = OpenAI(base_url="http://127.0.0.1:8787/v1")
+```
+
+
+
+```
+import OpenAI from "openai";
+
+const client = new OpenAI({ baseURL: "http://127.0.0.1:8787/v1" });
+```
+
+
+
+```
+client := openai.NewClient(
+    option.WithBaseURL("http://127.0.0.1:8787/v1"),
+)
+```
+
+
+
+```
+OpenAIClient client = OpenAIOkHttpClient.builder()
+    .fromEnv()
+    .baseUrl("http://127.0.0.1:8787/v1")
+    .build();
+```
+
+
+
+```
+client = OpenAI::Client.new(
+  api_key: ENV["OPENAI_API_KEY"],
+  base_url: "http://127.0.0.1:8787/v1"
+)
+```
+
+
+
+```
+ossify serve --upstream https://openrouter.ai/api/v1
+ossify serve --upstream https://YOUR-NAME.openai.azure.com
+```
+
+
+## Keys
+
+Two different keys can be involved.
+
+### Headers you send
+
+- `Authorization, x-api-key, api-key, x-goog-api-key` header from your app 
+
+Your AI provider's own key, as you send it today. Ossify passes it on unchanged and never saves it.
+
+- `X-Ossify-Key` header only if you set one 
+
+A password for Ossify itself. Set it with `OSSIFY_KEY` or `--key`, at least 16 characters. Ossify removes this header before a call goes to your provider.
+
+Without an Ossify key, anyone who can reach the port can use it. That is fine on your own computer or a private network. Set a key before you open it to more than that.
+
+`/health` and the empty dashboard page never need the key. The numbers on the dashboard do.
+
+
+```
+curl http://127.0.0.1:8787/v1/chat/completions \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
+  -H "X-Ossify-Key: $OSSIFY_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "your-model",
+    "messages": [
+      {"role": "system", "content": "Label the support ticket as billing, bug, refund or account. Reply with the label only."},
+      {"role": "user", "content": "want my money back please help"}
+    ]
+  }'
+```
+
+
+
+```
+import os
+
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="http://127.0.0.1:8787/v1",
+    default_headers={"X-Ossify-Key": os.environ["OSSIFY_KEY"]},
+)
+```
+
+
+
+```
+import OpenAI from "openai";
+
+const client = new OpenAI({
+  baseURL: "http://127.0.0.1:8787/v1",
+  defaultHeaders: { "X-Ossify-Key": process.env.OSSIFY_KEY },
+});
+```
+
+
+
+```
+{
+  "error": {
+    "message": "Ossify needs its key in the X-Ossify-Key header",
+    "type": "ossify_key",
+    "code": 403
+  }
+}
+```
+
+
+## Who answered
+
+Every reply has an `X-Ossify-Tier` header.
+
+### Values
+
+- `code` free 
+
+Code rules answered, or one of your fixes .
+
+- `model` free 
+
+The small model on your computer answered.
+
+- `cache` free 
+
+An exact repeat, answered from memory. Only with `--cache`.
+
+- `llm` your usual price 
+
+Your AI provider answered. This includes double-checks and everything in shadow mode.
+
+- `ossify` 
+
+Ossify's own pages and errors, such as `/health` or a missing key.
+
+### How a local answer looks
+
+It has the same fields your provider sends. Three things tell it apart:
+
+- `model` is `ossify-code` or `ossify-model`. 
+- Every token count is `0`, because you paid for none. 
+- The `id` has `ossify` in it. 
+
+If your code checks the model name or adds up tokens, allow for these.
+
+
+```
+curl -si http://127.0.0.1:8787/v1/chat/completions \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "your-model", "messages": [
+        {"role": "system", "content": "Label the support ticket as billing, bug, refund or account. Reply with the label only."},
+        {"role": "user", "content": "want my money back please help"}]}' | grep -i x-ossify-tier
+```
+
+
+
+```
+from openai import OpenAI
+
+client = OpenAI(base_url="http://127.0.0.1:8787/v1")
+raw = client.chat.completions.with_raw_response.create(
+    model="your-model",
+    messages=[
+        {"role": "system", "content": "Label the support ticket as billing, bug, refund or account. Reply with the label only."},
+        {"role": "user", "content": "want my money back please help"},
+    ],
+)
+print(raw.headers["x-ossify-tier"])
+print(raw.parse().choices[0].message.content)
+```
+
+
+
+```
+import OpenAI from "openai";
+
+const client = new OpenAI({ baseURL: "http://127.0.0.1:8787/v1" });
+const { data, response } = await client.chat.completions.create({
+  model: "your-model",
+  messages: [
+    { role: "system", content: "Label the support ticket as billing, bug, refund or account. Reply with the label only." },
+    { role: "user", content: "want my money back please help" },
+  ],
+}).withResponse();
+console.log(response.headers.get("x-ossify-tier"));
+console.log(data.choices[0].message.content);
+```
+
+
+
+```
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Ossify-Tier: model
+```
+
+
+## Which calls it answers
+
+Ossify answers a call only when all of these are true. Any other call goes to your provider unchanged.
+
+- It is a Chat , Responses , Claude Messages or Gemini call. 
+
+- It has instructions Ossify was trained on, and one new user message. Example messages before it are fine if they are the same on every call. 
+
+- It is text only: no images, audio or files. 
+
+- It asks for one reply, not several. 
+
+- It has no tools, or it forces exactly one tool. 
+
+- Ossify is sure of the answer. 
+
+### Always sent to your provider
+
+Kind of call | Why 
+
+Longer chats | The answer depends on what was said before 
+
+Tools the AI may choose between | Ossify picks answers, not actions 
+
+`n` above 1, or `candidateCount` above 1 | Ossify has one answer 
+
+`logprobs`, `top_logprobs`, `functions`, `audio`, `web_search_options`, `previous_response_id`, `conversation`, `background`, `mcp_servers`, `cachedContent` | They need the real provider 
+
+Embeddings, images, files, batches, models and every other address | Passed straight through 
+
+### How prompts are matched
+
+Each different prompt is its own task. Dates, times, weekdays, long numbers and ids inside a prompt are ignored, so `Today is March 3` does not make a new task each day. Any other change to the wording does.
+
+If your training file had no prompts in it, Ossify tries each new prompt on 20 live calls first and only answers it if they match.
+
+A tool's definition and a JSON format count as part of the prompt. Change them and it is a new task.
+
+
+```
+{
+  "model": "your-model",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Label the support ticket as billing, bug, refund or account. Reply with the label only."
+    },
+    {
+      "role": "user",
+      "content": "want my money back please help"
+    }
+  ]
+}
+```
+
+
+
+```
+{
+  "model": "your-model",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Label the support ticket as billing, bug, refund or account. Reply with the label only."
+    },
+    {
+      "role": "user",
+      "content": "hi"
+    },
+    {
+      "role": "assistant",
+      "content": "account"
+    },
+    {
+      "role": "user",
+      "content": "no, I meant my invoice"
+    }
+  ]
+}
+```
+
+
+## Errors
+
+Errors from your AI provider reach your app unchanged: same status, same body, same headers. Your retry code keeps working. Ossify adds four of its own.
+
+Status | `error.type` | What happened | What to do 
+
+`400` | none | The request body was broken, or larger than 100 MB | Fix the request. Do not retry 
+
+`403` | `ossify_key` | The `X-Ossify-Key` header is missing or wrong | Send the right key 
+
+`403` | none | `GET /` was opened through another website's name | Use `127.0.0.1` or `localhost`, or set a key 
+
+`502` | `upstream_unreachable` | Ossify could not reach your AI provider | Retry. Official libraries do this by themselves 
+
+### When something breaks inside Ossify
+
+If the small model fails or the trained files cannot be read, calls go to your provider. If the disk is full, calls still get answered and only the saving stops. The terminal says what happened.
+
+If Ossify itself is not running, your app gets a connection error. Use something that [restarts it](docs.html#server), and keep your library's retries on.
+
+
+```
+{
+  "error": {
+    "message": "Ossify could not reach the AI provider: [Errno 111] Connection refused",
+    "type": "upstream_unreachable",
+    "code": 502
+  }
+}
+```
+
+
+
+```
+from openai import APIConnectionError, APIStatusError, OpenAI
+
+direct = OpenAI()
+ossify = OpenAI(base_url="http://127.0.0.1:8787/v1", max_retries=2)
+
+
+def ask(**call):
+    try:
+        return ossify.chat.completions.create(**call)
+    except APIConnectionError:
+        return direct.chat.completions.create(**call)
+    except APIStatusError as error:
+        if (error.body or {}).get("type") == "upstream_unreachable":
+            return direct.chat.completions.create(**call)
+        raise
+```
+
+
+
+```
+import OpenAI from "openai";
+
+const direct = new OpenAI();
+const ossify = new OpenAI({ baseURL: "http://127.0.0.1:8787/v1", maxRetries: 2 });
+
+async function ask(call) {
+  try {
+    return await ossify.chat.completions.create(call);
+  } catch (error) {
+    const down = error instanceof OpenAI.APIConnectionError || error.type === "upstream_unreachable";
+    if (!down) throw error;
+    return direct.chat.completions.create(call);
+  }
+}
+```
+
+
+## Streaming
+
+Streaming works as it does today. If Ossify answers, the whole label comes in one piece, followed by the usual ending. If your AI answers, its pieces are passed on as they arrive.
+
+API | How a local answer streams 
+
+Chat | One chunk with the label, one with `finish_reason`, a usage chunk if you asked for it, then `[DONE]` 
+
+Responses | Every event from `response.created` to `response.completed` 
+
+Claude | Every event from `message_start` to `message_stop` 
+
+Gemini | One chunk. Needs `alt=sse`, which Google's libraries send 
+
+
+```
+from openai import OpenAI
+
+client = OpenAI(base_url="http://127.0.0.1:8787/v1")
+stream = client.chat.completions.create(
+    model="your-model",
+    stream=True,
+    messages=[
+        {"role": "system", "content": "Label the support ticket as billing, bug, refund or account. Reply with the label only."},
+        {"role": "user", "content": "want my money back please help"},
+    ],
+)
+for chunk in stream:
+    if chunk.choices:
+        print(chunk.choices[0].delta.content or "", end="")
+```
+
+
+
+```
+import OpenAI from "openai";
+
+const client = new OpenAI({ baseURL: "http://127.0.0.1:8787/v1" });
+const stream = await client.chat.completions.create({
+  model: "your-model",
+  stream: true,
+  messages: [
+    { role: "system", content: "Label the support ticket as billing, bug, refund or account. Reply with the label only." },
+    { role: "user", content: "want my money back please help" },
+  ],
+});
+for await (const chunk of stream) {
+  process.stdout.write(chunk.choices[0]?.delta?.content ?? "");
+}
+```
+
+
+
+```
+data: {"id": "chatcmpl-ossify-...", "choices": [{"index": 0, "delta": {"role": "assistant", "content": "refund"}, "logprobs": null, "finish_reason": null}], ...}
+
+data: {"id": "chatcmpl-ossify-...", "choices": [{"index": 0, "delta": {}, "logprobs": null, "finish_reason": "stop"}], ...}
+
+data: [DONE]
+```
+
+
+## JSON and tools
+
+If your app asks for JSON, or forces one tool, Ossify learns the whole JSON answer and gives it back.
+
+- It answers only when the learned answer is valid JSON. Plain text never lands in a JSON reply. 
+
+- It works best when the JSON holds only the category. If it also has a free text field such as `reason`, every answer is different and Ossify cannot learn it. 
+
+- Your library still checks the answer against your schema, as it does today. 
+
+API | JSON answers | Forced tool 
+
+Chat | `response_format` | `tool_choice` naming a function, or `"required"` with one tool 
+
+Responses | `text.format` | `tool_choice` naming a function, or `"required"` with one tool 
+
+Claude | `output_config.format` | `tool_choice` of type `tool`, or `any` with one tool 
+
+Gemini | `responseMimeType` and `responseSchema` | Goes to Gemini 
+
+
+```
+from typing import Literal
+
+from openai import OpenAI
+from pydantic import BaseModel
+
+
+class Ticket(BaseModel):
+    category: Literal["billing", "bug", "refund", "account"]
+
+
+client = OpenAI(base_url="http://127.0.0.1:8787/v1")
+reply = client.chat.completions.parse(
+    model="your-model",
+    response_format=Ticket,
+    messages=[
+        {"role": "system", "content": "Label the support ticket."},
+        {"role": "user", "content": "want my money back please help"},
+    ],
+)
+print(reply.choices[0].message.parsed.category)
+```
+
+
+
+```
+import OpenAI from "openai";
+import { zodResponseFormat } from "openai/helpers/zod";
+import { z } from "zod";
+
+const Ticket = z.object({ category: z.enum(["billing", "bug", "refund", "account"]) });
+
+const client = new OpenAI({ baseURL: "http://127.0.0.1:8787/v1" });
+const reply = await client.chat.completions.parse({
+  model: "your-model",
+  response_format: zodResponseFormat(Ticket, "ticket"),
+  messages: [
+    { role: "system", content: "Label the support ticket." },
+    { role: "user", content: "want my money back please help" },
+  ],
+});
+console.log(reply.choices[0].message.parsed.category);
+```
+
+
+## Limits
+
+Ossify has no rate limit. Your provider's limits still apply to the calls it passes on.
+
+What | Limit 
+
+Request body | 100 MB 
+
+Waiting for your provider | 10 minutes without data 
+
+Reply it can learn from | 1 MB. Longer ones are passed on and not learned 
+
+Memory for `--cache` | 5,000 replies, 200 KB each, kept for 24 hours 
+
+Log file | 500 MB, then saving stops and the terminal says so 
+
+Days kept in the numbers | 400, with the last 30 in the report 
+
+Examples used in training | At least 100 different ones for each task 
+
+Not supported: WebSockets and OpenAI's Realtime API, and Amazon Bedrock's own API.
+
+### Speed
+
+Code rules take under 1 ms and the small model about 35 ms, on 2 processor cores with no graphics chip.
+
+## Chat completions
+
+`POST /v1/chat/completions`
+
+Send the same body you send today. Ossify reads these fields and ignores the rest. The whole body goes to your provider if Ossify does not answer.
+
+### Body
+
+- `messages` array required 
+
+One `system` or `developer` message with your instructions, then one `user` message. Same example messages in between are fine.
+
+- `model` string optional 
+
+Used only when the call goes to your provider.
+
+- `stream` boolean optional 
+
+Stream the reply.
+
+- `stream_options.include_usage` boolean optional 
+
+Adds a last chunk with token counts, all `0` for a local answer.
+
+- `response_format` object optional 
+
+JSON answers .
+
+- `tools, tool_choice` array, object optional 
+
+Can be answered here only if one tool is forced.
+
+- `n` integer optional 
+
+Must be 1 or missing to be answered here.
+
+### A local reply
+
+- `id` string 
+
+Starts with `chatcmpl-ossify-`.
+
+- `model` string 
+
+`ossify-code` or `ossify-model`.
+
+- `choices` array 
+
+Always one choice. `message.content` is the label, exactly as it was in your examples. For a forced tool, it is in `message.tool_calls`.
+
+- `usage` object 
+
+All `0`.
+
+
+```
+curl http://127.0.0.1:8787/v1/chat/completions \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "your-model",
+    "messages": [
+      {"role": "system", "content": "Label the support ticket as billing, bug, refund or account. Reply with the label only."},
+      {"role": "user", "content": "want my money back please help"}
+    ]
+  }'
+```
+
+
+
+```
+from openai import OpenAI
+
+client = OpenAI(base_url="http://127.0.0.1:8787/v1")
+reply = client.chat.completions.create(
+    model="your-model",
+    messages=[
+        {"role": "system", "content": "Label the support ticket as billing, bug, refund or account. Reply with the label only."},
+        {"role": "user", "content": "want my money back please help"},
+    ],
+)
+print(reply.choices[0].message.content)
+```
+
+
+
+```
+import OpenAI from "openai";
+
+const client = new OpenAI({ baseURL: "http://127.0.0.1:8787/v1" });
+const reply = await client.chat.completions.create({
+  model: "your-model",
+  messages: [
+    { role: "system", content: "Label the support ticket as billing, bug, refund or account. Reply with the label only." },
+    { role: "user", content: "want my money back please help" },
+  ],
+});
+console.log(reply.choices[0].message.content);
+```
+
+
+
+```
+package main
+
+import (
+	"context"
+	"fmt"
+
+	"github.com/openai/openai-go/v3"
+	"github.com/openai/openai-go/v3/option"
+)
+
+func main() {
+	client := openai.NewClient(option.WithBaseURL("http://127.0.0.1:8787/v1"))
+	reply, err := client.Chat.Completions.New(context.Background(), openai.ChatCompletionNewParams{
+		Model: "your-model",
+		Messages: []openai.ChatCompletionMessageParamUnion{
+			openai.SystemMessage("Label the support ticket as billing, bug, refund or account. Reply with the label only."),
+			openai.UserMessage("want my money back please help"),
+		},
+	})
+	if err != nil {
+		panic(err)
+	}
+	fmt.Println(reply.Choices[0].Message.Content)
+}
+```
+
+
+
+```
+{
+  "id": "chatcmpl-ossify-3bbffd35bb8a4bac918fa6c6564b12c3",
+  "object": "chat.completion",
+  "created": 1798140314,
+  "model": "ossify-model",
+  "choices": [
+    {
+      "index": 0,
+      "finish_reason": "stop",
+      "logprobs": null,
+      "message": {
+        "role": "assistant",
+        "content": "refund",
+        "refusal": null
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0
+  }
+}
+```
+
+
+## Responses
+
+`POST /v1/responses`
+
+Send the same body you send today. Ossify reads these fields and ignores the rest. The whole body goes to your provider if Ossify does not answer.
+
+### Body
+
+- `input` string or array required 
+
+The message, or a list with one user message.
+
+- `instructions` string optional 
+
+Your instructions. A `system` or `developer` message in `input` works too.
+
+- `model` string optional 
+
+Used only when the call goes to your provider.
+
+- `stream` boolean optional 
+
+Stream the reply.
+
+- `text.format` object optional 
+
+JSON answers .
+
+- `tools, tool_choice` array, object optional 
+
+Can be answered here only if one tool is forced.
+
+### A local reply
+
+- `id` string 
+
+Starts with `resp_ossify`. It exists only in this reply, so you cannot fetch it later or use it as `previous_response_id`.
+
+- `output` array 
+
+One `message`, or one `function_call` for a forced tool.
+
+- `status` string 
+
+Always `completed`.
+
+- `usage` object 
+
+All `0`.
+
+
+```
+curl http://127.0.0.1:8787/v1/responses \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "your-model",
+    "instructions": "Label the support ticket as billing, bug, refund or account. Reply with the label only.",
+    "input": "want my money back please help"
+  }'
+```
+
+
+
+```
+from openai import OpenAI
+
+client = OpenAI(base_url="http://127.0.0.1:8787/v1")
+reply = client.responses.create(
+    model="your-model",
+    instructions="Label the support ticket as billing, bug, refund or account. Reply with the label only.",
+    input="want my money back please help",
+)
+print(reply.output_text)
+```
+
+
+
+```
+import OpenAI from "openai";
+
+const client = new OpenAI({ baseURL: "http://127.0.0.1:8787/v1" });
+const reply = await client.responses.create({
+  model: "your-model",
+  instructions: "Label the support ticket as billing, bug, refund or account. Reply with the label only.",
+  input: "want my money back please help",
+});
+console.log(reply.output_text);
+```
+
+
+
+```
+{
+  "id": "resp_ossify4a1c...",
+  "object": "response",
+  "created_at": 1798140314,
+  "status": "completed",
+  "model": "ossify-model",
+  "output": [
+    {
+      "id": "msg_ossify9be2...",
+      "type": "message",
+      "status": "completed",
+      "role": "assistant",
+      "content": [
+        {"type": "output_text", "text": "refund", "annotations": [], "logprobs": []}
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 0,
+    "input_tokens_details": {"cached_tokens": 0},
+    "output_tokens": 0,
+    "output_tokens_details": {"reasoning_tokens": 0},
+    "total_tokens": 0
+  }
+}
+```
+
+
+## Claude messages
+
+`POST /v1/messages`
+
+Send the same body you send today. Ossify reads these fields and ignores the rest. The whole body goes to your provider if Ossify does not answer.
+
+### Body
+
+- `messages` array required 
+
+One `user` message. Same example messages before it are fine.
+
+- `system` string or array optional 
+
+Your instructions.
+
+- `max_tokens` integer required by Claude 
+
+Used only when the call goes to Claude.
+
+- `stream` boolean optional 
+
+Stream the reply.
+
+- `tools, tool_choice` array, object optional 
+
+Can be answered here only if one tool is forced.
+
+### A local reply
+
+- `id` string 
+
+Starts with `msg_ossify`.
+
+- `content` array 
+
+One `text` block with the label, or one `tool_use` block.
+
+- `stop_reason` string 
+
+`end_turn`, or `tool_use` for a forced tool.
+
+- `usage` object 
+
+All `0`.
+
+
+```
+curl http://127.0.0.1:8787/v1/messages \
+  -H "x-api-key: $ANTHROPIC_API_KEY" \
+  -H "anthropic-version: 2023-06-01" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "your-claude-model",
+    "max_tokens": 20,
+    "system": "Label the support ticket as billing, bug, refund or account. Reply with the label only.",
+    "messages": [{"role": "user", "content": "want my money back please help"}]
+  }'
+```
+
+
+
+```
+from anthropic import Anthropic
+
+client = Anthropic(base_url="http://127.0.0.1:8787")
+reply = client.messages.create(
+    model="your-claude-model",
+    max_tokens=20,
+    system="Label the support ticket as billing, bug, refund or account. Reply with the label only.",
+    messages=[{"role": "user", "content": "want my money back please help"}],
+)
+print(reply.content[0].text)
+```
+
+
+
+```
+import Anthropic from "@anthropic-ai/sdk";
+
+const client = new Anthropic({ baseURL: "http://127.0.0.1:8787" });
+const reply = await client.messages.create({
+  model: "your-claude-model",
+  max_tokens: 20,
+  system: "Label the support ticket as billing, bug, refund or account. Reply with the label only.",
+  messages: [{ role: "user", content: "want my money back please help" }],
+});
+console.log(reply.content[0].text);
+```
+
+
+
+```
+{
+  "id": "msg_ossify7d0e41f2c55b4b0f8d0f3b1c2a9e6d47",
+  "type": "message",
+  "role": "assistant",
+  "model": "ossify-model",
+  "content": [
+    {
+      "type": "text",
+      "text": "refund"
+    }
+  ],
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0
+  }
+}
+```
+
+
+## Gemini
+
+`POST /v1beta/models/{model}:generateContent`
+
+For streaming, the path ends in `:streamGenerateContent?alt=sse` instead. Both `/v1beta` and `/v1` work.
+
+Send the same body you send today. Ossify reads these fields and ignores the rest. The whole body goes to your provider if Ossify does not answer.
+
+### Body
+
+- `contents` array required 
+
+One `user` turn. Same example turns before it are fine.
+
+- `systemInstruction` object optional 
+
+Your instructions.
+
+- `generationConfig.responseMimeType` string optional 
+
+JSON answers .
+
+- `generationConfig.responseSchema` object optional 
+
+The shape of the JSON. Part of the task, so changing it starts a new one.
+
+### A local reply
+
+- `candidates` array 
+
+Always one. `content.parts[0].text` is the label.
+
+- `modelVersion` string 
+
+`ossify-code` or `ossify-model`.
+
+- `usageMetadata` object 
+
+All `0`.
+
+
+```
+curl "http://127.0.0.1:8787/v1beta/models/your-gemini-model:generateContent" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "systemInstruction": {"parts": [{"text": "Label the support ticket as billing, bug, refund or account. Reply with the label only."}]},
+    "contents": [{"role": "user", "parts": [{"text": "want my money back please help"}]}]
+  }'
+```
+
+
+
+```
+from google import genai
+
+client = genai.Client(http_options={"base_url": "http://127.0.0.1:8787"})
+reply = client.models.generate_content(
+    model="your-gemini-model",
+    contents="want my money back please help",
+    config={"system_instruction": "Label the support ticket as billing, bug, refund or account. Reply with the label only."},
+)
+print(reply.text)
+```
+
+
+
+```
+import { GoogleGenAI } from "@google/genai";
+
+const client = new GoogleGenAI({
+  apiKey: process.env.GEMINI_API_KEY,
+  httpOptions: { baseUrl: "http://127.0.0.1:8787" },
+});
+const reply = await client.models.generateContent({
+  model: "your-gemini-model",
+  contents: "want my money back please help",
+  config: { systemInstruction: "Label the support ticket as billing, bug, refund or account. Reply with the label only." },
+});
+console.log(reply.text);
+```
+
+
+
+```
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "refund"
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 0,
+    "candidatesTokenCount": 0,
+    "totalTokenCount": 0
+  },
+  "modelVersion": "ossify-model",
+  "responseId": "ossify1f0c5f7a2b8e4b0c9a3d6e7f8a9b0c1d"
+}
+```
+
+
+## Azure OpenAI
+
+`POST /openai/deployments/{deployment}/chat/completions`
+
+Start Ossify with your resource as `--upstream`, and set the endpoint in your app to Ossify. Bodies and replies are the same as Chat completions .
+
+The newer `/openai/v1/` address works too, with the normal OpenAI library and `http://127.0.0.1:8787/openai/v1/` as its base URL.
+
+
+```
+from openai import AzureOpenAI
+
+client = AzureOpenAI(
+    azure_endpoint="http://127.0.0.1:8787",
+    api_version="2024-10-21",
+)
+reply = client.chat.completions.create(
+    model="your-deployment",
+    messages=[
+        {"role": "system", "content": "Label the support ticket as billing, bug, refund or account. Reply with the label only."},
+        {"role": "user", "content": "want my money back please help"},
+    ],
+)
+print(reply.choices[0].message.content)
+```
+
+
+
+```
+import { AzureOpenAI } from "openai";
+
+const client = new AzureOpenAI({
+  endpoint: "http://127.0.0.1:8787",
+  apiVersion: "2024-10-21",
+});
+const reply = await client.chat.completions.create({
+  model: "your-deployment",
+  messages: [
+    { role: "system", content: "Label the support ticket as billing, bug, refund or account. Reply with the label only." },
+    { role: "user", content: "want my money back please help" },
+  ],
+});
+console.log(reply.choices[0].message.content);
+```
+
+
+
+```
+ossify serve --upstream https://YOUR-NAME.openai.azure.com
+```
+
+
+## Everything else
+
+`ANY /v1/*`
+
+Any other method and path goes to your provider as it is, and its reply comes back as it is: embeddings, images, files, batches, model lists. So you can point your whole app at Ossify, not only the sorting calls.
+
+These count as calls to your AI in the numbers. They are never learned from.
+
+
+```
+curl http://127.0.0.1:8787/v1/embeddings \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "your-embedding-model", "input": "hello"}'
+```
+
+
+## Get the numbers
+
+`GET /`
+
+Everything on the dashboard, as JSON. It holds counts, prompt names and labels. It never holds a customer's message.
+
+The numbers are saved in the `out` folder and carry on after a restart. Shadow mode keeps its own.
+
+### Fields
+
+- `mode` string 
+
+`on`, `shadow`, or `collecting` when there is no trained model yet.
+
+- `code, model, cache, llm` integer 
+
+Calls answered by each tier .
+
+- `errors` integer 
+
+Calls your provider refused or that could not reach it, since the last start.
+
+- `saved_dollars` number 
+
+Local answers times what each would have cost.
+
+- `cost_per_call` number 
+
+The average price of one call.
+
+- `cost_source` string 
+
+`measured` from real token counts if you gave `--price-in` and `--price-out`. Otherwise `estimate`, from `--cost`.
+
+- `tasks` integer 
+
+Prompts it was trained on.
+
+- `switched_off` integer 
+
+Tasks that stopped matching and went back to your AI.
+
+- `learning` boolean 
+
+It is retraining right now.
+
+- `learned_at` number or null 
+
+When the last retraining finished, in seconds since 1970.
+
+- `days` object 
+
+The last 30 days: `local`, `llm` and `saved` for each.
+
+- `events` array 
+
+The last 40 calls, newest first: `at`, `task`, `tier`, `label`, `ms`.
+
+- `shadow` object shadow mode only 
+
+`would_answer`, `agreed` and `would_save_dollars`.
+
+### Each item in by_task, up to 50
+
+- `task` string 
+
+The start of the prompt.
+
+- `status` string 
+
+`on`, `trial` while a new prompt is tested, `off` if that test failed, `switched off`, or `none` if it was never trained.
+
+- `local, big_ai` integer 
+
+Calls answered here and by your AI.
+
+- `checked, agreed` integer 
+
+Double-checks, and how many matched.
+
+- `would_answer, would_agree` integer 
+
+Shadow mode: calls it could have answered, and how many matched.
+
+- `cost_per_call, saved, would_save` number 
+
+In dollars.
+
+
+```
+curl http://127.0.0.1:8787/ \
+  -H "X-Ossify-Key: $OSSIFY_KEY"
+```
+
+
+
+```
+import json
+import os
+import urllib.request
+
+request = urllib.request.Request("http://127.0.0.1:8787/", headers={"X-Ossify-Key": os.environ.get("OSSIFY_KEY", "")})
+with urllib.request.urlopen(request) as reply:
+    numbers = json.load(reply)
+local = numbers["code"] + numbers["model"] + numbers["cache"]
+print(f"{local} answered here, {numbers['llm']} by the big AI, ${numbers['saved_dollars']} saved")
+```
+
+
+
+```
+const reply = await fetch("http://127.0.0.1:8787/", {
+  headers: { "X-Ossify-Key": process.env.OSSIFY_KEY ?? "" },
+});
+const numbers = await reply.json();
+const local = numbers.code + numbers.model + numbers.cache;
+console.log(`${local} answered here, ${numbers.llm} by the big AI, $${numbers.saved_dollars} saved`);
+```
+
+
+
+```
+{
+  "tasks": 1,
+  "switched_off": 0,
+  "code": 412,
+  "model": 508,
+  "cache": 0,
+  "llm": 80,
+  "errors": 0,
+  "cost_per_call": 0.002,
+  "cost_source": "estimate",
+  "saved_dollars": 1.84,
+  "mode": "on",
+  "learning": false,
+  "learned_at": null,
+  "by_task": [
+    {
+      "task": "Label the support ticket as billing, bug, refund or account. Reply with the labe",
+      "status": "on",
+      "local": 920,
+      "big_ai": 80,
+      "checked": 48,
+      "agreed": 47,
+      "would_answer": 0,
+      "would_agree": 0,
+      "cost_per_call": 0.002,
+      "saved": 1.84,
+      "would_save": 0.0
+    }
+  ],
+  "days": {
+    "2026-12-24": {
+      "local": 920,
+      "llm": 80,
+      "saved": 1.84
+    }
+  },
+  "events": [
+    {
+      "at": 1798140314.2,
+      "task": "Label the support ticket as billing, bug, refund or account. R",
+      "tier": "code",
+      "label": "refund",
+      "ms": 1
+    }
+  ]
+}
+```
+
+
+## Dashboard
+
+`GET /dashboard`
+
+The numbers above as a page that updates by itself. If you set a key, add `#` and the key to the end of the address. The part after `#` stays in your browser.
+
+
+```
+http://127.0.0.1:8787/dashboard
+https://ossify.your-company.com/dashboard#your-ossify-key
+```
+
+
+## Health check
+
+`GET /health`
+
+Answers when Ossify is up. It needs no key and does not check your provider. Use it for load balancers and containers.
+
+
+```
+curl http://127.0.0.1:8787/health
+```
+
+
+
+```
+{
+  "ok": true
+}
+```
+
+
+## The code file
+
+`ossify export` writes one file with no dependencies. It gives your app three functions.
+
+Function | Does 
+
+`sort` | Answers if it is sure, otherwise calls your AI. Use this one. 
+
+`sort_async` | The same, for async Python. In JavaScript `sort` is already async. 
+
+`answer` | Only looks. Gives you the label or nothing, and never calls your AI. 
+
+File | Works in 
+
+`.js` or `.mjs` | Node 18 and newer, Deno, Bun, browsers, Supabase, Vercel, Cloudflare 
+
+`.cjs` | Node code that uses `require` 
+
+`.ts` | TypeScript, with types included 
+
+`.py` | Python 3.9 and newer 
+
+It makes no network calls of its own. It loads the first time you use it, then answers in a few milliseconds.
+
+
+```
+ossify export tickets.csv --file ossify.mjs
+```
+
+
+
+```
+import { sort, answer } from "./ossify.mjs";
+```
+
+
+
+```
+from ossify import sort, sort_async, answer
+```
+
+
+## sort()
+
+### Give it
+
+- `message` string required 
+
+The same text your examples have in their message column.
+
+- `askAI` function required 
+
+Runs your normal AI call and returns the label as text. In Python it is `ask_ai`. Only called when needed.
+
+### Options
+
+- `shadow` boolean default false 
+
+Your AI answers everything and Ossify only compares.
+
+- `checkEvery` number default 20 
+
+Double-check 1 in this many of its own answers, picked at random. `1` checks all of them. In Python: `check_every`.
+
+- `task` number default 1 
+
+Which prompt to use, if your examples had more than one. `export` prints the numbers.
+
+- `coverage` number default 0.8 
+
+How much of a message must be words it knows. Raise it toward `1` to be stricter.
+
+- `guard` boolean default true 
+
+Stop answering a task by itself if too many checks do not match. It starts again once 95% of its last 50 checks match.
+
+- `onCheck` function default: prints it 
+
+Gets each comparison: `same`, `ossify`, `ai`, `message`, `task`. In Python: `on_check`, with a dictionary.
+
+- `onAI` function optional 
+
+Gets the message and the answer each time your AI answers. Save them to teach it more. In Python: `on_ai`.
+
+### What you get back
+
+The label as text. It is Ossify's if it was sure and this was not a double-check. Otherwise it is whatever your AI returned.
+
+### If something fails
+
+What fails | What happens 
+
+Your AI, when Ossify was not sure | You get your AI's error 
+
+Your AI, during a double-check | You get Ossify's answer 
+
+Ossify itself | Your AI answers, and the error is printed 
+
+Your `onCheck` or `onAI` | It is printed. The answer is not affected 
+
+
+```
+import { sort } from "./ossify.mjs";
+
+const label = await sort("want my money back please help", () => askMyAI(), {
+  checkEvery: 50,
+  onCheck: ({ same, ossify, ai }) => {
+    if (!same) console.warn(`Ossify said ${ossify}, the AI said ${ai}`);
+  },
+  onAI: (message, label) => save({ message, label }),
+});
+console.log(label);
+```
+
+
+
+```
+from ossify import sort
+
+
+def on_check(check):
+    if not check["same"]:
+        print(f"Ossify said {check['ossify']}, the AI said {check['ai']}")
+
+
+label = sort(
+    "want my money back please help",
+    lambda: ask_my_ai(),
+    check_every=50,
+    on_check=on_check,
+    on_ai=lambda message, label: save(message, label),
+)
+print(label)
+```
+
+
+
+```
+import asyncio
+
+from ossify import sort_async
+
+
+async def main():
+    label = await sort_async("want my money back please help", lambda: ask_my_ai_async())
+    print(label)
+
+
+asyncio.run(main())
+```
+
+
+
+```
+{
+  "same": false,
+  "ossify": "refund",
+  "ai": "billing",
+  "message": "want my money back please help",
+  "task": 1
+}
+```
+
+
+## answer()
+
+### Give it
+
+- `message` string required 
+
+The text to label.
+
+- `task` number default 1 
+
+Which prompt to use.
+
+- `coverage` number default 0.8 
+
+How much of a message must be words it knows.
+
+### What you get back
+
+The label, or `null` in JavaScript and `None` in Python when your AI should decide.
+
+It has no shadow mode, no double-checks and no switch-off. Use it when you want to control those yourself, or to test the file.
+
+A `task` number that is not in the file throws an `Error`, or a `ValueError` in Python.
+
+
+```
+import { answer } from "./ossify.mjs";
+
+console.log(answer("want my money back please help"));
+console.log(answer("write a poem about the sea"));
+```
+
+
+
+```
+from ossify import answer
+
+print(answer("want my money back please help"))
+print(answer("write a poem about the sea"))
+```
+
+
+
+```
+refund
+null
+```
+
+
+## Commands
+
+Type `ossify` alone to open the app in your browser. Everything it does is also a command, for servers and scripts. Add `--help` to any command.
+
+Command | Does 
+
+`ossify` | Opens the app in your browser 
+
+`ossify FILE` | Trains on your file and reports what you could save 
+
+`ossify export` | Makes the code file 
+
+`ossify serve` | Starts the local API 
+
+`ossify label` | Makes examples by asking your AI 
+
+`ossify prepare` | Checks and converts a file 
+
+`ossify shrink, setup, demo, license` | Small helpers 
+
+### Exit codes
+
+Code | Meaning 
+
+`0` | Done 
+
+`1` | It could not do it. The reason is on the error output 
+
+`2` | A wrong flag or value 
+
+`130` | You pressed Ctrl+C 
+
+
+```
+ossify --version
+```
+
+
+
+```
+ossify 0.6.0
+```
+
+
+## ossify FILE
+
+Trains on your examples, tests itself on ones it had not seen, and saves the trained model. `ossify scan FILE` is the long way to write it.
+
+### Options
+
+- `FILE` path required 
+
+CSV, TSV, Excel (.xlsx) or JSON. All the formats 
+
+- `--target` number default 0.95 
+
+How often it must match your AI before it may answer, from 0.5 to 0.99.
+
+- `--fixes` path optional 
+
+Corrected examples. They win over everything.
+
+- `--input-col` name optional 
+
+The column with the message, if Ossify does not find it.
+
+- `--output-col` name optional 
+
+The column with the answer.
+
+- `--calls` number default 100000 
+
+Your AI calls a month, for the savings number.
+
+- `--price-in, --price-out` dollars optional 
+
+Your AI's prices per million tokens. Use both together.
+
+- `--cost` dollars default 0.002 
+
+The price of one call, if you do not know the prices per token.
+
+- `--out` folder default out 
+
+Where to save the trained model.
+
+- `--model` name default auto 
+
+`simple` trains in seconds and answers fewer calls. `neural` is the small model, which `auto` uses too.
+
+It writes `ossify_report.html`, `ossify_report.txt` and the `out` folder.
+
+
+```
+ossify tickets.csv
+ossify tickets.xlsx --input-col "Ticket Body" --output-col Category
+ossify tickets.csv --calls 500000 --price-in 2 --price-out 10
+ossify tickets.csv --fixes fixes.csv --target 0.98
+```
+
+
+## ossify export
+
+Makes the code file from your examples.
+
+### Options
+
+- `FILE` path optional 
+
+Your examples. Without it, the ones from your last scan.
+
+- `--file` path default ossify.js 
+
+What to write. The ending picks the language: `.js`, `.mjs`, `.cjs`, `.ts` or `.py`.
+
+- `--quick` 
+
+Skip the lessons from the small model. Done in about a minute, answers fewer calls.
+
+- `--target` number default 0.95 
+
+How often it must match your AI.
+
+- `--fixes` path optional 
+
+Corrected examples.
+
+- `--input-col` name optional 
+
+The column with the message, if Ossify does not find it.
+
+- `--output-col` name optional 
+
+The column with the answer.
+
+
+```
+ossify export tickets.csv --file ossify.py
+ossify export                               # from your last scan
+ossify export tickets.csv --quick
+```
+
+
+
+```
+task 1: tested on 1,422 examples it had not seen
+  answers 93% of calls by itself, matched your AI 97% of the time
+wrote ossify.py (41 KB). It needs no server, no install and no internet
+```
+
+
+## ossify serve
+
+Starts the local API and keeps running until you press Ctrl+C.
+
+### Answering and learning
+
+- `--shadow` 
+
+Never answer. Only record what it would have said.
+
+- `--upstream` address optional 
+
+Where the other calls go. How it picks without this 
+
+- `--check-every` number default 20 
+
+Double-check 1 in this many of its own answers. At least 2.
+
+- `--learn` number optional 
+
+Retrain in the background after this many new calls.
+
+- `--data` path optional 
+
+More examples to add to each retraining.
+
+- `--fixes` path optional 
+
+Corrected examples to use in each retraining.
+
+### Network
+
+- `--host` address default 127.0.0.1 
+
+`0.0.0.0` lets other machines reach it.
+
+- `--port` number default 8787 
+
+The port to listen on.
+
+- `--key` password optional 
+
+What callers must send in `X-Ossify-Key`. Better in `OSSIFY_KEY`, so it does not show in the list of running programs.
+
+### Files
+
+- `--out` folder default out 
+
+The folder with the trained model and the saved numbers.
+
+- `--log` path default logs.jsonl 
+
+Where calls your AI answered are saved.
+
+- `--no-log` 
+
+Save no messages. Cannot be used with `--learn`.
+
+### Saving more, and counting it
+
+- `--cache` 
+
+Answer exact repeats of any call from memory for a day. Not for streaming calls.
+
+- `--cap-output` 
+
+Limit your AI's reply to the length of your longest label.
+
+- `--shrink` 
+
+Remove filler words from prompts before they go to your AI.
+
+- `--price-in, --price-out` dollars optional 
+
+Your AI's prices per million tokens, for a measured saving.
+
+- `--cost` dollars default 0.002 
+
+The price of one call, if you do not give the prices.
+
+
+```
+ossify serve --shadow
+ossify serve
+ossify serve --learn 500 --price-in 2 --price-out 10
+ossify serve --host 0.0.0.0 --no-log
+```
+
+
+
+```
+point your app at http://127.0.0.1:8787/v1  (for Claude's own library, leave off the /v1)
+live numbers: http://127.0.0.1:8787/dashboard
+press Ctrl+C to stop
+```
+
+
+## ossify label
+
+Asks your AI to answer a list of messages, so you have examples to train on. This costs what those calls cost. If it stops, run it again and it carries on.
+
+### Options
+
+- `FILE` path required 
+
+A text file with one message on each line, or a CSV or Excel file.
+
+- `--prompt` text or path required 
+
+The instructions your app sends.
+
+- `--model` name required 
+
+The AI model your app uses.
+
+- `--out` path default labeled.csv 
+
+Where to save the examples.
+
+- `--input-col` name optional 
+
+The column with the message.
+
+- `--upstream` address optional 
+
+Another OpenAI-style provider.
+
+It reads your key from `OPENAI_API_KEY` or `ANTHROPIC_API_KEY`.
+
+
+```
+export OPENAI_API_KEY=...
+ossify label messages.txt --prompt prompt.txt --model your-model
+ossify labeled.csv
+```
+
+
+## ossify prepare
+
+Checks a file and turns it into a CSV Ossify can train on, without training. It says how many examples it found, what it skipped and why.
+
+### Options
+
+- `FILE` path required 
+
+Your export. It is never changed.
+
+- `--out` path default tickets.csv 
+
+Where to write the result.
+
+- `--system` text or path optional 
+
+The instructions your app sends, if the export does not have them.
+
+- `--input-col` name optional 
+
+The column with the message, if Ossify does not find it.
+
+- `--output-col` name optional 
+
+The column with the answer.
+
+
+```
+ossify prepare export.jsonl --system prompt.txt
+```
+
+
+
+```
+wrote 1,500 examples to tickets.csv
+task 1: 1,422 different examples, 4 different answers  [Label the support ticket as billing, bug, refund or account....]
+  looks good. most common: account (372), refund (370), billing (362)
+next: ossify tickets.csv
+```
+
+
+## Small helpers
+
+- `ossify shrink FILE` 
+
+Prints a prompt without its filler words.
+
+- `ossify setup` 
+
+Gets the base model now, so training later needs no internet. Add `--all` for the one for other languages too.
+
+- `ossify demo` 
+
+Writes `demo.jsonl` with 1,500 made-up tickets.
+
+- `ossify license` 
+
+Shows the license. Add `--third-party` for the parts made by others, or `--agree` to accept it in a script.
+
+- `ossify --version` 
+
+Prints the version.
+
+
+```
+ossify shrink prompt.txt
+ossify setup --all
+ossify license --agree
+```
+
+
+## Environment variables
+
+### Ossify
+
+- `OSSIFY_KEY` 
+
+The password for the local API. At least 16 characters.
+
+- `OSSIFY_WORK` default ~/Ossify 
+
+Where the browser app keeps your files.
+
+- `OSSIFY_HOME` default ~/.ossify 
+
+Where Ossify keeps its own settings.
+
+- `OSSIFY_MODEL` 
+
+Another base model to train from: a Hugging Face name or a folder.
+
+- `OSSIFY_NO_BROWSER` 
+
+Set to `1` to print the app's address instead of opening it.
+
+- `OSSIFY_APP_PORT` 
+
+A fixed port for the browser app.
+
+### Networks and base model
+
+- `OPENAI_API_KEY, ANTHROPIC_API_KEY` 
+
+Used only by `ossify label`. The local API uses the key your app sends.
+
+- `HTTPS_PROXY, NO_PROXY` 
+
+Your company's proxy, for calls to your provider and for the base model.
+
+- `SSL_CERT_FILE` 
+
+Your company's certificate file, if it checks secure traffic.
+
+- `HF_HOME` default ~/.cache/huggingface 
+
+Where the base model is kept. Copy this folder to train on a computer with no internet.
+
+- `HF_HUB_OFFLINE` 
+
+Set to `1` to never contact Hugging Face.
+
+### Installer
+
+- `OSSIFY_INSTALL_DIR` default ~/.local/share/ossify 
+
+Where the Mac and Linux installer puts the program.
+
+- `OSSIFY_BIN_DIR` default ~/.local/bin 
+
+Where it puts the `ossify` command.
+
+- `OSSIFY_NO_PATH` 
+
+Set to `1` so it does not edit your shell's settings file.
+
+
+```
+export OSSIFY_KEY="$(openssl rand -hex 32)"
+ossify serve --host 0.0.0.0
+```
+
+
+
+```
+$env:OSSIFY_KEY = "a-long-random-password"
+ossify serve --host 0.0.0.0
+```
+
+
+## Files
+
+### Files you give it
+
+Ossify finds the message and the answer by itself in all of these.
+
+You have | It looks like 
+
+CSV, TSV or Excel (.xlsx) | A header row with any names. A `system` column can hold the instructions 
+
+Simple JSON | `{"text": "...", "label": "..."}` 
+
+Saved calls | `{"request": {"messages": [...]}, "response": {...}}` 
+
+Fine-tuning files | `{"messages": [system, user, assistant]}` 
+
+Exports from logging tools | Whole chats inside `input` and `output` 
+
+JSON can be one list, or one object on each line.
+
+### Files it makes
+
+File | What it holds | Private? 
+
+`ossify_report.html`, `.txt` | Numbers and category names | Safe to share 
+
+`out/` | The trained model, its rules and your examples | Private 
+
+`out/stats.json`, `shadow.json` | The numbers behind the dashboard, and your prompts | Private 
+
+`logs.jsonl` | Each message your AI answered, with the answer | Private 
+
+`logs.jsonl.misses` | Each time Ossify and your AI differed | Private 
+
+`ossify.js`, `.ts`, `.py` | The code file, with words and short phrases from your examples | Keep in server code 
+
+On Mac and Linux, the log and example files can be read only by your own user account.
+
+
+```
+input,output
+want my money back please help,refund
+app crashes on my phone,bug
+invoice is wrong since monday,billing
+```
+
+
+
+```
+{"system": "Label the support ticket...", "input": "want my money back", "output": "refund"}
+```
+
+
+
+```
+{"input": "charged for a return", "ossify": "billing", "big_ai": "refund"}
+```
+
+
+## Versions
+
+The local API runs on your machine, so it never changes under you. You get a new version only when you install one.
+
+- Every change is in the [changelog](changelog.html). 
+- A new version may need a new scan. If it does, Ossify says so and sends every call to your AI until then. 
+- A code file keeps working forever. It does not depend on the program that made it. 
+
+Before version 1.0, a new version can change flags and fields. The changelog says so when it happens.
+
+Something wrong or missing here? Email [hello@tryossify.com](mailto:hello@tryossify.com?subject=API%20docs).
