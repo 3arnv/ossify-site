@@ -1,6 +1,6 @@
 const $ = (id) => document.getElementById(id);
 let model;
-const load = () => model ??= import("./media/bank-demo.js?v=35");
+const load = () => model ??= import("./media/bank-demo.js?v=36");
 const nice = (label) => { const t = label.replace(/_/g, " ").replace(/\?$/, ""); return t[0].toUpperCase() + t.slice(1); };
 const show = (who, lab, why, cls) => { $("who").textContent = who; $("lab").textContent = lab; $("why").textContent = why; $("said").className = "said " + cls; };
 let turn = 0;
@@ -8,7 +8,7 @@ async function run() {
   const text = $("msg").value.trim(), mine = ++turn;
   if (!text) return show("Ready when you are", "Pick an example or type your own", "It answers when it is sure. When it is not, the call goes to your big AI as it does today.", "");
   try {
-    if (!model) show("One moment", "Loading the model", "About 270 KB, once.", "");
+    if (!model) show("One moment", "Loading the model", "About 640 KB, once.", "");
     const { answer } = await load();
     if (mine !== turn) return;
     answer(text);
