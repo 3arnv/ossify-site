@@ -389,3 +389,6 @@ summary::after{font:400 1.5rem/1 var(--sans)}
 .modes{grid-template-columns:minmax(0,1fr)}.mode,.snip{min-width:0}
 .snip code,.fl code{font-variant-ligatures:none}
 @media(max-width:700px){.pane .fine{text-align:left}}
+
+#film{pointer-events:none;user-select:none;-webkit-user-select:none}
+#film::-webkit-media-controls,#film::-webkit-media-controls-start-playback-button,#film::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none}

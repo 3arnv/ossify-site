@@ -1,6 +1,6 @@
 const $ = (id) => document.getElementById(id);
 let model;
-const load = () => model ??= import("./media/bank-demo.js?v=34");
+const load = () => model ??= import("./media/bank-demo.js?v=35");
 const nice = (label) => { const t = label.replace(/_/g, " ").replace(/\?$/, ""); return t[0].toUpperCase() + t.slice(1); };
 const show = (who, lab, why, cls) => { $("who").textContent = who; $("lab").textContent = lab; $("why").textContent = why; $("said").className = "said " + cls; };
 let turn = 0;
