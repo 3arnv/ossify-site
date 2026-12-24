@@ -583,7 +583,7 @@
   },
   "responses": {
    "BadRequest": {
-    "description": "The body was broken or larger than 100 MB",
+    "description": "The request was cut off or larger than 100 MB",
     "content": {
      "application/json": {
       "schema": {

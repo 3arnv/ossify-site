@@ -1619,7 +1619,7 @@ Errors from your AI provider reach your app unchanged: same status, same body, s
 
 Status | `error.type` | What happened | What to do 
 
-`400` | none | The request body was broken, or larger than 100 MB | Fix the request. Do not retry 
+`400` | none | The request was cut off, or larger than 100 MB | Fix the request. Do not retry. Broken JSON goes to your provider, which answers with its own error 
 
 `403` | `ossify_key` | The `X-Ossify-Key` header is missing or wrong | Send the right key 
 
@@ -3008,6 +3008,10 @@ More examples to add to each retraining.
 - `--fixes` path optional 
 
 Corrected examples to use in each retraining.
+
+- `--model` name default auto 
+
+What each retraining makes: `neural`, the small model, or `simple`, which is quicker and answers fewer calls.
 
 ### Network
 
