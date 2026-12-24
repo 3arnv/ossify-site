@@ -21,8 +21,8 @@
 <meta name="twitter:description" content="How to scan your AI calls, add Ossify to your app with no server, or run the full version beside it.">
 <meta name="twitter:image" content="https://tryossify.com/og.png">
 <link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=33">
-<link rel="stylesheet" href="docs.css?v=32">
+<link rel="stylesheet" href="style.css?v=34">
+<link rel="stylesheet" href="docs.css?v=34">
 </head>
 <body class="dp">
 <header class="nav">
@@ -65,27 +65,27 @@
 <p class="lede">Ossify answers the repeat AI calls that pick a category. Code rules go first, a small model second, and the big AI only sees what is left.</p>
 <div class="paths">
 <a class="path" href="#install"><small>Start here</small><b>Free scan</b><span>Open it on your laptop, pick a file, and see how many calls it could take.</span><i>Install &rarr;</i></a>
-<a class="path" href="#noserver"><small>No server</small><b>One code file</b><span>Drop it into Supabase, Vercel, Cloudflare or Node. Nothing to host.</span><i>No-server steps &rarr;</i></a>
+<a class="path" href="#noserver"><small>No server</small><b>One code file</b><span>Drop it into Supabase, Vercel, Cloudflare, Node or Python. Nothing to host.</span><i>No-server steps &rarr;</i></a>
 <a class="path" href="#connect"><small>Saves the most</small><b>Full version</b><span>Runs beside your app, keeps learning, and has a live dashboard.</span><i>Connect your app &rarr;</i></a>
 </div>
 <section id="overview" data-k="Start">
 <h2>Overview</h2>
 <p>Many AI calls are the same job done again and again: label a ticket, route a lead, tag a review. Ossify learns that job from your own past examples and answers the sure ones itself.</p>
 <ol class="tiers">
-<li><small>Step 1</small><b>Code rules</b><span>Words that almost always lead to one answer</span><em>Free, about 15 ms</em></li>
-<li><small>Step 2</small><b>Small model</b><span>An open model trained on your examples</span><em>Free, about 28 ms</em></li>
+<li><small>Step 1</small><b>Code rules</b><span>Words that almost always lead to one answer</span><em>Free, under 1 ms</em></li>
+<li><small>Step 2</small><b>Small model</b><span>An open model trained on your examples</span><em>Free, about 35 ms</em></li>
 <li><small>Step 3</small><b>Big AI</b><span>Your normal AI provider, for everything else</span><em>What you pay today</em></li>
 </ol>
 <p>Times are the middle result for the full version on 2 CPU cores with no graphics chip.</p>
 <h3>Two ways to use it in your app</h3>
 <table class="t">
-<thead><tr><th></th><th>No server</th><th>Full version</th></tr></thead>
+<thead><tr><th>Question</th><th>No server</th><th>Full version</th></tr></thead>
 <tbody>
 <tr><td>What it is</td><td>One code file inside your app</td><td>A small program beside your app</td></tr>
 <tr><td>Needs a server</td><td>No</td><td>Yes, any machine with Python</td></tr>
-<tr><td>Calls it handled in our tests</td><td>38 to 81%</td><td>79 to 98%</td></tr>
+<tr><td>Calls it handled in our tests</td><td>46 to 89%</td><td>62 to 93%</td></tr>
 <tr><td>Keeps learning by itself</td><td>No, you export a new file</td><td>Yes, with <code>--learn</code></td></tr>
-<tr><td>Goes back to the big AI by itself if it slips</td><td>No, you watch the mismatches</td><td>Yes</td></tr>
+<tr><td>Goes back to the big AI by itself if it slips</td><td>Yes, while your program stays running</td><td>Yes, and it remembers after a restart</td></tr>
 <tr><td>Dashboard</td><td>No</td><td>Yes</td></tr>
 </tbody></table>
 <p>Both can be tried in shadow mode, where the big AI still answers everything. You can start with one and move to the other later. They use the same examples.</p>
@@ -106,7 +106,7 @@
 <div class="code" data-lang="terminal"><pre><code>python3 ossify.pyz setup
 python3 ossify.pyz tickets.csv</code></pre></div><p><code>setup</code> installs the better model. The second line scans your file and saves <code>ossify_report.html</code>.</p>
 <h3>Check the file is the real one</h3>
-<p>46 KB, version 0.3.1. SHA-256: <code class="sha">23fd4f2ab8d6b77377380ebd0bfd8498a3f8f09b91dad4dd34d62fb5c16de1bb</code></p>
+<p>56 KB, version 0.4.0. SHA-256: <code class="sha">0ba6e39ef2271988dfc86648e26fc194a010e43f02f79c15ad1fd353d29a34f9</code></p>
 <p>On Mac run <code>shasum -a 256 ossify.pyz</code>. On Linux run <code>sha256sum ossify.pyz</code>. On Windows run <code>certutil -hashfile ossify.pyz SHA256</code>. The result should match.</p>
 <h3>If something goes wrong</h3>
 <div class="qa">
@@ -124,24 +124,26 @@ python3 ossify.pyz tickets.csv</code></pre></div><p><code>setup</code> installs 
 <div class="chips"><span>CSV, Excel or JSON</span><span>Nothing is sent anywhere</span></div>
 <ol class="steps">
 <li><h3>Get a file of past messages</h3><p>It needs two columns: the message, and the answer your AI gave. No file? Press <b>Try it with made-up tickets</b> in the app, or use the <a href="download/sample-tickets.csv" download>sample data</a>.</p></li>
-<li><h3>Scan it</h3><div class="code" data-lang="terminal"><pre><code>python3 ossify.pyz</code></pre></div><p>Pick the file and press <b>Scan it</b>. Ossify trains on part of your messages and tests itself on the rest, which it has not seen.</p></li>
+<li><h3>Scan it</h3><div class="code" data-lang="terminal"><pre><code>python3 ossify.pyz</code></pre></div><p>Pick the file and press <b>Scan it</b>. Every number in the result comes from messages the model had not seen when it answered them.</p></li>
 <li><h3>Read the result</h3><p>It shows how many calls Ossify could take and how often it matched your AI. The report holds only numbers and category names, so you can share it.</p></li>
-<li><h3>Pick how to use it</h3><p>Press <b>Download ossify.js</b> for the <a href="#noserver">no-server file</a>, or <b>Start shadow mode</b> for the <a href="#connect">full version</a>.</p></li>
+<li><h3>Pick how to use it</h3><p>Press <b>Get the file</b> for the <a href="#noserver">no-server file</a>, or <b>Start shadow mode</b> for the <a href="#connect">full version</a>.</p></li>
 </ol>
 <h3>Get your real savings number</h3>
-<p>Add your calls per month and your AI's prices, in dollars per million tokens:</p>
+<p>In the app, fill in how many of these calls you make a month and what they cost you. In the terminal, add your calls and your AI's prices in dollars per million tokens:</p>
 <div class="code" data-lang="terminal"><pre><code>python3 ossify.pyz tickets.csv --calls 500000 --price-in 2 --price-out 10</code></pre></div>
 <a class="nxt" href="#noserver"><span>Next: No server: one code file</span><i>&rarr;</i></a>
 </section>
 <section id="noserver" data-k="Put it in your app">
 <h2>No server: one code file</h2>
-<div class="chips"><span>Supabase, Vercel, Cloudflare, Node, Deno</span><span>No dependencies</span><span>Nothing to host</span></div>
+<div class="chips"><span>Supabase, Vercel, Cloudflare, Node, Deno, Python</span><span>No dependencies</span><span>Nothing to host</span></div>
 <p>Ossify can turn what it learned into one plain code file that lives inside your app. It answers the easy calls right there. The rest go to your AI as they do today.</p>
 <ol class="steps">
-<li><h3>Make the file</h3><div class="code" data-lang="terminal"><pre><code>python3 ossify.pyz export tickets.csv</code></pre></div><p>Or press <b>Download ossify.js</b> in the app after a scan. This needs no <code>setup</code>. For TypeScript add <code>--file ossify.ts</code>.</p></li>
+<li><h3>Make the file</h3><div class="code" data-lang="terminal"><pre><code>python3 ossify.pyz export tickets.csv</code></pre></div><p>Or press <b>Get the file</b> in the app after a scan. This needs no <code>setup</code>. Add <code>--file ossify.ts</code> for TypeScript, <code>--file ossify.py</code> for Python, or <code>--file ossify.cjs</code> for older Node code that uses <code>require</code>.</p></li>
 <li><h3>Put it next to your code and use it</h3><div class="code" data-lang="javascript"><pre><code>import { sort } from "./ossify.js";
 
-const label = await sort(message, () =&gt; askMyAI(message), { shadow: true });</code></pre></div><p><code>askMyAI</code> is the call you already make today. It should return the label as text. Give <code>sort</code> the same text your examples have in their message column.</p></li>
+const label = await sort(message, () =&gt; askMyAI(message), { shadow: true });</code></pre></div><div class="code" data-lang="python"><pre><code>from ossify import sort
+
+label = sort(message, lambda: ask_my_ai(message), shadow=True)</code></pre></div><p><code>askMyAI</code> is the call you already make today. It should return the label as text. Give <code>sort</code> the same text your examples have in their message column. In async Python, use <code>await sort_async(...)</code>.</p></li>
 <li><h3>Watch first</h3><p>With <code>shadow: true</code> your AI still answers everything. Each comparison prints <code>ossify match</code> or <code>ossify MISMATCH</code> in your function logs.</p></li>
 <li><h3>Go live</h3><p>Remove <code>shadow</code>. Now it answers when it is sure and asks your AI when it is not. It still double-checks about 1 in 20 of its own answers.</p></li>
 </ol>
@@ -150,13 +152,16 @@ const label = await sort(message, () =&gt; askMyAI(message), { shadow: true });<
 <table class="t">
 <thead><tr><th>Data</th><th>Examples</th><th>Answered</th><th>Matched</th></tr></thead>
 <tbody>
-<tr><td>Bank support, 77 answers</td><td>10,000</td><td>81%</td><td>95%</td></tr>
-<tr><td>Voice commands, 18 answers</td><td>11,500</td><td>66%</td><td>97%</td></tr>
-<tr><td>Voice commands, 18 answers</td><td>1,500</td><td>45%</td><td>96%</td></tr>
-<tr><td>Voice commands, 4 answers</td><td>1,000</td><td>38%</td><td>97%</td></tr>
+<tr><td>Bank support, 77 answers</td><td>10,000</td><td>86%</td><td>96%</td></tr>
+<tr><td>Assistant requests, 150 answers</td><td>18,000</td><td>89%</td><td>96%</td></tr>
+<tr><td>Voice commands, 18 answers</td><td>11,500</td><td>75%</td><td>97%</td></tr>
+<tr><td>Voice commands, 18 answers</td><td>1,500</td><td>53%</td><td>96%</td></tr>
+<tr><td>Voice commands, 4 answers</td><td>1,000</td><td>66%</td><td>99%</td></tr>
+<tr><td>Voice commands, 4 answers</td><td>300</td><td>46%</td><td>99%</td></tr>
 </tbody></table>
-<div class="callout warn"><b>Know this first.</b> It is easier to fool than the full version. Between 3% and 13% of messages that had nothing to do with the task got an answer anyway. Raise <code>coverage</code> to make it stricter, at the cost of answering fewer calls. It cannot retrain itself, so save your AI's answers with <code>onAI</code> and export again when you have new examples.</div>
+<div class="callout warn"><b>Know this first.</b> It is easier to fool than the full version. In our tests up to 4% of messages that had nothing to do with the task still got an answer, and 12% of trick questions written to sound close to the task did. If your categories include a catch-all such as <code>general</code>, off-topic messages often land there.</div>
 <h3>Options</h3>
+<p>In Python the names are <code>check_every</code>, <code>on_check</code> and <code>on_ai</code>. The rest are the same.</p>
 <table class="t">
 <thead><tr><th>Option</th><th>What it does</th></tr></thead>
 <tbody>
@@ -164,8 +169,8 @@ const label = await sort(message, () =&gt; askMyAI(message), { shadow: true });<
 <tr><td><code>checkEvery: 20</code></td><td>How often to double-check a live answer. 1 in 20 is the default.</td></tr>
 <tr><td><code>task: 2</code></td><td>Which prompt to use, if your examples had more than one. <code>export</code> prints the numbers.</td></tr>
 <tr><td><code>onCheck: (c) =&gt; {}</code></td><td>Your own code to run on each comparison, instead of printing it.</td></tr>
-<tr><td><code>coverage: 0.8</code></td><td>How much of a message must be words it has seen before it answers. Raise it toward 1 to answer less and fool it less. Try 0.9 first.</td></tr>
-<tr><td><code>guard: true</code></td><td>If 3 of its last 10 checked answers differ from your AI, it stops answering and your AI handles everything. It starts again when 9 of 10 match. Turn it off with <code>false</code>.</td></tr>
+<tr><td><code>coverage: 0.8</code></td><td>How much of a message must be words it has seen before it answers. Raise it toward 1 to make it stricter. It will answer fewer calls.</td></tr>
+<tr><td><code>guard: true</code></td><td>If too many checked answers differ from your AI, that task stops answering and your AI handles it. It starts again once 95% of its last 50 checks match. Each task is judged on its own. Turn it off with <code>false</code>.</td></tr>
 <tr><td><code>onAI: (message, answer) =&gt; {}</code></td><td>Runs each time your AI answers. Save the pair to a file or table, then export again to teach it.</td></tr>
 </tbody></table>
 <h3>Keep it learning</h3>
@@ -175,7 +180,7 @@ const label = await sort(message, () =&gt; askMyAI(message), { shadow: true });<
 </section>
 <section id="connect" data-k="Put it in your app">
 <h2>Full version</h2>
-<div class="chips"><span>Change one setting</span><span>Same key, same prompts</span></div>
+<div class="chips"><span>Change one setting</span><span>Same key, same prompts</span><span>OpenAI, Claude, Gemini, Azure</span></div>
 <p>The full version is a small program between your app and your AI provider. Your code, prompts and API key stay the same. Scan your data first, so it has something to answer with.</p>
 <ol class="steps">
 <li><h3>Start it in shadow mode</h3><div class="code" data-lang="terminal"><pre><code>python3 ossify.pyz serve --shadow</code></pre></div></li>
@@ -184,6 +189,8 @@ const label = await sort(message, () =&gt; askMyAI(message), { shadow: true });<
 <tbody>
 <tr><td>OpenAI library, any language</td><td><code>OPENAI_BASE_URL=http://127.0.0.1:8787/v1</code></td></tr>
 <tr><td>Claude library</td><td><code>ANTHROPIC_BASE_URL=http://127.0.0.1:8787</code></td></tr>
+<tr><td>Gemini library</td><td>Set its base URL to <code>http://127.0.0.1:8787</code></td></tr>
+<tr><td>Azure OpenAI</td><td>Set the endpoint to <code>http://127.0.0.1:8787</code>, and start Ossify with <code>--upstream https://YOUR-NAME.openai.azure.com</code></td></tr>
 <tr><td>OpenRouter or another OpenAI-style service</td><td>The OpenAI setting, and start Ossify with <code>--upstream https://openrouter.ai/api/v1</code></td></tr>
 </tbody></table></li>
 <li><h3>Watch the dashboard</h3><p>Open <code>http://127.0.0.1:8787/dashboard</code>.</p></li>
@@ -192,14 +199,28 @@ const label = await sort(message, () =&gt; askMyAI(message), { shadow: true });<
 <h3>Or set it in code</h3>
 <div class="code" data-lang="python"><pre><code>from openai import OpenAI
 client = OpenAI(base_url="http://127.0.0.1:8787/v1")</code></pre></div><div class="code" data-lang="javascript"><pre><code>const client = new OpenAI({ baseURL: "http://127.0.0.1:8787/v1" });</code></pre></div><div class="code" data-lang="python"><pre><code>from anthropic import Anthropic
-client = Anthropic(base_url="http://127.0.0.1:8787")</code></pre></div>
+client = Anthropic(base_url="http://127.0.0.1:8787")</code></pre></div><div class="code" data-lang="python"><pre><code>from google import genai
+client = genai.Client(http_options={"base_url": "http://127.0.0.1:8787"})</code></pre></div>
+<h3>What it works with</h3>
+<p>We ran the official libraries through Ossify against a pretend AI, and checked that calls were learned and then answered here with the reply each library expects.</p>
+<table class="t">
+<thead><tr><th>Library</th><th>Checked</th></tr></thead>
+<tbody>
+<tr><td>OpenAI, Chat and Responses</td><td>Plain, streaming, JSON answers, forced tool calls, example messages</td></tr>
+<tr><td>Claude</td><td>Plain, streaming, forced tool calls</td></tr>
+<tr><td>Gemini</td><td>Plain, streaming, JSON answers</td></tr>
+<tr><td>Azure OpenAI, LangChain</td><td>Plain</td></tr>
+<tr><td>Instructor</td><td>Structured answers</td></tr>
+<tr><td>Vercel AI SDK</td><td>generateText, streamText and generateObject with OpenAI, Claude and Gemini</td></tr>
+</tbody></table>
 <h3>What happens to each call</h3>
 <ul class="plain">
 <li>A call it knows and is sure about is answered here. The reply has the same shape your provider uses.</li>
 <li>Each reply has an <code>X-Ossify-Tier</code> header saying who answered: <code>code</code>, <code>model</code>, <code>cache</code> or <code>llm</code> (the big AI).</li>
 <li>If your examples did not say which prompt they belong to, each new prompt is tested on 20 live calls first. A prompt that asks for something else, such as writing a reply, is left alone.</li>
-<li>Calls that ask for JSON are answered here only if the learned answer is JSON too.</li>
-<li>Streaming, tool calls, images and every other kind of call go straight to your provider, unchanged.</li>
+<li>Calls that ask for JSON, or force one tool, are answered here only if the learned answer fits. If you change the JSON format or the tool, that counts as a new job, so old answers are not reused.</li>
+<li>Example messages before the real one are fine, as long as they stay the same on every call.</li>
+<li>Longer chats, optional tools, images and every other kind of call go straight to your provider, unchanged.</li>
 <li>If Ossify's own model breaks, calls go to the big AI.</li>
 </ul>
 <a class="nxt" href="#shadow"><span>Next: Shadow mode</span><i>&rarr;</i></a>
@@ -234,6 +255,7 @@ python3 ossify.pyz serve --host 0.0.0.0</code></pre></div><div class="code" data
 <thead><tr><th>You have</th><th>Example</th></tr></thead>
 <tbody>
 <tr><td>CSV or Excel (.xlsx)</td><td>Any column names</td></tr>
+<tr><td>Exports from logging tools</td><td>Whole chats inside <code>input</code> and <code>output</code>, in JSON or in CSV cells</td></tr>
 <tr><td>Saved OpenAI or Claude calls</td><td><code>{"request": {"messages": [...]}, "response": {...}}</code></td></tr>
 <tr><td>Fine-tuning files</td><td><code>{"messages": [system, user, assistant]}</code></td></tr>
 <tr><td>Simple JSON</td><td><code>{"text": "...", "label": "..."}</code></td></tr>
@@ -297,7 +319,7 @@ python3 ossify.pyz label messages.txt --prompt prompt.txt --model your-model</co
 <details><summary>Which one should I pick?</summary><p>If your app runs on Supabase, Vercel or Cloudflare functions, start with the no-server file. If you already run your own server and want the biggest saving, use the full version.</p></details>
 <details><summary>What if it gets an answer wrong?</summary><p>Start in shadow mode, where it cannot. Once live, it only answers when it is sure and double-checks about 1 in 20. You can also <a href="#fixes">fix wrong answers</a>.</p></details>
 <details><summary>Does it write replies?</summary><p>No. It picks one answer from a fixed set. Calls where the AI writes text stay on the big AI.</p></details>
-<details><summary>Which model does it use?</summary><p><code>BAAI/bge-small-en-v1.5</code>, an open model with an MIT license. It is about 130 MB and comes from Hugging Face on your first scan.</p></details>
+<details><summary>Which model does it use?</summary><p><code>BAAI/bge-small-en-v1.5</code>, an open model with an MIT license. It is about 130 MB and comes from Hugging Face on your first scan. If your messages are mostly not in English, it uses <code>intfloat/multilingual-e5-small</code> instead, also MIT, about 490 MB. Set <code>OSSIFY_MODEL</code> to use another one.</p></details>
 </div>
 </section>
 <section id="flags" data-k="Reference">
@@ -311,7 +333,7 @@ python3 ossify.pyz label messages.txt --prompt prompt.txt --model your-model</co
 <tr><td><code>--fixes FILE</code></td><td>Corrected examples that win over everything else.</td></tr>
 <tr><td><code>--input-col NAME<br>--output-col NAME</code></td><td>Which columns hold the message and the answer.</td></tr>
 <tr><td><code>--calls N</code></td><td>Scan only. Your AI calls per month, for the savings number.</td></tr>
-<tr><td><code>--file ossify.ts</code></td><td>Export only. The file to write, ending in .js or .ts.</td></tr>
+<tr><td><code>--file ossify.ts</code></td><td>Export only. The file to write: .js, .mjs, .cjs, .ts or .py.</td></tr>
 <tr class="grp"><td colspan="2">For serve: run and learn</td></tr>
 <tr><td><code>--shadow</code></td><td>Never answers. Only records what it would have done.</td></tr>
 <tr><td><code>--check-every N</code></td><td>Double-check 1 in N of its own answers. Default 20.</td></tr>
@@ -320,7 +342,7 @@ python3 ossify.pyz label messages.txt --prompt prompt.txt --model your-model</co
 <tr><td><code>--no-log</code></td><td>Do not save any messages.</td></tr>
 <tr><td><code>--price-in N<br>--price-out N</code></td><td>Your AI's prices in dollars per million tokens, so the savings counter is right. Works with scan too.</td></tr>
 <tr class="grp"><td colspan="2">For serve: network</td></tr>
-<tr><td><code>--upstream URL</code></td><td>Where the other calls go. Default is OpenAI, or Anthropic for Claude calls.</td></tr>
+<tr><td><code>--upstream URL</code></td><td>Where the other calls go. Default is OpenAI, Anthropic for Claude calls, or Google for Gemini calls.</td></tr>
 <tr><td><code>--host 0.0.0.0</code></td><td>Lets other machines reach it. By default only the same machine can.</td></tr>
 <tr><td><code>--port N</code></td><td>Default 8787.</td></tr>
 <tr><td><code>--key PASSWORD</code></td><td>A password callers must send in the <code>X-Ossify-Key</code> header. You can set <code>OSSIFY_KEY</code> instead.</td></tr>
@@ -345,14 +367,31 @@ python3 ossify.pyz label messages.txt --prompt prompt.txt --model your-model</co
 </section>
 <section id="langs" data-k="Reference">
 <h2>Languages</h2>
-<p>The full version's model is English only. For other languages, set <code>OSSIFY_MODEL</code> to one such as <code>BAAI/bge-m3</code>. We have not tested this.</p>
+<p>The one-file version was tested in English and 10 more languages: Spanish, French, German, Portuguese, Hindi, Arabic, Thai, Japanese, Chinese and Korean. It matched 96 to 98% of the time and answered 58 to 81% of messages. The full version picks an English or a multilingual model by itself. We have tested that one in English and Spanish.</p>
+<p>Examples: MASSIVE voice commands, 18 answers, about 11,500 examples per language.</p>
+<table class="t">
+<thead><tr><th>Language, one-file version</th><th>Answered</th><th>Matched</th></tr></thead>
+<tbody>
+<tr><td>Japanese</td><td>81%</td><td>96%</td></tr>
+<tr><td>Chinese</td><td>77%</td><td>98%</td></tr>
+<tr><td>Thai</td><td>76%</td><td>96%</td></tr>
+<tr><td>French</td><td>76%</td><td>97%</td></tr>
+<tr><td>Spanish</td><td>74%</td><td>97%</td></tr>
+<tr><td>Hindi</td><td>74%</td><td>97%</td></tr>
+<tr><td>Portuguese</td><td>73%</td><td>98%</td></tr>
+<tr><td>German</td><td>70%</td><td>97%</td></tr>
+<tr><td>Arabic</td><td>59%</td><td>96%</td></tr>
+<tr><td>Korean</td><td>58%</td><td>97%</td></tr>
+</tbody></table>
+<p>To choose the full version's model yourself, set <code>OSSIFY_MODEL</code> before you scan.</p>
+<a class="nxt" href="#limits"><span>Next: Limits</span><i>&rarr;</i></a>
 </section>
 <section id="limits" data-k="Reference">
 <h2>Limits</h2>
 <ul class="plain">
 <li>It picks one answer from a fixed set. It does not write text.</li>
-<li>Calls with example conversations in the messages, and streaming calls, always go to the big AI.</li>
-<li>A message unlike your examples goes to the big AI. A few off-topic ones can still slip through.</li>
+<li>Long chats, and calls where your AI may choose between tools, always go to the big AI.</li>
+<li>A message unlike your examples goes to the big AI. A few off-topic ones can still slip through, most of all ones that sound close to your task.</li>
 <li>&ldquo;Matched&rdquo; means it agreed with the answer in the data, not that the answer was right.</li>
 <li>All our numbers come from public test data. We have no customer data yet.</li>
 </ul>
@@ -368,8 +407,8 @@ function sp(){var y=scrollY+150,k=0;S.forEach(function(s,i){if(s&&s.offsetTop<=y
 addEventListener("scroll",sp,{passive:true});sp();
 document.querySelectorAll(".code").forEach(function(c){var b=document.createElement("button");b.type="button";b.textContent="Copy";b.onclick=function(){var t=c.querySelector("code").textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent="Copied"},function(){b.textContent="Press Ctrl+C"});setTimeout(function(){b.textContent="Copy"},1600)};c.appendChild(b)});
 </script>
-<script src="docs.js?v=32" defer></script>
-<script src="track.js?v=32" defer></script>
+<script src="docs.js?v=34" defer></script>
+<script src="track.js?v=34" defer></script>
 <script data-goatcounter="https://tryossify.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
