@@ -16,4 +16,5 @@ links.forEach(function(a,i){var s=secs[i],t=(a.textContent+" "+(s?s.textContent:
 [].slice.call(side.querySelectorAll(".g")).forEach(function(g){var n=g.nextElementSibling,any=false;while(n&&!n.classList.contains("g")&&!n.classList.contains("dcta")){if(n.tagName==="A"&&n.style.display!=="none")any=true;n=n.nextElementSibling}g.style.display=any?"":"none"});
 var none=document.getElementById("dnone");if(none)none.style.display=links.some(function(a){return a.style.display!=="none"})?"none":""});
 [].slice.call(main.querySelectorAll("section[id] > h2")).forEach(function(h){var a=document.createElement("a");a.className="ha";a.href="#"+h.parentNode.id;a.setAttribute("aria-label","Link to this section");a.textContent="#";h.appendChild(a)});
+[].slice.call(main.querySelectorAll("pre")).forEach(function(p){p.tabIndex=0});
 })();
