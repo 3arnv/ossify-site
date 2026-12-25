@@ -1293,6 +1293,78 @@ ossify serve
 ```
 
 
+## Everything at a glance
+
+The local API has these addresses. Everything else is passed straight to your provider.
+
+Request | What it does | Key 
+
+`POST /v1/chat/completions` | OpenAI's chat format, and every service that copies it | Yes 
+
+`POST /v1/responses` | OpenAI's newer format | Yes 
+
+`POST /v1/messages` | Claude's format | Yes 
+
+`POST /v1beta/models/{model}:generateContent` | Gemini's format | Yes 
+
+`POST /v1beta/models/{model}:streamGenerateContent` | Gemini's format, streaming | Yes 
+
+`POST /openai/deployments/{deployment}/chat/completions` | Azure OpenAI | Yes 
+
+`ANY /v1/*` | Embeddings, images, files and the rest | Yes 
+
+`GET /` | The numbers, as JSON | Yes 
+
+`GET /dashboard` | The numbers, as a page | No 
+
+`GET /health` | Is it up? | No 
+
+Key means it needs `X-Ossify-Key`, if you set one .
+
+The code file has three functions: `sort` , `sort_async` and `answer` .
+
+## How to read this
+
+These are true everywhere in the local API.
+
+| 
+
+Format | JSON in and JSON out, in UTF-8. Streams are server-sent events 
+
+Connection | Plain HTTP on your own machine. For HTTPS, put a web server in front 
+
+Where to call it from | Your server code. Not from a web page: it adds no CORS headers, and your AI key would be visible 
+
+required | Without it, Ossify cannot answer the call. It still goes to your provider, which returns its own error 
+
+required by your provider | Ossify does not need it, but your provider will 
+
+only ... | The field is there only in that case. Every other reply field is always there, even if it is `null` 
+
+Times | Seconds since 1970, in UTC 
+
+Money | US dollars, as a number 
+
+Sending a call twice | Safe. It can cost another AI call, and your AI's answer may be saved twice as an example 
+
+Unknown fields | Passed to your provider. New versions may add fields to replies, so ignore ones you do not know 
+
+### Who answers a call
+
+Ossify goes down this list and stops at the first one that fits.
+
+- The call is not one it can answer. Your provider answers. Which ones it can 
+
+- One of your fixes matches the message. The fix answers. 
+
+- Your rules cover the message, and a quick check agrees. The rules answer. 
+
+- The small model knows this kind of message and is sure enough. It answers. 
+
+- Anything else, such as an off-topic or unclear message. Your provider answers. 
+
+Even when it has an answer, your provider still gets the call in shadow mode, during a trial, when a task is switched off, and for about 1 in 20 as a double-check.
+
 ## Base URLs
 
 Start the local API with `ossify serve`. It listens on `127.0.0.1:8787`, so only programs on the same computer can reach it until you say otherwise .
@@ -1446,7 +1518,7 @@ const client = new OpenAI({
 
 Every reply has an `X-Ossify-Tier` header.
 
-### Values
+### Values of X-Ossify-Tier
 
 - `code` free 
 
@@ -1466,7 +1538,7 @@ Your AI provider answered. This includes double-checks and everything in shadow 
 
 - `ossify` 
 
-Ossify's own pages and errors, such as `/health` or a missing key.
+Ossify's own pages, and a missing or wrong key. The 400 and 502 errors say `llm`, so look at the status first.
 
 ### How a local answer looks
 
@@ -1477,6 +1549,16 @@ It has the same fields your provider sends. Three things tell it apart:
 - The `id` has `ossify` in it. 
 
 If your code checks the model name or adds up tokens, allow for these.
+
+### Headers on a reply
+
+Header | Local answer | Your provider's answer 
+
+`X-Ossify-Tier` | `code`, `model` or `cache` | `llm` 
+
+`Content-Type` | `application/json`, or `text/event-stream; charset=utf-8` when streaming | Your provider's 
+
+Request ids, rate limits and other provider headers | None, except on a `cache` answer, which keeps the ones from the first reply | Passed on unchanged 
 
 
 ```
@@ -1551,7 +1633,9 @@ Ossify answers a call only when all of these are true. Any other call goes to yo
 
 Kind of call | Why 
 
-Longer chats | The answer depends on what was said before 
+Longer chats | The answer depends on what was said before. Example messages that are the same on every call are fine: Ossify starts once it has seen them more than 3 times 
+
+60 messages or more, or an empty message | Not a sorting call 
 
 Tools the AI may choose between | Ossify picks answers, not actions 
 
@@ -1627,6 +1711,26 @@ Status | `error.type` | What happened | What to do
 
 `502` | `upstream_unreachable` | Ossify could not reach your AI provider | Retry. Official libraries do this by themselves 
 
+### The error object
+
+- `error` object 
+
+What went wrong.
+
+### Fields inside `error`
+
+- `message` string 
+
+What happened, in words. The wording can change, so do not match on it.
+
+- `type` string not on every error 
+
+A fixed name you can match on. One of `ossify_key`, `upstream_unreachable` 
+
+- `code` integer with type 
+
+The same number as the HTTP status.
+
 ### When something breaks inside Ossify
 
 If the small model fails or the trained files cannot be read, calls go to your provider. If the disk is full, calls still get answered and only the saving stops. The terminal says what happened.
@@ -1688,15 +1792,37 @@ async function ask(call) {
 
 Streaming works as it does today. If Ossify answers, the whole label comes in one piece, followed by the usual ending. If your AI answers, its pieces are passed on as they arrive.
 
-API | How a local answer streams 
+Each event is a `data:` line with JSON, then an empty line. Responses and Claude also send an `event:` line with the same name as `type`.
 
-Chat | One chunk with the label, one with `finish_reason`, a usage chunk if you asked for it, then `[DONE]` 
+API | Events in a local answer, in order 
 
-Responses | Every event from `response.created` to `response.completed` 
+Chat | `chat.completion.chunk` with `delta.role` and `delta.content`
+A chunk with an empty `delta` and the `finish_reason`
+If you asked for it, a chunk with empty `choices` and the `usage`
+`[DONE]` 
 
-Claude | Every event from `message_start` to `message_stop` 
+Responses, text | `response.created`
+`response.in_progress`
+`response.output_item.added`
+`response.content_part.added`
+`response.output_text.delta`
+`response.output_text.done`
+`response.content_part.done`
+`response.output_item.done`
+`response.completed` 
 
-Gemini | One chunk. Needs `alt=sse`, which Google's libraries send 
+Responses, forced tool | The same, with `response.function_call_arguments.delta` and `.done` in place of the four text and part events 
+
+Claude | `message_start`
+`content_block_start`
+`content_block_delta`
+`content_block_stop`
+`message_delta`
+`message_stop` 
+
+Gemini | One `generateContent` reply. Needs `alt=sse` 
+
+In Chat, a forced tool's arguments are in `delta.tool_calls`. In Claude, they are in an `input_json_delta`. A real stream for each API is under Streaming next to its endpoint .
 
 
 ```
@@ -1738,11 +1864,39 @@ for await (const chunk of stream) {
 
 
 ```
-data: {"id": "chatcmpl-ossify-...", "choices": [{"index": 0, "delta": {"role": "assistant", "content": "refund"}, "logprobs": null, "finish_reason": null}], ...}
+data: {"id": "chatcmpl-ossify-3bbffd353bbffd353bbffd353bbffd35", "created": 1798140314, "model": "ossify-model", "object": "chat.completion.chunk", "choices": [{"index": 0, "delta": {"role": "assistant", "content": "refund"}, "logprobs": null, "finish_reason": null}]}
 
-data: {"id": "chatcmpl-ossify-...", "choices": [{"index": 0, "delta": {}, "logprobs": null, "finish_reason": "stop"}], ...}
+data: {"id": "chatcmpl-ossify-3bbffd353bbffd353bbffd353bbffd35", "created": 1798140314, "model": "ossify-model", "object": "chat.completion.chunk", "choices": [{"index": 0, "delta": {}, "logprobs": null, "finish_reason": "stop"}]}
 
 data: [DONE]
+```
+
+
+
+```
+event: message_start
+data: {"type": "message_start", "message": {"id": "msg_ossify3bbffd353bbffd353bbffd353bbffd35", "type": "message", "role": "assistant", "model": "ossify-model", "content": [], "stop_reason": null, "stop_sequence": null, "usage": {"input_tokens": 0, "output_tokens": 0}}}
+
+event: content_block_start
+data: {"type": "content_block_start", "index": 0, "content_block": {"type": "text", "text": ""}}
+
+event: content_block_delta
+data: {"type": "content_block_delta", "index": 0, "delta": {"type": "text_delta", "text": "refund"}}
+
+event: content_block_stop
+data: {"type": "content_block_stop", "index": 0}
+
+event: message_delta
+data: {"type": "message_delta", "delta": {"stop_reason": "end_turn", "stop_sequence": null}, "usage": {"output_tokens": 0}}
+
+event: message_stop
+data: {"type": "message_stop"}
+```
+
+
+
+```
+data: {"candidates": [{"content": {"parts": [{"text": "refund"}], "role": "model"}, "finishReason": "STOP", "index": 0}], "usageMetadata": {"promptTokenCount": 0, "candidatesTokenCount": 0, "totalTokenCount": 0}, "modelVersion": "ossify-model", "responseId": "ossify3bbffd353bbffd353bbffd353bbffd35"}
 ```
 
 
@@ -1842,55 +1996,197 @@ Code rules take under 1 ms and the small model about 35 ms, on 2 processor cores
 
 `POST /v1/chat/completions`
 
-Send the same body you send today. Ossify reads these fields and ignores the rest. The whole body goes to your provider if Ossify does not answer.
+Send the same request you send your provider today. Ossify reads the fields below and ignores the rest, such as `temperature`. If it does not answer, the whole request goes on to your provider as you sent it.
 
-### Body
+### Headers
 
-- `messages` array required 
+- `Authorization` string required by your provider 
 
-One `system` or `developer` message with your instructions, then one `user` message. Same example messages in between are fine.
+`Bearer` and your provider's key. Passed on unchanged.
 
-- `model` string optional 
+- `X-Ossify-Key` string if you set a key 
 
-Used only when the call goes to your provider.
+The password for Ossify itself .
 
-- `stream` boolean optional 
+- `Content-Type` string optional 
 
-Stream the reply.
+`application/json`.
 
-- `stream_options.include_usage` boolean optional 
+### Request body
 
-Adds a last chunk with token counts, all `0` for a local answer.
+- `messages` array of objects required 
+
+Your instructions, then the message to label. Fewer than 60 messages, not counting instructions.
+
+### Fields inside `messages`
+
+- `role` string required 
+
+`system` or `developer` holds your instructions. Several are joined in order. The rest must go `user`, `assistant`, `user` and end with `user`, which is the message to label. One of `system`, `developer`, `user`, `assistant` 
+
+- `content` string or array of objects required 
+
+The text. Or a list of text parts, each `{"type": "text", "text": "..."}`. Any other kind of part sends the call to your provider.
+
+- `model` string required by your provider 
+
+Your usual model name. Ossify does not read it to decide. It is used when the call goes on to your provider.
+
+- `stream` boolean default false 
+
+Send the reply as events instead of one JSON object.
+
+- `stream_options` object optional 
+
+Settings for streaming.
+
+### Fields inside `stream_options`
+
+- `include_usage` boolean default false 
+
+Add one more chunk at the end, with an empty `choices` and the `usage`.
 
 - `response_format` object optional 
 
-JSON answers .
+Ask for JSON . The shape is part of the task, so changing it starts a new one.
 
-- `tools, tool_choice` array, object optional 
+### Fields inside `response_format`
 
-Can be answered here only if one tool is forced.
+- `type` string default text 
 
-- `n` integer optional 
+The kind of answer you want. One of `text`, `json_object`, `json_schema` 
 
-Must be 1 or missing to be answered here.
+- `json_schema` object with json_schema 
 
-### A local reply
+The shape of the JSON, as OpenAI defines it.
+
+- `tools` array of objects optional 
+
+Your tools. Part of the task. Answered here only if `tool_choice` forces one.
+
+- `tool_choice` string or object optional 
+
+Which tool to use. `{"type": "function", "function": {"name": "..."}}` forces that one. `"required"` forces one too, if `tools` has exactly one. Anything else goes to your provider.
+
+- `n` integer default 1 
+
+How many replies you want. Above 1 goes to your provider.
+
+### Reply from Ossify
 
 - `id` string 
 
-Starts with `chatcmpl-ossify-`.
+A new id for each reply. Starts with `chatcmpl-ossify-`.
+
+- `object` string 
+
+The kind of object. Always `chat.completion` 
+
+- `created` integer 
+
+When it was answered, in seconds since 1970.
 
 - `model` string 
 
-`ossify-code` or `ossify-model`.
+Who answered: `ossify-code` for a rule or a fix, `ossify-model` for the small model. Your own model's name is not repeated here. One of `ossify-code`, `ossify-model` 
 
-- `choices` array 
+- `choices` array of objects 
 
-Always one choice. `message.content` is the label, exactly as it was in your examples. For a forced tool, it is in `message.tool_calls`.
+Always exactly one.
+
+### Fields inside `choices`
+
+- `index` integer 
+
+Always `0`.
+
+- `finish_reason` string 
+
+`tool_calls` if you sent `"tool_choice": "required"`, otherwise `stop`. One of `stop`, `tool_calls` 
+
+- `logprobs` null 
+
+Always `null`.
+
+- `message` object 
+
+The answer.
+
+### Fields inside `message`
+
+- `role` string 
+
+Who is speaking. Always `assistant` 
+
+- `content` string or null 
+
+The label, exactly as it was in your examples. For a JSON answer, the JSON as text. `null` if a tool was forced.
+
+- `refusal` null 
+
+Always `null`.
+
+- `tool_calls` array of objects only for a forced tool 
+
+Always exactly one.
+
+### Fields inside `tool_calls`
+
+- `id` string 
+
+A new id. Starts with `call_`.
+
+- `type` string 
+
+The kind of call. Always `function` 
+
+- `function` object 
+
+What to call.
+
+### Fields inside `function`
+
+- `name` string 
+
+The tool you forced.
+
+- `arguments` string 
+
+The learned arguments, as JSON text.
 
 - `usage` object 
 
-All `0`.
+Token counts.
+
+### Fields inside `usage`
+
+- `prompt_tokens` integer 
+
+Always `0`: a local answer uses no paid tokens.
+
+- `completion_tokens` integer 
+
+Always `0`: a local answer uses no paid tokens.
+
+- `total_tokens` integer 
+
+Always `0`: a local answer uses no paid tokens.
+
+If your provider answers, you get your provider's own reply instead. How to tell .
+
+### Status codes
+
+Status | Meaning 
+
+`200` | Answered, by Ossify or by your provider 
+
+`400` | The request was cut off or too large 
+
+`403` | The Ossify key is missing or wrong 
+
+`502` | Your provider could not be reached 
+
+Anything else | Straight from your provider, unchanged 
 
 
 ```
@@ -1971,7 +2267,7 @@ func main() {
 
 ```
 {
-  "id": "chatcmpl-ossify-3bbffd35bb8a4bac918fa6c6564b12c3",
+  "id": "chatcmpl-ossify-3bbffd353bbffd353bbffd353bbffd35",
   "object": "chat.completion",
   "created": 1798140314,
   "model": "ossify-model",
@@ -1996,55 +2292,291 @@ func main() {
 ```
 
 
+
+```
+{
+  "id": "chatcmpl-ossify-9be27c149be27c149be27c149be27c14",
+  "object": "chat.completion",
+  "created": 1798140314,
+  "model": "ossify-model",
+  "choices": [
+    {
+      "index": 0,
+      "finish_reason": "stop",
+      "logprobs": null,
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "tool_calls": [
+          {
+            "id": "call_3bbffd353bbffd353bbffd353bbffd35",
+            "type": "function",
+            "function": {
+              "name": "set_category",
+              "arguments": "{\"category\": \"refund\"}"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0
+  }
+}
+```
+
+
+
+```
+data: {"id": "chatcmpl-ossify-3bbffd353bbffd353bbffd353bbffd35", "created": 1798140314, "model": "ossify-model", "object": "chat.completion.chunk", "choices": [{"index": 0, "delta": {"role": "assistant", "content": "refund"}, "logprobs": null, "finish_reason": null}]}
+
+data: {"id": "chatcmpl-ossify-3bbffd353bbffd353bbffd353bbffd35", "created": 1798140314, "model": "ossify-model", "object": "chat.completion.chunk", "choices": [{"index": 0, "delta": {}, "logprobs": null, "finish_reason": "stop"}]}
+
+data: [DONE]
+```
+
+
 ## Responses
 
 `POST /v1/responses`
 
-Send the same body you send today. Ossify reads these fields and ignores the rest. The whole body goes to your provider if Ossify does not answer.
+Send the same request you send your provider today. Ossify reads the fields below and ignores the rest, such as `temperature`. If it does not answer, the whole request goes on to your provider as you sent it.
 
-### Body
+### Headers
 
-- `input` string or array required 
+- `Authorization` string required by your provider 
 
-The message, or a list with one user message.
+`Bearer` and your OpenAI key. Passed on unchanged.
+
+- `X-Ossify-Key` string if you set a key 
+
+The password for Ossify itself .
+
+- `Content-Type` string optional 
+
+`application/json`.
+
+### Request body
+
+- `input` string or array of objects required 
+
+The message to label. Or a list of messages with the same `role` and `content` rules as Chat completions .
 
 - `instructions` string optional 
 
-Your instructions. A `system` or `developer` message in `input` works too.
+Your instructions. A `system` or `developer` message in `input` does the same job, and both are joined.
 
-- `model` string optional 
+- `model` string required by your provider 
 
-Used only when the call goes to your provider.
+Your usual model name. Ossify does not read it to decide. It is used when the call goes on to your provider.
 
-- `stream` boolean optional 
+- `stream` boolean default false 
 
-Stream the reply.
+Send the reply as events instead of one JSON object.
 
-- `text.format` object optional 
+- `text` object optional 
 
-JSON answers .
+Settings for the text of the reply.
 
-- `tools, tool_choice` array, object optional 
+### Fields inside `text`
 
-Can be answered here only if one tool is forced.
+- `format` object optional 
 
-### A local reply
+Ask for JSON .
+
+### Fields inside `format`
+
+- `type` string default text 
+
+The kind of answer you want. One of `text`, `json_object`, `json_schema` 
+
+- `name` string with json_schema 
+
+A name for the shape.
+
+- `schema` object with json_schema 
+
+The shape of the JSON. Part of the task, so changing it starts a new one.
+
+- `tools` array of objects optional 
+
+Your tools. Part of the task. Answered here only if `tool_choice` forces one.
+
+- `tool_choice` string or object optional 
+
+Which tool to use. `{"type": "function", "name": "..."}` forces that one. `"required"` forces one too, if `tools` has exactly one.
+
+### Reply from Ossify
 
 - `id` string 
 
-Starts with `resp_ossify`. It exists only in this reply, so you cannot fetch it later or use it as `previous_response_id`.
+A new id for each reply. Starts with `resp_ossify`. It is not stored, so you cannot fetch it later or send it as `previous_response_id`.
 
-- `output` array 
+- `object` string 
 
-One `message`, or one `function_call` for a forced tool.
+The kind of object. Always `response` 
+
+- `created_at` integer 
+
+When it was answered, in seconds since 1970.
 
 - `status` string 
 
-Always `completed`.
+Always finished. Always `completed` 
+
+- `model` string 
+
+Who answered: `ossify-code` for a rule or a fix, `ossify-model` for the small model. Your own model's name is not repeated here. One of `ossify-code`, `ossify-model` 
+
+- `output` array of objects 
+
+Always exactly one item: a message, or a function call if a tool was forced.
+
+### Fields inside `output`
+
+- `id` string 
+
+Starts with `msg_ossify` or `fc_ossify`.
+
+- `type` string 
+
+Which kind of item it is. One of `message`, `function_call` 
+
+- `status` string 
+
+Always finished. Always `completed` 
+
+- `role` string only in a message 
+
+Who is speaking. Always `assistant` 
+
+- `content` array of objects only in a message 
+
+Always exactly one part.
+
+### Fields inside `content`
+
+- `type` string 
+
+The kind of part. Always `output_text` 
+
+- `text` string 
+
+The label, exactly as it was in your examples. For a JSON answer, the JSON as text.
+
+- `annotations` array of objects 
+
+Always empty.
+
+- `logprobs` array of objects 
+
+Always empty.
+
+- `call_id` string only in a function call 
+
+The id to send back with your tool's result. Starts with `call_`.
+
+- `name` string only in a function call 
+
+The tool you forced.
+
+- `arguments` string only in a function call 
+
+The learned arguments, as JSON text.
 
 - `usage` object 
 
-All `0`.
+Token counts.
+
+### Fields inside `usage`
+
+- `input_tokens` integer 
+
+Always `0`: a local answer uses no paid tokens.
+
+- `input_tokens_details` object 
+
+More about the input.
+
+### Fields inside `input_tokens_details`
+
+- `cached_tokens` integer 
+
+Always `0`: a local answer uses no paid tokens.
+
+- `output_tokens` integer 
+
+Always `0`: a local answer uses no paid tokens.
+
+- `output_tokens_details` object 
+
+More about the output.
+
+### Fields inside `output_tokens_details`
+
+- `reasoning_tokens` integer 
+
+Always `0`: a local answer uses no paid tokens.
+
+- `total_tokens` integer 
+
+Always `0`: a local answer uses no paid tokens.
+
+- `tool_choice` string or object 
+
+What you sent, or `auto`.
+
+- `tools` array of objects 
+
+What you sent, or an empty list.
+
+- `parallel_tool_calls` boolean 
+
+Always `true`. Kept so libraries can read the reply.
+
+- `metadata` object 
+
+Always empty.
+
+- `error` null 
+
+Always `null`.
+
+- `incomplete_details` null 
+
+Always `null`.
+
+- `instructions` null 
+
+Always `null`. Your instructions are not repeated.
+
+- `temperature` null 
+
+Always `null`.
+
+- `top_p` null 
+
+Always `null`.
+
+If your provider answers, you get your provider's own reply instead. How to tell .
+
+### Status codes
+
+Status | Meaning 
+
+`200` | Answered, by Ossify or by your provider 
+
+`400` | The request was cut off or too large 
+
+`403` | The Ossify key is missing or wrong 
+
+`502` | Your provider could not be reached 
+
+Anything else | Straight from your provider, unchanged 
 
 
 ```
@@ -2090,30 +2622,140 @@ console.log(reply.output_text);
 
 ```
 {
-  "id": "resp_ossify4a1c...",
+  "id": "resp_ossify9be27c149be27c149be27c149be27c14",
   "object": "response",
   "created_at": 1798140314,
   "status": "completed",
   "model": "ossify-model",
+  "error": null,
+  "incomplete_details": null,
+  "instructions": null,
+  "metadata": {},
+  "parallel_tool_calls": true,
+  "temperature": null,
+  "tool_choice": "auto",
+  "tools": [],
+  "top_p": null,
   "output": [
     {
-      "id": "msg_ossify9be2...",
+      "id": "msg_ossify3bbffd353bbffd353bbffd353bbffd35",
       "type": "message",
       "status": "completed",
       "role": "assistant",
       "content": [
-        {"type": "output_text", "text": "refund", "annotations": [], "logprobs": []}
+        {
+          "type": "output_text",
+          "text": "refund",
+          "annotations": [],
+          "logprobs": []
+        }
       ]
     }
   ],
   "usage": {
     "input_tokens": 0,
-    "input_tokens_details": {"cached_tokens": 0},
+    "input_tokens_details": {
+      "cached_tokens": 0
+    },
     "output_tokens": 0,
-    "output_tokens_details": {"reasoning_tokens": 0},
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
     "total_tokens": 0
   }
 }
+```
+
+
+
+```
+{
+  "id": "resp_ossify7d0e41f27d0e41f27d0e41f27d0e41f2",
+  "object": "response",
+  "created_at": 1798140314,
+  "status": "completed",
+  "model": "ossify-model",
+  "error": null,
+  "incomplete_details": null,
+  "instructions": null,
+  "metadata": {},
+  "parallel_tool_calls": true,
+  "temperature": null,
+  "tool_choice": {
+    "type": "function",
+    "name": "set_category"
+  },
+  "tools": [
+    {
+      "type": "function",
+      "name": "set_category",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "category"
+        ]
+      }
+    }
+  ],
+  "top_p": null,
+  "output": [
+    {
+      "id": "fc_ossify3bbffd353bbffd353bbffd353bbffd35",
+      "type": "function_call",
+      "status": "completed",
+      "call_id": "call_9be27c149be27c149be27c149be27c14",
+      "name": "set_category",
+      "arguments": "{\"category\": \"refund\"}"
+    }
+  ],
+  "usage": {
+    "input_tokens": 0,
+    "input_tokens_details": {
+      "cached_tokens": 0
+    },
+    "output_tokens": 0,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 0
+  }
+}
+```
+
+
+
+```
+event: response.created
+data: {"type": "response.created", "response": {"id": "resp_ossify9be27c149be27c149be27c149be27c14", "object": "response", "created_at": 1798140314, "status": "in_progress", "model": "ossify-model", "error": null, "incomplete_details": null, "instructions": null, "metadata": {}, "parallel_tool_calls": true, "temperature": null, "tool_choice": "auto", "tools": [], "top_p": null, "output": [], "usage": null}, "sequence_number": 0}
+
+event: response.in_progress
+data: {"type": "response.in_progress", "response": {"id": "resp_ossify9be27c149be27c149be27c149be27c14", "object": "response", "created_at": 1798140314, "status": "in_progress", "model": "ossify-model", "error": null, "incomplete_details": null, "instructions": null, "metadata": {}, "parallel_tool_calls": true, "temperature": null, "tool_choice": "auto", "tools": [], "top_p": null, "output": [], "usage": null}, "sequence_number": 1}
+
+event: response.output_item.added
+data: {"type": "response.output_item.added", "output_index": 0, "item": {"id": "msg_ossify3bbffd353bbffd353bbffd353bbffd35", "type": "message", "status": "in_progress", "role": "assistant", "content": []}, "sequence_number": 2}
+
+event: response.content_part.added
+data: {"type": "response.content_part.added", "item_id": "msg_ossify3bbffd353bbffd353bbffd353bbffd35", "output_index": 0, "content_index": 0, "part": {"type": "output_text", "text": "", "annotations": [], "logprobs": []}, "sequence_number": 3}
+
+event: response.output_text.delta
+data: {"type": "response.output_text.delta", "item_id": "msg_ossify3bbffd353bbffd353bbffd353bbffd35", "output_index": 0, "content_index": 0, "delta": "refund", "logprobs": [], "sequence_number": 4}
+
+event: response.output_text.done
+data: {"type": "response.output_text.done", "item_id": "msg_ossify3bbffd353bbffd353bbffd353bbffd35", "output_index": 0, "content_index": 0, "text": "refund", "logprobs": [], "sequence_number": 5}
+
+event: response.content_part.done
+data: {"type": "response.content_part.done", "item_id": "msg_ossify3bbffd353bbffd353bbffd353bbffd35", "output_index": 0, "content_index": 0, "part": {"type": "output_text", "text": "refund", "annotations": [], "logprobs": []}, "sequence_number": 6}
+
+event: response.output_item.done
+data: {"type": "response.output_item.done", "output_index": 0, "item": {"id": "msg_ossify3bbffd353bbffd353bbffd353bbffd35", "type": "message", "status": "completed", "role": "assistant", "content": [{"type": "output_text", "text": "refund", "annotations": [], "logprobs": []}]}, "sequence_number": 7}
+
+event: response.completed
+data: {"type": "response.completed", "response": {"id": "resp_ossify9be27c149be27c149be27c149be27c14", "object": "response", "created_at": 1798140314, "status": "completed", "model": "ossify-model", "error": null, "incomplete_details": null, "instructions": null, "metadata": {}, "parallel_tool_calls": true, "temperature": null, "tool_choice": "auto", "tools": [], "top_p": null, "output": [{"id": "msg_ossify3bbffd353bbffd353bbffd353bbffd35", "type": "message", "status": "completed", "role": "assistant", "content": [{"type": "output_text", "text": "refund", "annotations": [], "logprobs": []}]}], "usage": {"input_tokens": 0, "input_tokens_details": {"cached_tokens": 0}, "output_tokens": 0, "output_tokens_details": {"reasoning_tokens": 0}, "total_tokens": 0}}, "sequence_number": 8}
 ```
 
 
@@ -2121,47 +2763,157 @@ console.log(reply.output_text);
 
 `POST /v1/messages`
 
-Send the same body you send today. Ossify reads these fields and ignores the rest. The whole body goes to your provider if Ossify does not answer.
+Send the same request you send Claude today. Ossify reads the fields below and ignores the rest, such as `temperature`. If it does not answer, the whole request goes on to Claude as you sent it.
 
-### Body
+### Headers
 
-- `messages` array required 
+- `x-api-key` string required by Claude 
 
-One `user` message. Same example messages before it are fine.
+Your Claude key. Passed on unchanged.
 
-- `system` string or array optional 
+- `anthropic-version` string required by Claude 
 
-Your instructions.
+The Claude API version. Passed on unchanged.
+
+- `X-Ossify-Key` string if you set a key 
+
+The password for Ossify itself .
+
+- `Content-Type` string optional 
+
+`application/json`.
+
+### Request body
+
+- `messages` array of objects required 
+
+The message to label. Fewer than 60 messages.
+
+### Fields inside `messages`
+
+- `role` string required 
+
+Must go `user`, `assistant`, `user` and end with `user`, which is the message to label. One of `user`, `assistant` 
+
+- `content` string or array of objects required 
+
+The text. Or a list of text parts, each `{"type": "text", "text": "..."}`. Images and documents send the call to Claude.
+
+- `system` string or array of objects optional 
+
+Your instructions, as text or as a list of text parts.
+
+- `model` string required by Claude 
+
+Your usual model name. Ossify does not read it to decide. It is used when the call goes on to your provider.
 
 - `max_tokens` integer required by Claude 
 
 Used only when the call goes to Claude.
 
-- `stream` boolean optional 
+- `stream` boolean default false 
 
-Stream the reply.
+Send the reply as events instead of one JSON object.
 
-- `tools, tool_choice` array, object optional 
+- `output_config` object optional 
 
-Can be answered here only if one tool is forced.
+Settings for the reply.
 
-### A local reply
+### Fields inside `output_config`
+
+- `format` object optional 
+
+Ask for JSON . Part of the task, so changing it starts a new one.
+
+- `tools` array of objects optional 
+
+Your tools. Part of the task. Answered here only if `tool_choice` forces one.
+
+- `tool_choice` object optional 
+
+Which tool to use. `{"type": "tool", "name": "..."}` forces that one. `{"type": "any"}` forces one too, if `tools` has exactly one.
+
+### Reply from Ossify
 
 - `id` string 
 
-Starts with `msg_ossify`.
+A new id for each reply. Starts with `msg_ossify`.
 
-- `content` array 
+- `type` string 
 
-One `text` block with the label, or one `tool_use` block.
+The kind of object. Always `message` 
+
+- `role` string 
+
+Who is speaking. Always `assistant` 
+
+- `model` string 
+
+Who answered: `ossify-code` for a rule or a fix, `ossify-model` for the small model. Your own model's name is not repeated here. One of `ossify-code`, `ossify-model` 
+
+- `content` array of objects 
+
+Always exactly one block.
+
+### Fields inside `content`
+
+- `type` string 
+
+`tool_use` if a tool was forced, otherwise `text`. One of `text`, `tool_use` 
+
+- `text` string only in a text block 
+
+The label, exactly as it was in your examples. For a JSON answer, the JSON as text.
+
+- `id` string only in a tool_use block 
+
+Starts with `toolu_ossify`.
+
+- `name` string only in a tool_use block 
+
+The tool you forced.
+
+- `input` object only in a tool_use block 
+
+The learned arguments, as an object.
 
 - `stop_reason` string 
 
-`end_turn`, or `tool_use` for a forced tool.
+`tool_use` if a tool was forced, otherwise `end_turn`. One of `end_turn`, `tool_use` 
+
+- `stop_sequence` null 
+
+Always `null`.
 
 - `usage` object 
 
-All `0`.
+Token counts.
+
+### Fields inside `usage`
+
+- `input_tokens` integer 
+
+Always `0`: a local answer uses no paid tokens.
+
+- `output_tokens` integer 
+
+Always `0`: a local answer uses no paid tokens.
+
+If Claude answers, you get Claude's own reply instead. How to tell .
+
+### Status codes
+
+Status | Meaning 
+
+`200` | Answered, by Ossify or by your provider 
+
+`400` | The request was cut off or too large 
+
+`403` | The Ossify key is missing or wrong 
+
+`502` | Your provider could not be reached 
+
+Anything else | Straight from your provider, unchanged 
 
 
 ```
@@ -2211,7 +2963,7 @@ console.log(reply.content[0].text);
 
 ```
 {
-  "id": "msg_ossify7d0e41f2c55b4b0f8d0f3b1c2a9e6d47",
+  "id": "msg_ossify3bbffd353bbffd353bbffd353bbffd35",
   "type": "message",
   "role": "assistant",
   "model": "ossify-model",
@@ -2231,45 +2983,218 @@ console.log(reply.content[0].text);
 ```
 
 
+
+```
+{
+  "id": "msg_ossify9be27c149be27c149be27c149be27c14",
+  "type": "message",
+  "role": "assistant",
+  "model": "ossify-model",
+  "content": [
+    {
+      "type": "tool_use",
+      "id": "toolu_ossify3bbffd353bbffd353bbffd353bbffd35",
+      "name": "set_category",
+      "input": {
+        "category": "refund"
+      }
+    }
+  ],
+  "stop_reason": "tool_use",
+  "stop_sequence": null,
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0
+  }
+}
+```
+
+
+
+```
+event: message_start
+data: {"type": "message_start", "message": {"id": "msg_ossify3bbffd353bbffd353bbffd353bbffd35", "type": "message", "role": "assistant", "model": "ossify-model", "content": [], "stop_reason": null, "stop_sequence": null, "usage": {"input_tokens": 0, "output_tokens": 0}}}
+
+event: content_block_start
+data: {"type": "content_block_start", "index": 0, "content_block": {"type": "text", "text": ""}}
+
+event: content_block_delta
+data: {"type": "content_block_delta", "index": 0, "delta": {"type": "text_delta", "text": "refund"}}
+
+event: content_block_stop
+data: {"type": "content_block_stop", "index": 0}
+
+event: message_delta
+data: {"type": "message_delta", "delta": {"stop_reason": "end_turn", "stop_sequence": null}, "usage": {"output_tokens": 0}}
+
+event: message_stop
+data: {"type": "message_stop"}
+```
+
+
 ## Gemini
 
 `POST /v1beta/models/{model}:generateContent`
 
-For streaming, the path ends in `:streamGenerateContent?alt=sse` instead. Both `/v1beta` and `/v1` work.
+Send the same request you send Gemini today. Ossify reads the fields below and ignores the rest, such as `temperature`. If it does not answer, the whole request goes on to Gemini as you sent it.
 
-Send the same body you send today. Ossify reads these fields and ignores the rest. The whole body goes to your provider if Ossify does not answer.
+To stream, end the path with `:streamGenerateContent?alt=sse` instead. Both `/v1beta` and `/v1` work.
 
-### Body
+### Headers
 
-- `contents` array required 
+- `x-goog-api-key` string required by Gemini 
 
-One `user` turn. Same example turns before it are fine.
+Your Gemini key. Passed on unchanged.
+
+- `X-Ossify-Key` string if you set a key 
+
+The password for Ossify itself .
+
+- `Content-Type` string optional 
+
+`application/json`.
+
+### In the path
+
+- `model` string required 
+
+The Gemini model name. Ossify does not read it to decide.
+
+### In the address
+
+- `alt` string for streaming 
+
+Must be `sse` for a streamed call to be answered here. Google's libraries send it.
+
+### Request body
+
+- `contents` array of objects required 
+
+The message to label. Fewer than 60 turns.
+
+### Fields inside `contents`
+
+- `role` string default user 
+
+Must go `user`, `model`, `user` and end with `user`, which is the message to label. One of `user`, `model` 
+
+- `parts` array of objects required 
+
+Text parts, each `{"text": "..."}`. Any other field in a part sends the call to Gemini.
 
 - `systemInstruction` object optional 
 
 Your instructions.
 
-- `generationConfig.responseMimeType` string optional 
+### Fields inside `systemInstruction`
 
-JSON answers .
+- `parts` array of objects required 
 
-- `generationConfig.responseSchema` object optional 
+Text parts, each `{"text": "..."}`.
 
-The shape of the JSON. Part of the task, so changing it starts a new one.
+- `generationConfig` object optional 
 
-### A local reply
+Settings for the reply. Ones not listed here are used only by Gemini.
 
-- `candidates` array 
+### Fields inside `generationConfig`
 
-Always one. `content.parts[0].text` is the label.
+- `responseMimeType` string default text/plain 
 
-- `modelVersion` string 
+`application/json` asks for JSON .
 
-`ossify-code` or `ossify-model`.
+- `responseSchema` object optional 
+
+The shape of the JSON. Part of the task, so changing it starts a new one. `responseJsonSchema` works the same way.
+
+- `candidateCount` integer default 1 
+
+Above 1 goes to Gemini.
+
+- `responseModalities` array of strings default ["TEXT"] 
+
+Anything but text goes to Gemini.
+
+- `tools` array of objects optional 
+
+A call with tools always goes to Gemini.
+
+### Reply from Ossify
+
+- `candidates` array of objects 
+
+Always exactly one.
+
+### Fields inside `candidates`
+
+- `content` object 
+
+The answer.
+
+### Fields inside `content`
+
+- `parts` array of objects 
+
+Always exactly one.
+
+### Fields inside `parts`
+
+- `text` string 
+
+The label, exactly as it was in your examples. For a JSON answer, the JSON as text.
+
+- `role` string 
+
+Who is speaking. Always `model` 
+
+- `finishReason` string 
+
+Always finished normally. Always `STOP` 
+
+- `index` integer 
+
+Always `0`.
 
 - `usageMetadata` object 
 
-All `0`.
+Token counts.
+
+### Fields inside `usageMetadata`
+
+- `promptTokenCount` integer 
+
+Always `0`: a local answer uses no paid tokens.
+
+- `candidatesTokenCount` integer 
+
+Always `0`: a local answer uses no paid tokens.
+
+- `totalTokenCount` integer 
+
+Always `0`: a local answer uses no paid tokens.
+
+- `modelVersion` string 
+
+Who answered: `ossify-code` for a rule or a fix, `ossify-model` for the small model. Your own model's name is not repeated here. One of `ossify-code`, `ossify-model` 
+
+- `responseId` string 
+
+A new id for each reply. Starts with `ossify`.
+
+If Gemini answers, you get Gemini's own reply instead. How to tell .
+
+### Status codes
+
+Status | Meaning 
+
+`200` | Answered, by Ossify or by your provider 
+
+`400` | The request was cut off or too large 
+
+`403` | The Ossify key is missing or wrong 
+
+`502` | Your provider could not be reached 
+
+Anything else | Straight from your provider, unchanged 
 
 
 ```
@@ -2337,8 +3262,14 @@ console.log(reply.text);
     "totalTokenCount": 0
   },
   "modelVersion": "ossify-model",
-  "responseId": "ossify1f0c5f7a2b8e4b0c9a3d6e7f8a9b0c1d"
+  "responseId": "ossify3bbffd353bbffd353bbffd353bbffd35"
 }
+```
+
+
+
+```
+data: {"candidates": [{"content": {"parts": [{"text": "refund"}], "role": "model"}, "finishReason": "STOP", "index": 0}], "usageMetadata": {"promptTokenCount": 0, "candidatesTokenCount": 0, "totalTokenCount": 0}, "modelVersion": "ossify-model", "responseId": "ossify3bbffd353bbffd353bbffd353bbffd35"}
 ```
 
 
@@ -2400,7 +3331,7 @@ ossify serve --upstream https://YOUR-NAME.openai.azure.com
 
 Any other method and path goes to your provider as it is, and its reply comes back as it is: embeddings, images, files, batches, model lists. So you can point your whole app at Ossify, not only the sorting calls.
 
-These count as calls to your AI in the numbers. They are never learned from.
+They are not counted in the numbers and never learned from. The reply has `X-Ossify-Tier: llm`.
 
 
 ```
@@ -2419,85 +3350,199 @@ Everything on the dashboard, as JSON. It holds counts, prompt names and labels. 
 
 The numbers are saved in the `out` folder and carry on after a restart. Shadow mode keeps its own.
 
-### Fields
+### Headers
+
+- `X-Ossify-Key` string if you set a key 
+
+The password for Ossify itself .
+
+### Reply
 
 - `mode` string 
 
-`on`, `shadow`, or `collecting` when there is no trained model yet.
-
-- `code, model, cache, llm` integer 
-
-Calls answered by each tier .
-
-- `errors` integer 
-
-Calls your provider refused or that could not reach it, since the last start.
-
-- `saved_dollars` number 
-
-Local answers times what each would have cost.
-
-- `cost_per_call` number 
-
-The average price of one call.
-
-- `cost_source` string 
-
-`measured` from real token counts if you gave `--price-in` and `--price-out`. Otherwise `estimate`, from `--cost`.
+`on`: answering. `shadow`: only watching. `collecting`: no trained model yet, so it saves calls to learn from. One of `on`, `shadow`, `collecting` 
 
 - `tasks` integer 
 
-Prompts it was trained on.
+How many prompts it was trained on.
 
 - `switched_off` integer 
 
-Tasks that stopped matching and went back to your AI.
+How many tasks stopped matching and went back to your AI.
+
+- `code` integer 
+
+Calls answered by rules or fixes.
+
+- `model` integer 
+
+Calls answered by the small model.
+
+- `cache` integer 
+
+Calls answered from memory.
+
+- `llm` integer 
+
+Calls your AI answered, including double-checks. Calls that failed are in `errors`.
+
+- `errors` integer 
+
+Calls your provider refused, or that could not reach it. Counts from the last start.
+
+- `saved_dollars` number 
+
+Total dollars saved so far.
+
+- `cost_per_call` number 
+
+The average price of one call, in dollars.
+
+- `cost_source` string 
+
+`measured`: from real token counts, if you gave `--price-in` and `--price-out`. `estimate`: from `--cost`. One of `measured`, `estimate` 
 
 - `learning` boolean 
 
-It is retraining right now.
+`true` while it is retraining.
 
 - `learned_at` number or null 
 
-When the last retraining finished, in seconds since 1970.
+When the last retraining finished, in seconds since 1970. `null` if it has not retrained since it started.
 
-- `days` object 
+- `by_task` array of objects 
 
-The last 30 days: `local`, `llm` and `saved` for each.
+One item for each prompt, busiest first. At most 50.
 
-- `events` array 
-
-The last 40 calls, newest first: `at`, `task`, `tier`, `label`, `ms`.
-
-- `shadow` object shadow mode only 
-
-`would_answer`, `agreed` and `would_save_dollars`.
-
-### Each item in by_task, up to 50
+### Fields inside `by_task`
 
 - `task` string 
 
-The start of the prompt.
+The first 80 characters of the prompt.
 
 - `status` string 
 
-`on`, `trial` while a new prompt is tested, `off` if that test failed, `switched off`, or `none` if it was never trained.
+What Ossify is doing with it. What each one means . One of `on`, `trial`, `off`, `switched off`, `none` 
 
-- `local, big_ai` integer 
+- `local` integer 
 
-Calls answered here and by your AI.
+Calls answered here.
 
-- `checked, agreed` integer 
+- `big_ai` integer 
 
-Double-checks, and how many matched.
+Calls your AI answered.
 
-- `would_answer, would_agree` integer 
+- `checked` integer 
 
-Shadow mode: calls it could have answered, and how many matched.
+Double-checks: calls where both answered.
 
-- `cost_per_call, saved, would_save` number 
+- `agreed` integer 
 
-In dollars.
+Double-checks where the answers matched.
+
+- `would_answer` integer 
+
+Shadow mode: calls it could have answered.
+
+- `would_agree` integer 
+
+Shadow mode: how many of those matched your AI.
+
+- `cost_per_call` number 
+
+The price of one call for this task, in dollars.
+
+- `saved` number 
+
+Dollars saved so far.
+
+- `would_save` number 
+
+Shadow mode: dollars it would have saved.
+
+- `days` object 
+
+The last 30 days. Each key is a date such as `2026-12-24`, in the server's own time zone.
+
+### Fields inside `days`
+
+- `local` integer 
+
+Calls answered here that day.
+
+- `llm` integer 
+
+Calls your AI answered that day.
+
+- `saved` number 
+
+Dollars saved that day.
+
+- `events` array of objects 
+
+The last 40 calls, newest first.
+
+### Fields inside `events`
+
+- `at` number 
+
+When, in seconds since 1970.
+
+- `task` string 
+
+The first 60 characters of the prompt.
+
+- `tier` string 
+
+Who answered. One of `code`, `model`, `cache`, `llm` 
+
+- `label` string or null 
+
+The answer it gave. `null` if your AI or the memory answered.
+
+- `ms` integer 
+
+How long it took, in milliseconds.
+
+- `shadow` object only in shadow mode 
+
+The totals for shadow mode.
+
+### Fields inside `shadow`
+
+- `would_answer` integer 
+
+Calls it could have answered.
+
+- `agreed` integer 
+
+How many of those matched your AI.
+
+- `would_save_dollars` number 
+
+Dollars it would have saved.
+
+### What each task status means
+
+Status | Meaning 
+
+`on` | Ossify answers it when it is sure 
+
+`trial` | A new prompt. Your AI answers the first 20 calls Ossify could have, to compare 
+
+`off` | The trial failed, with 3 or more misses. Your AI answers it 
+
+`switched off` | It was on, but stopped matching. Your AI answers it until 95% of the last 50 checks match, or whatever `--target` you trained with 
+
+`none` | Not trained. Your AI answers it, and Ossify saves the calls to learn from 
+
+### Status codes
+
+Status | Meaning 
+
+`200` | The numbers 
+
+`403` | The key is missing or wrong, or the page was opened through another website's name 
 
 
 ```
@@ -2588,6 +3633,8 @@ console.log(`${local} answered here, ${numbers.llm} by the big AI, $${numbers.sa
 
 The numbers above as a page that updates by itself. If you set a key, add `#` and the key to the end of the address. The part after `#` stays in your browser.
 
+The page itself opens without a key, but stays empty until it has the right one.
+
 
 ```
 http://127.0.0.1:8787/dashboard
@@ -2600,6 +3647,12 @@ https://ossify.your-company.com/dashboard#your-ossify-key
 `GET /health`
 
 Answers when Ossify is up. It needs no key and does not check your provider. Use it for load balancers and containers.
+
+### Reply
+
+- `ok` boolean 
+
+Always `true`. If Ossify is down you get no reply at all.
 
 
 ```
@@ -2659,6 +3712,35 @@ from ossify import sort, sort_async, answer
 
 ## sort()
 
+Labels one message. It answers by itself if it is sure, and runs your AI call if it is not.
+
+
+```
+function sort(
+  message: string,
+  askAI: () => Promise<string>,
+  options?: {
+    task?: number;
+    shadow?: boolean;
+    checkEvery?: number;
+    coverage?: number;
+    guard?: boolean;
+    onCheck?: (check: Check) => any;
+    onAI?: (message: string, ai: string) => any;
+  },
+): Promise<string>
+```
+
+
+
+```
+def sort(message: str, ask_ai: Callable[[], str], task=1, shadow=False,
+         check_every=20, coverage=0.8, guard=True, on_check=show, on_ai=None) -> str
+
+async def sort_async(message: str, ask_ai: Callable[[], Awaitable[str]], ...) -> str
+```
+
+
 ### Give it
 
 - `message` string required 
@@ -2693,11 +3775,33 @@ Stop answering a task by itself if too many checks do not match. It starts again
 
 - `onCheck` function default: prints it 
 
-Gets each comparison: `same`, `ossify`, `ai`, `message`, `task`. In Python: `on_check`, with a dictionary.
+Runs after each comparison, with these fields . In Python: `on_check`, with a dictionary.
 
 - `onAI` function optional 
 
 Gets the message and the answer each time your AI answers. Save them to teach it more. In Python: `on_ai`.
+
+### What onCheck gets
+
+- `same` boolean 
+
+Whether both answers matched. Capital letters, extra spaces and end punctuation are ignored, and JSON is compared by what is in it.
+
+- `ossify` string 
+
+What Ossify would say, or said.
+
+- `ai` string 
+
+What your AI said.
+
+- `message` string 
+
+The message.
+
+- `task` integer 
+
+The number of the prompt.
 
 ### What you get back
 
@@ -2780,6 +3884,20 @@ asyncio.run(main())
 
 
 ## answer()
+
+Looks up one message and never calls your AI.
+
+
+```
+function answer(message: string, task?: number, coverage?: number): string | null
+```
+
+
+
+```
+def answer(message: str, task=1, coverage=0.8) -> str | None
+```
+
 
 ### Give it
 

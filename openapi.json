@@ -33,16 +33,14 @@
      "content": {
       "application/json": {
        "schema": {
-        "type": "object",
-        "description": "The same body as OpenAI's Chat Completions API.",
-        "additionalProperties": true
+        "$ref": "#/components/schemas/chat_request"
        }
       }
      }
     },
     "responses": {
      "200": {
-      "description": "A reply in the provider's own shape. With stream it is text/event-stream.",
+      "description": "Ossify's own answer, described here, or your provider's reply, passed on unchanged. X-Ossify-Tier says which.",
       "headers": {
        "X-Ossify-Tier": {
         "description": "Who answered",
@@ -60,11 +58,18 @@
       "content": {
        "application/json": {
         "schema": {
-         "type": "object",
-         "additionalProperties": true
+         "anyOf": [
+          {
+           "$ref": "#/components/schemas/chat_reply"
+          },
+          {
+           "type": "object",
+           "description": "Your provider's own reply"
+          }
+         ]
         },
         "example": {
-         "id": "chatcmpl-ossify-3bbffd35bb8a4bac918fa6c6564b12c3",
+         "id": "chatcmpl-ossify-3bbffd353bbffd353bbffd353bbffd35",
          "object": "chat.completion",
          "created": 1798140314,
          "model": "ossify-model",
@@ -90,7 +95,8 @@
        "text/event-stream": {
         "schema": {
          "type": "string"
-        }
+        },
+        "example": "data: {\"id\": \"chatcmpl-ossify-3bbffd353bbffd353bbffd353bbffd35\", \"created\": 1798140314, \"model\": \"ossify-model\", \"object\": \"chat.completion.chunk\", \"choices\": [{\"index\": 0, \"delta\": {\"role\": \"assistant\", \"content\": \"refund\"}, \"logprobs\": null, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-ossify-3bbffd353bbffd353bbffd353bbffd35\", \"created\": 1798140314, \"model\": \"ossify-model\", \"object\": \"chat.completion.chunk\", \"choices\": [{\"index\": 0, \"delta\": {}, \"logprobs\": null, \"finish_reason\": \"stop\"}]}\n\ndata: [DONE]"
        }
       }
      },
@@ -117,16 +123,14 @@
      "content": {
       "application/json": {
        "schema": {
-        "type": "object",
-        "description": "The same body as OpenAI's Responses API.",
-        "additionalProperties": true
+        "$ref": "#/components/schemas/responses_request"
        }
       }
      }
     },
     "responses": {
      "200": {
-      "description": "A reply in the provider's own shape. With stream it is text/event-stream.",
+      "description": "Ossify's own answer, described here, or your provider's reply, passed on unchanged. X-Ossify-Tier says which.",
       "headers": {
        "X-Ossify-Tier": {
         "description": "Who answered",
@@ -144,14 +148,65 @@
       "content": {
        "application/json": {
         "schema": {
-         "type": "object",
-         "additionalProperties": true
+         "anyOf": [
+          {
+           "$ref": "#/components/schemas/responses_reply"
+          },
+          {
+           "type": "object",
+           "description": "Your provider's own reply"
+          }
+         ]
+        },
+        "example": {
+         "id": "resp_ossify9be27c149be27c149be27c149be27c14",
+         "object": "response",
+         "created_at": 1798140314,
+         "status": "completed",
+         "model": "ossify-model",
+         "error": null,
+         "incomplete_details": null,
+         "instructions": null,
+         "metadata": {},
+         "parallel_tool_calls": true,
+         "temperature": null,
+         "tool_choice": "auto",
+         "tools": [],
+         "top_p": null,
+         "output": [
+          {
+           "id": "msg_ossify3bbffd353bbffd353bbffd353bbffd35",
+           "type": "message",
+           "status": "completed",
+           "role": "assistant",
+           "content": [
+            {
+             "type": "output_text",
+             "text": "refund",
+             "annotations": [],
+             "logprobs": []
+            }
+           ]
+          }
+         ],
+         "usage": {
+          "input_tokens": 0,
+          "input_tokens_details": {
+           "cached_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+           "reasoning_tokens": 0
+          },
+          "total_tokens": 0
+         }
         }
        },
        "text/event-stream": {
         "schema": {
          "type": "string"
-        }
+        },
+        "example": "event: response.created\ndata: {\"type\": \"response.created\", \"response\": {\"id\": \"resp_ossify9be27c149be27c149be27c149be27c14\", \"object\": \"response\", \"created_at\": 1798140314, \"status\": \"in_progress\", \"model\": \"ossify-model\", \"error\": null, \"incomplete_details\": null, \"instructions\": null, \"metadata\": {}, \"parallel_tool_calls\": true, \"temperature\": null, \"tool_choice\": \"auto\", \"tools\": [], \"top_p\": null, \"output\": [], \"usage\": null}, \"sequence_number\": 0}\n\nevent: response.in_progress\ndata: {\"type\": \"response.in_progress\", \"response\": {\"id\": \"resp_ossify9be27c149be27c149be27c149be27c14\", \"object\": \"response\", \"created_at\": 1798140314, \"status\": \"in_progress\", \"model\": \"ossify-model\", \"error\": null, \"incomplete_details\": null, \"instructions\": null, \"metadata\": {}, \"parallel_tool_calls\": true, \"temperature\": null, \"tool_choice\": \"auto\", \"tools\": [], \"top_p\": null, \"output\": [], \"usage\": null}, \"sequence_number\": 1}\n\nevent: response.output_item.added\ndata: {\"type\": \"response.output_item.added\", \"output_index\": 0, \"item\": {\"id\": \"msg_ossify3bbffd353bbffd353bbffd353bbffd35\", \"type\": \"message\", \"status\": \"in_progress\", \"role\": \"assistant\", \"content\": []}, \"sequence_number\": 2}\n\nevent: response.content_part.added\ndata: {\"type\": \"response.content_part.added\", \"item_id\": \"msg_ossify3bbffd353bbffd353bbffd353bbffd35\", \"output_index\": 0, \"content_index\": 0, \"part\": {\"type\": \"output_text\", \"text\": \"\", \"annotations\": [], \"logprobs\": []}, \"sequence_number\": 3}\n\nevent: response.output_text.delta\ndata: {\"type\": \"response.output_text.delta\", \"item_id\": \"msg_ossify3bbffd353bbffd353bbffd353bbffd35\", \"output_index\": 0, \"content_index\": 0, \"delta\": \"refund\", \"logprobs\": [], \"sequence_number\": 4}\n\nevent: response.output_text.done\ndata: {\"type\": \"response.output_text.done\", \"item_id\": \"msg_ossify3bbffd353bbffd353bbffd353bbffd35\", \"output_index\": 0, \"content_index\": 0, \"text\": \"refund\", \"logprobs\": [], \"sequence_number\": 5}\n\nevent: response.content_part.done\ndata: {\"type\": \"response.content_part.done\", \"item_id\": \"msg_ossify3bbffd353bbffd353bbffd353bbffd35\", \"output_index\": 0, \"content_index\": 0, \"part\": {\"type\": \"output_text\", \"text\": \"refund\", \"annotations\": [], \"logprobs\": []}, \"sequence_number\": 6}\n\nevent: response.output_item.done\ndata: {\"type\": \"response.output_item.done\", \"output_index\": 0, \"item\": {\"id\": \"msg_ossify3bbffd353bbffd353bbffd353bbffd35\", \"type\": \"message\", \"status\": \"completed\", \"role\": \"assistant\", \"content\": [{\"type\": \"output_text\", \"text\": \"refund\", \"annotations\": [], \"logprobs\": []}]}, \"sequence_number\": 7}\n\nevent: response.completed\ndata: {\"type\": \"response.completed\", \"response\": {\"id\": \"resp_ossify9be27c149be27c149be27c149be27c14\", \"object\": \"response\", \"created_at\": 1798140314, \"status\": \"completed\", \"model\": \"ossify-model\", \"error\": null, \"incomplete_details\": null, \"instructions\": null, \"metadata\": {}, \"parallel_tool_calls\": true, \"temperature\": null, \"tool_choice\": \"auto\", \"tools\": [], \"top_p\": null, \"output\": [{\"id\": \"msg_ossify3bbffd353bbffd353bbffd353bbffd35\", \"type\": \"message\", \"status\": \"completed\", \"role\": \"assistant\", \"content\": [{\"type\": \"output_text\", \"text\": \"refund\", \"annotations\": [], \"logprobs\": []}]}], \"usage\": {\"input_tokens\": 0, \"input_tokens_details\": {\"cached_tokens\": 0}, \"output_tokens\": 0, \"output_tokens_details\": {\"reasoning_tokens\": 0}, \"total_tokens\": 0}}, \"sequence_number\": 8}"
        }
       }
      },
@@ -178,16 +233,14 @@
      "content": {
       "application/json": {
        "schema": {
-        "type": "object",
-        "description": "The same body as Anthropic's Messages API.",
-        "additionalProperties": true
+        "$ref": "#/components/schemas/messages_request"
        }
       }
      }
     },
     "responses": {
      "200": {
-      "description": "A reply in the provider's own shape. With stream it is text/event-stream.",
+      "description": "Ossify's own answer, described here, or your provider's reply, passed on unchanged. X-Ossify-Tier says which.",
       "headers": {
        "X-Ossify-Tier": {
         "description": "Who answered",
@@ -205,14 +258,40 @@
       "content": {
        "application/json": {
         "schema": {
-         "type": "object",
-         "additionalProperties": true
+         "anyOf": [
+          {
+           "$ref": "#/components/schemas/messages_reply"
+          },
+          {
+           "type": "object",
+           "description": "Your provider's own reply"
+          }
+         ]
+        },
+        "example": {
+         "id": "msg_ossify3bbffd353bbffd353bbffd353bbffd35",
+         "type": "message",
+         "role": "assistant",
+         "model": "ossify-model",
+         "content": [
+          {
+           "type": "text",
+           "text": "refund"
+          }
+         ],
+         "stop_reason": "end_turn",
+         "stop_sequence": null,
+         "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0
+         }
         }
        },
        "text/event-stream": {
         "schema": {
          "type": "string"
-        }
+        },
+        "example": "event: message_start\ndata: {\"type\": \"message_start\", \"message\": {\"id\": \"msg_ossify3bbffd353bbffd353bbffd353bbffd35\", \"type\": \"message\", \"role\": \"assistant\", \"model\": \"ossify-model\", \"content\": [], \"stop_reason\": null, \"stop_sequence\": null, \"usage\": {\"input_tokens\": 0, \"output_tokens\": 0}}}\n\nevent: content_block_start\ndata: {\"type\": \"content_block_start\", \"index\": 0, \"content_block\": {\"type\": \"text\", \"text\": \"\"}}\n\nevent: content_block_delta\ndata: {\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"text_delta\", \"text\": \"refund\"}}\n\nevent: content_block_stop\ndata: {\"type\": \"content_block_stop\", \"index\": 0}\n\nevent: message_delta\ndata: {\"type\": \"message_delta\", \"delta\": {\"stop_reason\": \"end_turn\", \"stop_sequence\": null}, \"usage\": {\"output_tokens\": 0}}\n\nevent: message_stop\ndata: {\"type\": \"message_stop\"}"
        }
       }
      },
@@ -248,16 +327,14 @@
      "content": {
       "application/json": {
        "schema": {
-        "type": "object",
-        "description": "The same body as Google's generateContent.",
-        "additionalProperties": true
+        "$ref": "#/components/schemas/gemini_request"
        }
       }
      }
     },
     "responses": {
      "200": {
-      "description": "A reply in the provider's own shape. With stream it is text/event-stream.",
+      "description": "Ossify's own answer, described here, or your provider's reply, passed on unchanged. X-Ossify-Tier says which.",
       "headers": {
        "X-Ossify-Tier": {
         "description": "Who answered",
@@ -275,14 +352,45 @@
       "content": {
        "application/json": {
         "schema": {
-         "type": "object",
-         "additionalProperties": true
+         "anyOf": [
+          {
+           "$ref": "#/components/schemas/gemini_reply"
+          },
+          {
+           "type": "object",
+           "description": "Your provider's own reply"
+          }
+         ]
+        },
+        "example": {
+         "candidates": [
+          {
+           "content": {
+            "parts": [
+             {
+              "text": "refund"
+             }
+            ],
+            "role": "model"
+           },
+           "finishReason": "STOP",
+           "index": 0
+          }
+         ],
+         "usageMetadata": {
+          "promptTokenCount": 0,
+          "candidatesTokenCount": 0,
+          "totalTokenCount": 0
+         },
+         "modelVersion": "ossify-model",
+         "responseId": "ossify3bbffd353bbffd353bbffd353bbffd35"
         }
        },
        "text/event-stream": {
         "schema": {
          "type": "string"
-        }
+        },
+        "example": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"refund\"}], \"role\": \"model\"}, \"finishReason\": \"STOP\", \"index\": 0}], \"usageMetadata\": {\"promptTokenCount\": 0, \"candidatesTokenCount\": 0, \"totalTokenCount\": 0}, \"modelVersion\": \"ossify-model\", \"responseId\": \"ossify3bbffd353bbffd353bbffd353bbffd35\"}"
        }
       }
      },
@@ -328,16 +436,14 @@
      "content": {
       "application/json": {
        "schema": {
-        "type": "object",
-        "description": "The same body as generateContent. Needs alt=sse to be answered here.",
-        "additionalProperties": true
+        "$ref": "#/components/schemas/gemini_request"
        }
       }
      }
     },
     "responses": {
      "200": {
-      "description": "A reply in the provider's own shape. With stream it is text/event-stream.",
+      "description": "Ossify's own answer, described here, or your provider's reply, passed on unchanged. X-Ossify-Tier says which.",
       "headers": {
        "X-Ossify-Tier": {
         "description": "Who answered",
@@ -355,14 +461,45 @@
       "content": {
        "application/json": {
         "schema": {
-         "type": "object",
-         "additionalProperties": true
+         "anyOf": [
+          {
+           "$ref": "#/components/schemas/gemini_reply"
+          },
+          {
+           "type": "object",
+           "description": "Your provider's own reply"
+          }
+         ]
+        },
+        "example": {
+         "candidates": [
+          {
+           "content": {
+            "parts": [
+             {
+              "text": "refund"
+             }
+            ],
+            "role": "model"
+           },
+           "finishReason": "STOP",
+           "index": 0
+          }
+         ],
+         "usageMetadata": {
+          "promptTokenCount": 0,
+          "candidatesTokenCount": 0,
+          "totalTokenCount": 0
+         },
+         "modelVersion": "ossify-model",
+         "responseId": "ossify3bbffd353bbffd353bbffd353bbffd35"
         }
        },
        "text/event-stream": {
         "schema": {
          "type": "string"
-        }
+        },
+        "example": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"refund\"}], \"role\": \"model\"}, \"finishReason\": \"STOP\", \"index\": 0}], \"usageMetadata\": {\"promptTokenCount\": 0, \"candidatesTokenCount\": 0, \"totalTokenCount\": 0}, \"modelVersion\": \"ossify-model\", \"responseId\": \"ossify3bbffd353bbffd353bbffd353bbffd35\"}"
        }
       }
      },
@@ -405,16 +542,14 @@
      "content": {
       "application/json": {
        "schema": {
-        "type": "object",
-        "description": "The same body as Chat Completions. Start Ossify with --upstream.",
-        "additionalProperties": true
+        "$ref": "#/components/schemas/chat_request"
        }
       }
      }
     },
     "responses": {
      "200": {
-      "description": "A reply in the provider's own shape. With stream it is text/event-stream.",
+      "description": "Ossify's own answer, described here, or your provider's reply, passed on unchanged. X-Ossify-Tier says which.",
       "headers": {
        "X-Ossify-Tier": {
         "description": "Who answered",
@@ -432,14 +567,45 @@
       "content": {
        "application/json": {
         "schema": {
-         "type": "object",
-         "additionalProperties": true
+         "anyOf": [
+          {
+           "$ref": "#/components/schemas/chat_reply"
+          },
+          {
+           "type": "object",
+           "description": "Your provider's own reply"
+          }
+         ]
+        },
+        "example": {
+         "id": "chatcmpl-ossify-3bbffd353bbffd353bbffd353bbffd35",
+         "object": "chat.completion",
+         "created": 1798140314,
+         "model": "ossify-model",
+         "choices": [
+          {
+           "index": 0,
+           "finish_reason": "stop",
+           "logprobs": null,
+           "message": {
+            "role": "assistant",
+            "content": "refund",
+            "refusal": null
+           }
+          }
+         ],
+         "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+         }
         }
        },
        "text/event-stream": {
         "schema": {
          "type": "string"
-        }
+        },
+        "example": "data: {\"id\": \"chatcmpl-ossify-3bbffd353bbffd353bbffd353bbffd35\", \"created\": 1798140314, \"model\": \"ossify-model\", \"object\": \"chat.completion.chunk\", \"choices\": [{\"index\": 0, \"delta\": {\"role\": \"assistant\", \"content\": \"refund\"}, \"logprobs\": null, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-ossify-3bbffd353bbffd353bbffd353bbffd35\", \"created\": 1798140314, \"model\": \"ossify-model\", \"object\": \"chat.completion.chunk\", \"choices\": [{\"index\": 0, \"delta\": {}, \"logprobs\": null, \"finish_reason\": \"stop\"}]}\n\ndata: [DONE]"
        }
       }
      },
@@ -635,79 +801,45 @@
   "schemas": {
    "Error": {
     "type": "object",
-    "required": [
-     "error"
-    ],
     "properties": {
      "error": {
       "type": "object",
+      "properties": {
+       "message": {
+        "type": "string",
+        "description": "What happened, in words. The wording can change, so do not match on it."
+       },
+       "type": {
+        "type": "string",
+        "description": "A fixed name you can match on.",
+        "enum": [
+         "ossify_key",
+         "upstream_unreachable"
+        ]
+       },
+       "code": {
+        "type": "integer",
+        "description": "The same number as the HTTP status."
+       }
+      },
+      "additionalProperties": false,
       "required": [
        "message"
       ],
-      "properties": {
-       "message": {
-        "type": "string"
-       },
-       "type": {
-        "type": "string"
-       },
-       "code": {
-        "type": "integer"
-       }
-      }
+      "description": "What went wrong."
      }
-    }
-   },
-   "Task": {
-    "type": "object",
-    "properties": {
-     "task": {
-      "type": "string"
-     },
-     "status": {
-      "type": "string",
-      "enum": [
-       "on",
-       "trial",
-       "off",
-       "none",
-       "switched off"
-      ]
-     },
-     "local": {
-      "type": "integer"
-     },
-     "big_ai": {
-      "type": "integer"
-     },
-     "checked": {
-      "type": "integer"
-     },
-     "agreed": {
-      "type": "integer"
-     },
-     "would_answer": {
-      "type": "integer"
-     },
-     "would_agree": {
-      "type": "integer"
-     },
-     "cost_per_call": {
-      "type": "number"
-     },
-     "saved": {
-      "type": "number"
-     },
-     "would_save": {
-      "type": "number"
-     }
-    }
+    },
+    "additionalProperties": false,
+    "required": [
+     "error"
+    ]
    },
    "Numbers": {
     "type": "object",
     "properties": {
      "mode": {
       "type": "string",
+      "description": "on: answering. shadow: only watching. collecting: no trained model yet, so it saves calls to learn from.",
       "enum": [
        "on",
        "shadow",
@@ -715,53 +847,133 @@
       ]
      },
      "tasks": {
-      "type": "integer"
+      "type": "integer",
+      "description": "How many prompts it was trained on."
      },
      "switched_off": {
-      "type": "integer"
+      "type": "integer",
+      "description": "How many tasks stopped matching and went back to your AI."
      },
      "code": {
-      "type": "integer"
+      "type": "integer",
+      "description": "Calls answered by rules or fixes."
      },
      "model": {
-      "type": "integer"
+      "type": "integer",
+      "description": "Calls answered by the small model."
      },
      "cache": {
-      "type": "integer"
+      "type": "integer",
+      "description": "Calls answered from memory."
      },
      "llm": {
-      "type": "integer"
+      "type": "integer",
+      "description": "Calls your AI answered, including double-checks. Calls that failed are in errors."
      },
      "errors": {
-      "type": "integer"
+      "type": "integer",
+      "description": "Calls your provider refused, or that could not reach it. Counts from the last start."
+     },
+     "saved_dollars": {
+      "type": "number",
+      "description": "Total dollars saved so far."
      },
      "cost_per_call": {
-      "type": "number"
+      "type": "number",
+      "description": "The average price of one call, in dollars."
      },
      "cost_source": {
       "type": "string",
+      "description": "measured: from real token counts, if you gave --price-in and --price-out. estimate: from --cost.",
       "enum": [
        "measured",
        "estimate"
       ]
      },
-     "saved_dollars": {
-      "type": "number"
-     },
      "learning": {
-      "type": "boolean"
+      "type": "boolean",
+      "description": "true while it is retraining."
      },
      "learned_at": {
       "type": [
        "number",
        "null"
-      ]
+      ],
+      "description": "When the last retraining finished, in seconds since 1970. null if it has not retrained since it started."
      },
      "by_task": {
       "type": "array",
       "items": {
-       "$ref": "#/components/schemas/Task"
-      }
+       "type": "object",
+       "properties": {
+        "task": {
+         "type": "string",
+         "description": "The first 80 characters of the prompt."
+        },
+        "status": {
+         "type": "string",
+         "description": "What Ossify is doing with it. What each one means.",
+         "enum": [
+          "on",
+          "trial",
+          "off",
+          "switched off",
+          "none"
+         ]
+        },
+        "local": {
+         "type": "integer",
+         "description": "Calls answered here."
+        },
+        "big_ai": {
+         "type": "integer",
+         "description": "Calls your AI answered."
+        },
+        "checked": {
+         "type": "integer",
+         "description": "Double-checks: calls where both answered."
+        },
+        "agreed": {
+         "type": "integer",
+         "description": "Double-checks where the answers matched."
+        },
+        "would_answer": {
+         "type": "integer",
+         "description": "Shadow mode: calls it could have answered."
+        },
+        "would_agree": {
+         "type": "integer",
+         "description": "Shadow mode: how many of those matched your AI."
+        },
+        "cost_per_call": {
+         "type": "number",
+         "description": "The price of one call for this task, in dollars."
+        },
+        "saved": {
+         "type": "number",
+         "description": "Dollars saved so far."
+        },
+        "would_save": {
+         "type": "number",
+         "description": "Shadow mode: dollars it would have saved."
+        }
+       },
+       "additionalProperties": false,
+       "required": [
+        "task",
+        "status",
+        "local",
+        "big_ai",
+        "checked",
+        "agreed",
+        "would_answer",
+        "would_agree",
+        "cost_per_call",
+        "saved",
+        "would_save"
+       ]
+      },
+      "description": "One item for each prompt, busiest first. At most 50."
      },
      "days": {
       "type": "object",
@@ -769,16 +981,26 @@
        "type": "object",
        "properties": {
         "local": {
-         "type": "integer"
+         "type": "integer",
+         "description": "Calls answered here that day."
         },
         "llm": {
-         "type": "integer"
+         "type": "integer",
+         "description": "Calls your AI answered that day."
         },
         "saved": {
-         "type": "number"
+         "type": "number",
+         "description": "Dollars saved that day."
         }
-       }
-      }
+       },
+       "additionalProperties": false,
+       "required": [
+        "local",
+        "llm",
+        "saved"
+       ]
+      },
+      "description": "The last 30 days. Each key is a date such as 2026-12-24, in the server's own time zone."
      },
      "events": {
       "type": "array",
@@ -786,41 +1008,1107 @@
        "type": "object",
        "properties": {
         "at": {
-         "type": "number"
+         "type": "number",
+         "description": "When, in seconds since 1970."
         },
         "task": {
-         "type": "string"
+         "type": "string",
+         "description": "The first 60 characters of the prompt."
         },
         "tier": {
-         "type": "string"
+         "type": "string",
+         "description": "Who answered.",
+         "enum": [
+          "code",
+          "model",
+          "cache",
+          "llm"
+         ]
         },
         "label": {
          "type": [
           "string",
           "null"
-         ]
+         ],
+         "description": "The answer it gave. null if your AI or the memory answered."
         },
         "ms": {
-         "type": "integer"
+         "type": "integer",
+         "description": "How long it took, in milliseconds."
         }
-       }
-      }
+       },
+       "additionalProperties": false,
+       "required": [
+        "at",
+        "task",
+        "tier",
+        "label",
+        "ms"
+       ]
+      },
+      "description": "The last 40 calls, newest first."
      },
      "shadow": {
       "type": "object",
       "properties": {
        "would_answer": {
-        "type": "integer"
+        "type": "integer",
+        "description": "Calls it could have answered."
        },
        "agreed": {
-        "type": "integer"
+        "type": "integer",
+        "description": "How many of those matched your AI."
        },
        "would_save_dollars": {
-        "type": "number"
+        "type": "number",
+        "description": "Dollars it would have saved."
        }
-      }
+      },
+      "additionalProperties": false,
+      "required": [
+       "would_answer",
+       "agreed",
+       "would_save_dollars"
+      ],
+      "description": "The totals for shadow mode."
      }
-    }
+    },
+    "additionalProperties": false,
+    "required": [
+     "mode",
+     "tasks",
+     "switched_off",
+     "code",
+     "model",
+     "cache",
+     "llm",
+     "errors",
+     "saved_dollars",
+     "cost_per_call",
+     "cost_source",
+     "learning",
+     "learned_at",
+     "by_task",
+     "days",
+     "events"
+    ]
+   },
+   "chat_request": {
+    "type": "object",
+    "properties": {
+     "messages": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "role": {
+         "type": "string",
+         "description": "system or developer holds your instructions. Several are joined in order. The rest must go user, assistant, user and end with user, which is the message to label.",
+         "enum": [
+          "system",
+          "developer",
+          "user",
+          "assistant"
+         ]
+        },
+        "content": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "array",
+           "items": {
+            "type": "object"
+           }
+          }
+         ],
+         "description": "The text. Or a list of text parts, each {\"type\": \"text\", \"text\": \"...\"}. Any other kind of part sends the call to your provider."
+        }
+       },
+       "additionalProperties": true,
+       "required": [
+        "role",
+        "content"
+       ]
+      },
+      "description": "Your instructions, then the message to label. Fewer than 60 messages, not counting instructions."
+     },
+     "model": {
+      "type": "string",
+      "description": "Your usual model name. Ossify does not read it to decide. It is used when the call goes on to your provider."
+     },
+     "stream": {
+      "type": "boolean",
+      "description": "Send the reply as events instead of one JSON object.",
+      "default": false
+     },
+     "stream_options": {
+      "type": "object",
+      "properties": {
+       "include_usage": {
+        "type": "boolean",
+        "description": "Add one more chunk at the end, with an empty choices and the usage.",
+        "default": false
+       }
+      },
+      "additionalProperties": true,
+      "description": "Settings for streaming."
+     },
+     "response_format": {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "description": "The kind of answer you want.",
+        "enum": [
+         "text",
+         "json_object",
+         "json_schema"
+        ],
+        "default": "text"
+       },
+       "json_schema": {
+        "type": "object",
+        "description": "The shape of the JSON, as OpenAI defines it."
+       }
+      },
+      "additionalProperties": true,
+      "description": "Ask for JSON. The shape is part of the task, so changing it starts a new one."
+     },
+     "tools": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      },
+      "description": "Your tools. Part of the task. Answered here only if tool_choice forces one."
+     },
+     "tool_choice": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "object"
+       }
+      ],
+      "description": "Which tool to use. {\"type\": \"function\", \"function\": {\"name\": \"...\"}} forces that one. \"required\" forces one too, if tools has exactly one. Anything else goes to your provider."
+     },
+     "n": {
+      "type": "integer",
+      "description": "How many replies you want. Above 1 goes to your provider.",
+      "default": 1
+     }
+    },
+    "additionalProperties": true,
+    "required": [
+     "messages"
+    ]
+   },
+   "responses_request": {
+    "type": "object",
+    "properties": {
+     "input": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "object"
+        }
+       }
+      ],
+      "description": "The message to label. Or a list of messages with the same role and content rules as Chat completions."
+     },
+     "instructions": {
+      "type": "string",
+      "description": "Your instructions. A system or developer message in input does the same job, and both are joined."
+     },
+     "model": {
+      "type": "string",
+      "description": "Your usual model name. Ossify does not read it to decide. It is used when the call goes on to your provider."
+     },
+     "stream": {
+      "type": "boolean",
+      "description": "Send the reply as events instead of one JSON object.",
+      "default": false
+     },
+     "text": {
+      "type": "object",
+      "properties": {
+       "format": {
+        "type": "object",
+        "properties": {
+         "type": {
+          "type": "string",
+          "description": "The kind of answer you want.",
+          "enum": [
+           "text",
+           "json_object",
+           "json_schema"
+          ],
+          "default": "text"
+         },
+         "name": {
+          "type": "string",
+          "description": "A name for the shape."
+         },
+         "schema": {
+          "type": "object",
+          "description": "The shape of the JSON. Part of the task, so changing it starts a new one."
+         }
+        },
+        "additionalProperties": true,
+        "description": "Ask for JSON."
+       }
+      },
+      "additionalProperties": true,
+      "description": "Settings for the text of the reply."
+     },
+     "tools": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      },
+      "description": "Your tools. Part of the task. Answered here only if tool_choice forces one."
+     },
+     "tool_choice": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "object"
+       }
+      ],
+      "description": "Which tool to use. {\"type\": \"function\", \"name\": \"...\"} forces that one. \"required\" forces one too, if tools has exactly one."
+     }
+    },
+    "additionalProperties": true,
+    "required": [
+     "input"
+    ]
+   },
+   "messages_request": {
+    "type": "object",
+    "properties": {
+     "messages": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "role": {
+         "type": "string",
+         "description": "Must go user, assistant, user and end with user, which is the message to label.",
+         "enum": [
+          "user",
+          "assistant"
+         ]
+        },
+        "content": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "array",
+           "items": {
+            "type": "object"
+           }
+          }
+         ],
+         "description": "The text. Or a list of text parts, each {\"type\": \"text\", \"text\": \"...\"}. Images and documents send the call to Claude."
+        }
+       },
+       "additionalProperties": true,
+       "required": [
+        "role",
+        "content"
+       ]
+      },
+      "description": "The message to label. Fewer than 60 messages."
+     },
+     "system": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "object"
+        }
+       }
+      ],
+      "description": "Your instructions, as text or as a list of text parts."
+     },
+     "model": {
+      "type": "string",
+      "description": "Your usual model name. Ossify does not read it to decide. It is used when the call goes on to your provider."
+     },
+     "max_tokens": {
+      "type": "integer",
+      "description": "Used only when the call goes to Claude."
+     },
+     "stream": {
+      "type": "boolean",
+      "description": "Send the reply as events instead of one JSON object.",
+      "default": false
+     },
+     "output_config": {
+      "type": "object",
+      "properties": {
+       "format": {
+        "type": "object",
+        "description": "Ask for JSON. Part of the task, so changing it starts a new one."
+       }
+      },
+      "additionalProperties": true,
+      "description": "Settings for the reply."
+     },
+     "tools": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      },
+      "description": "Your tools. Part of the task. Answered here only if tool_choice forces one."
+     },
+     "tool_choice": {
+      "type": "object",
+      "description": "Which tool to use. {\"type\": \"tool\", \"name\": \"...\"} forces that one. {\"type\": \"any\"} forces one too, if tools has exactly one."
+     }
+    },
+    "additionalProperties": true,
+    "required": [
+     "messages"
+    ]
+   },
+   "gemini_request": {
+    "type": "object",
+    "properties": {
+     "contents": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "role": {
+         "type": "string",
+         "description": "Must go user, model, user and end with user, which is the message to label.",
+         "enum": [
+          "user",
+          "model"
+         ],
+         "default": "user"
+        },
+        "parts": {
+         "type": "array",
+         "items": {
+          "type": "object"
+         },
+         "description": "Text parts, each {\"text\": \"...\"}. Any other field in a part sends the call to Gemini."
+        }
+       },
+       "additionalProperties": true,
+       "required": [
+        "parts"
+       ]
+      },
+      "description": "The message to label. Fewer than 60 turns."
+     },
+     "systemInstruction": {
+      "type": "object",
+      "properties": {
+       "parts": {
+        "type": "array",
+        "items": {
+         "type": "object"
+        },
+        "description": "Text parts, each {\"text\": \"...\"}."
+       }
+      },
+      "additionalProperties": true,
+      "required": [
+       "parts"
+      ],
+      "description": "Your instructions."
+     },
+     "generationConfig": {
+      "type": "object",
+      "properties": {
+       "responseMimeType": {
+        "type": "string",
+        "description": "application/json asks for JSON.",
+        "default": "text/plain"
+       },
+       "responseSchema": {
+        "type": "object",
+        "description": "The shape of the JSON. Part of the task, so changing it starts a new one. responseJsonSchema works the same way."
+       },
+       "candidateCount": {
+        "type": "integer",
+        "description": "Above 1 goes to Gemini.",
+        "default": 1
+       },
+       "responseModalities": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "Anything but text goes to Gemini."
+       }
+      },
+      "additionalProperties": true,
+      "description": "Settings for the reply. Ones not listed here are used only by Gemini."
+     },
+     "tools": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      },
+      "description": "A call with tools always goes to Gemini."
+     }
+    },
+    "additionalProperties": true,
+    "required": [
+     "contents"
+    ]
+   },
+   "chat_reply": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "A new id for each reply. Starts with chatcmpl-ossify-."
+     },
+     "object": {
+      "type": "string",
+      "description": "The kind of object.",
+      "enum": [
+       "chat.completion"
+      ]
+     },
+     "created": {
+      "type": "integer",
+      "description": "When it was answered, in seconds since 1970."
+     },
+     "model": {
+      "type": "string",
+      "description": "Who answered: ossify-code for a rule or a fix, ossify-model for the small model. Your own model's name is not repeated here.",
+      "enum": [
+       "ossify-code",
+       "ossify-model"
+      ]
+     },
+     "choices": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "index": {
+         "type": "integer",
+         "description": "Always 0."
+        },
+        "finish_reason": {
+         "type": "string",
+         "description": "tool_calls if you sent \"tool_choice\": \"required\", otherwise stop.",
+         "enum": [
+          "stop",
+          "tool_calls"
+         ]
+        },
+        "logprobs": {
+         "type": "null",
+         "description": "Always null."
+        },
+        "message": {
+         "type": "object",
+         "properties": {
+          "role": {
+           "type": "string",
+           "description": "Who is speaking.",
+           "enum": [
+            "assistant"
+           ]
+          },
+          "content": {
+           "type": [
+            "string",
+            "null"
+           ],
+           "description": "The label, exactly as it was in your examples. For a JSON answer, the JSON as text. null if a tool was forced."
+          },
+          "refusal": {
+           "type": "null",
+           "description": "Always null."
+          },
+          "tool_calls": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string",
+              "description": "A new id. Starts with call_."
+             },
+             "type": {
+              "type": "string",
+              "description": "The kind of call.",
+              "enum": [
+               "function"
+              ]
+             },
+             "function": {
+              "type": "object",
+              "properties": {
+               "name": {
+                "type": "string",
+                "description": "The tool you forced."
+               },
+               "arguments": {
+                "type": "string",
+                "description": "The learned arguments, as JSON text."
+               }
+              },
+              "additionalProperties": false,
+              "required": [
+               "name",
+               "arguments"
+              ],
+              "description": "What to call."
+             }
+            },
+            "additionalProperties": false,
+            "required": [
+             "id",
+             "type",
+             "function"
+            ]
+           },
+           "description": "Always exactly one."
+          }
+         },
+         "additionalProperties": false,
+         "required": [
+          "role",
+          "content",
+          "refusal"
+         ],
+         "description": "The answer."
+        }
+       },
+       "additionalProperties": false,
+       "required": [
+        "index",
+        "finish_reason",
+        "logprobs",
+        "message"
+       ]
+      },
+      "description": "Always exactly one."
+     },
+     "usage": {
+      "type": "object",
+      "properties": {
+       "prompt_tokens": {
+        "type": "integer",
+        "description": "Always 0: a local answer uses no paid tokens."
+       },
+       "completion_tokens": {
+        "type": "integer",
+        "description": "Always 0: a local answer uses no paid tokens."
+       },
+       "total_tokens": {
+        "type": "integer",
+        "description": "Always 0: a local answer uses no paid tokens."
+       }
+      },
+      "additionalProperties": false,
+      "required": [
+       "prompt_tokens",
+       "completion_tokens",
+       "total_tokens"
+      ],
+      "description": "Token counts."
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "object",
+     "created",
+     "model",
+     "choices",
+     "usage"
+    ]
+   },
+   "responses_reply": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "A new id for each reply. Starts with resp_ossify. It is not stored, so you cannot fetch it later or send it as previous_response_id."
+     },
+     "object": {
+      "type": "string",
+      "description": "The kind of object.",
+      "enum": [
+       "response"
+      ]
+     },
+     "created_at": {
+      "type": "integer",
+      "description": "When it was answered, in seconds since 1970."
+     },
+     "status": {
+      "type": "string",
+      "description": "Always finished.",
+      "enum": [
+       "completed"
+      ]
+     },
+     "model": {
+      "type": "string",
+      "description": "Who answered: ossify-code for a rule or a fix, ossify-model for the small model. Your own model's name is not repeated here.",
+      "enum": [
+       "ossify-code",
+       "ossify-model"
+      ]
+     },
+     "output": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "string",
+         "description": "Starts with msg_ossify or fc_ossify."
+        },
+        "type": {
+         "type": "string",
+         "description": "Which kind of item it is.",
+         "enum": [
+          "message",
+          "function_call"
+         ]
+        },
+        "status": {
+         "type": "string",
+         "description": "Always finished.",
+         "enum": [
+          "completed"
+         ]
+        },
+        "role": {
+         "type": "string",
+         "description": "Who is speaking.",
+         "enum": [
+          "assistant"
+         ]
+        },
+        "content": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "type": {
+            "type": "string",
+            "description": "The kind of part.",
+            "enum": [
+             "output_text"
+            ]
+           },
+           "text": {
+            "type": "string",
+            "description": "The label, exactly as it was in your examples. For a JSON answer, the JSON as text."
+           },
+           "annotations": {
+            "type": "array",
+            "items": {
+             "type": "object"
+            },
+            "description": "Always empty."
+           },
+           "logprobs": {
+            "type": "array",
+            "items": {
+             "type": "object"
+            },
+            "description": "Always empty."
+           }
+          },
+          "additionalProperties": false,
+          "required": [
+           "type",
+           "text",
+           "annotations",
+           "logprobs"
+          ]
+         },
+         "description": "Always exactly one part."
+        },
+        "call_id": {
+         "type": "string",
+         "description": "The id to send back with your tool's result. Starts with call_."
+        },
+        "name": {
+         "type": "string",
+         "description": "The tool you forced."
+        },
+        "arguments": {
+         "type": "string",
+         "description": "The learned arguments, as JSON text."
+        }
+       },
+       "additionalProperties": false,
+       "required": [
+        "id",
+        "type",
+        "status"
+       ]
+      },
+      "description": "Always exactly one item: a message, or a function call if a tool was forced."
+     },
+     "usage": {
+      "type": "object",
+      "properties": {
+       "input_tokens": {
+        "type": "integer",
+        "description": "Always 0: a local answer uses no paid tokens."
+       },
+       "input_tokens_details": {
+        "type": "object",
+        "properties": {
+         "cached_tokens": {
+          "type": "integer",
+          "description": "Always 0: a local answer uses no paid tokens."
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "cached_tokens"
+        ],
+        "description": "More about the input."
+       },
+       "output_tokens": {
+        "type": "integer",
+        "description": "Always 0: a local answer uses no paid tokens."
+       },
+       "output_tokens_details": {
+        "type": "object",
+        "properties": {
+         "reasoning_tokens": {
+          "type": "integer",
+          "description": "Always 0: a local answer uses no paid tokens."
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "reasoning_tokens"
+        ],
+        "description": "More about the output."
+       },
+       "total_tokens": {
+        "type": "integer",
+        "description": "Always 0: a local answer uses no paid tokens."
+       }
+      },
+      "additionalProperties": false,
+      "required": [
+       "input_tokens",
+       "input_tokens_details",
+       "output_tokens",
+       "output_tokens_details",
+       "total_tokens"
+      ],
+      "description": "Token counts."
+     },
+     "tool_choice": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "object"
+       }
+      ],
+      "description": "What you sent, or auto."
+     },
+     "tools": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      },
+      "description": "What you sent, or an empty list."
+     },
+     "parallel_tool_calls": {
+      "type": "boolean",
+      "description": "Always true. Kept so libraries can read the reply."
+     },
+     "metadata": {
+      "type": "object",
+      "description": "Always empty."
+     },
+     "error": {
+      "type": "null",
+      "description": "Always null."
+     },
+     "incomplete_details": {
+      "type": "null",
+      "description": "Always null."
+     },
+     "instructions": {
+      "type": "null",
+      "description": "Always null. Your instructions are not repeated."
+     },
+     "temperature": {
+      "type": "null",
+      "description": "Always null."
+     },
+     "top_p": {
+      "type": "null",
+      "description": "Always null."
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "object",
+     "created_at",
+     "status",
+     "model",
+     "output",
+     "usage",
+     "tool_choice",
+     "tools",
+     "parallel_tool_calls",
+     "metadata",
+     "error",
+     "incomplete_details",
+     "instructions",
+     "temperature",
+     "top_p"
+    ]
+   },
+   "messages_reply": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "A new id for each reply. Starts with msg_ossify."
+     },
+     "type": {
+      "type": "string",
+      "description": "The kind of object.",
+      "enum": [
+       "message"
+      ]
+     },
+     "role": {
+      "type": "string",
+      "description": "Who is speaking.",
+      "enum": [
+       "assistant"
+      ]
+     },
+     "model": {
+      "type": "string",
+      "description": "Who answered: ossify-code for a rule or a fix, ossify-model for the small model. Your own model's name is not repeated here.",
+      "enum": [
+       "ossify-code",
+       "ossify-model"
+      ]
+     },
+     "content": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "type": {
+         "type": "string",
+         "description": "tool_use if a tool was forced, otherwise text.",
+         "enum": [
+          "text",
+          "tool_use"
+         ]
+        },
+        "text": {
+         "type": "string",
+         "description": "The label, exactly as it was in your examples. For a JSON answer, the JSON as text."
+        },
+        "id": {
+         "type": "string",
+         "description": "Starts with toolu_ossify."
+        },
+        "name": {
+         "type": "string",
+         "description": "The tool you forced."
+        },
+        "input": {
+         "type": "object",
+         "description": "The learned arguments, as an object."
+        }
+       },
+       "additionalProperties": false,
+       "required": [
+        "type"
+       ]
+      },
+      "description": "Always exactly one block."
+     },
+     "stop_reason": {
+      "type": "string",
+      "description": "tool_use if a tool was forced, otherwise end_turn.",
+      "enum": [
+       "end_turn",
+       "tool_use"
+      ]
+     },
+     "stop_sequence": {
+      "type": "null",
+      "description": "Always null."
+     },
+     "usage": {
+      "type": "object",
+      "properties": {
+       "input_tokens": {
+        "type": "integer",
+        "description": "Always 0: a local answer uses no paid tokens."
+       },
+       "output_tokens": {
+        "type": "integer",
+        "description": "Always 0: a local answer uses no paid tokens."
+       }
+      },
+      "additionalProperties": false,
+      "required": [
+       "input_tokens",
+       "output_tokens"
+      ],
+      "description": "Token counts."
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "type",
+     "role",
+     "model",
+     "content",
+     "stop_reason",
+     "stop_sequence",
+     "usage"
+    ]
+   },
+   "gemini_reply": {
+    "type": "object",
+    "properties": {
+     "candidates": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "content": {
+         "type": "object",
+         "properties": {
+          "parts": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "text": {
+              "type": "string",
+              "description": "The label, exactly as it was in your examples. For a JSON answer, the JSON as text."
+             }
+            },
+            "additionalProperties": false,
+            "required": [
+             "text"
+            ]
+           },
+           "description": "Always exactly one."
+          },
+          "role": {
+           "type": "string",
+           "description": "Who is speaking.",
+           "enum": [
+            "model"
+           ]
+          }
+         },
+         "additionalProperties": false,
+         "required": [
+          "parts",
+          "role"
+         ],
+         "description": "The answer."
+        },
+        "finishReason": {
+         "type": "string",
+         "description": "Always finished normally.",
+         "enum": [
+          "STOP"
+         ]
+        },
+        "index": {
+         "type": "integer",
+         "description": "Always 0."
+        }
+       },
+       "additionalProperties": false,
+       "required": [
+        "content",
+        "finishReason",
+        "index"
+       ]
+      },
+      "description": "Always exactly one."
+     },
+     "usageMetadata": {
+      "type": "object",
+      "properties": {
+       "promptTokenCount": {
+        "type": "integer",
+        "description": "Always 0: a local answer uses no paid tokens."
+       },
+       "candidatesTokenCount": {
+        "type": "integer",
+        "description": "Always 0: a local answer uses no paid tokens."
+       },
+       "totalTokenCount": {
+        "type": "integer",
+        "description": "Always 0: a local answer uses no paid tokens."
+       }
+      },
+      "additionalProperties": false,
+      "required": [
+       "promptTokenCount",
+       "candidatesTokenCount",
+       "totalTokenCount"
+      ],
+      "description": "Token counts."
+     },
+     "modelVersion": {
+      "type": "string",
+      "description": "Who answered: ossify-code for a rule or a fix, ossify-model for the small model. Your own model's name is not repeated here.",
+      "enum": [
+       "ossify-code",
+       "ossify-model"
+      ]
+     },
+     "responseId": {
+      "type": "string",
+      "description": "A new id for each reply. Starts with ossify."
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "candidates",
+     "usageMetadata",
+     "modelVersion",
+     "responseId"
+    ]
    }
   }
  }

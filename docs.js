@@ -23,10 +23,12 @@ q.addEventListener("keydown",function(e){if(e.key==="Enter"){var a=links.filter(
 addEventListener("keydown",function(e){if(e.key==="/"&&!e.ctrlKey&&!e.metaKey&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&q.offsetParent){e.preventDefault();q.focus()}})}
 all("section[id] h2",main).forEach(function(h){var a=document.createElement("a");a.className="ha";a.href="#"+h.closest("section").id;a.setAttribute("aria-label","Link to this section");a.textContent="#";h.appendChild(a)});
 function pick(box,l){var on=box.querySelector('.th button[data-l="'+l+'"]');if(!on)return;all(".th button",box).forEach(function(b){b.classList.toggle("on",b===on);b.setAttribute("aria-pressed",b===on)});all("pre",box).forEach(function(p){p.hidden=p.dataset.l!==l})}
-var boxes=all(".tabs");
+all(".tabs.own").forEach(function(box){all(".th button",box).forEach(function(b){b.setAttribute("aria-pressed",b.classList.contains("on"));b.onclick=function(){pick(box,b.dataset.l)}})});
+var boxes=all(".tabs:not(.own)");
 boxes.forEach(function(box){all(".th button",box).forEach(function(b){b.setAttribute("aria-pressed",b.classList.contains("on"));b.onclick=function(){var y=box.getBoundingClientRect().top;boxes.forEach(function(x){pick(x,b.dataset.l)});scrollBy(0,box.getBoundingClientRect().top-y);try{localStorage.lang=b.dataset.l}catch(e){}}})});
 var kept;try{kept=localStorage.lang}catch(e){}if(kept)boxes.forEach(function(x){pick(x,kept)});
 if(!kept&&/Win/.test(navigator.platform||""))boxes.forEach(function(x){pick(x,"powershell")});
 all(".code,.tabs").forEach(function(c){var b=document.createElement("button");b.type="button";b.className="copy";b.textContent="Copy";b.onclick=function(){var t=c.querySelector("pre:not([hidden]) code").textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent="Copied"},function(){b.textContent="Press Ctrl+C"});setTimeout(function(){b.textContent="Copy"},1600)};c.appendChild(b)});
+all(".kids").length&&all("section[id]",main).forEach(function(sec){var kids=all(".kids",sec);if(!kids.length)return;var h=sec.querySelector("h4");if(!h)return;var b=document.createElement("button");b.type="button";b.className="openall";b.textContent="Open all fields";b.onclick=function(){var open=!kids.every(function(k){return k.open});kids.forEach(function(k){k.open=open});b.textContent=open?"Close all fields":"Open all fields"};h.parentNode.insertBefore(b,h)});
 if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView({behavior:"instant"})}
 })();
