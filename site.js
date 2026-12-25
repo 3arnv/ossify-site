@@ -69,6 +69,6 @@ var dl=$("dl");if(dl){var ua=navigator.userAgent,os=/Android|iPhone|iPad|CrOS/.t
 
 function calc(){var p=$("m").value.split(","),q=Math.max(0,+$("q").value||0),w=Math.max(0,+$("w").value||0),h=Math.min(100,Math.max(0,+$("h").value||0))/100;
 var c=(w*4/3*p[0]+5*p[1])/1e6,s=q*c*h*.95;
-$("sv").textContent="$"+Math.round(s).toLocaleString();$("sv2").textContent="$"+Math.round(s*12).toLocaleString()+" a year \u00b7 spend today about $"+Math.round(q*c).toLocaleString()+" a month"}
+$("sv").textContent=Math.round(h*95)+"%";$("sv2").textContent="From about $"+Math.round(q*c).toLocaleString()+" a month down to about $"+Math.round(q*c-s).toLocaleString()}
 if($("q")){["m","q","w","h"].forEach(function(i){$(i).addEventListener("input",calc)});calc()}
 })();
