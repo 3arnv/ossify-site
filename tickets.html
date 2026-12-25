@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sort support tickets with less AI | Ossify</title>
+<meta name="description" content="Sort and route support tickets without paying a big AI for every one.">
+<meta name="theme-color" content="#070b11">
+<link rel="canonical" href="https://tryossify.com/tickets.html">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ossify">
+<meta property="og:title" content="Sort support tickets with less AI | Ossify">
+<meta property="og:description" content="Sort and route support tickets without paying a big AI for every one.">
+<meta property="og:url" content="https://tryossify.com/tickets.html">
+<meta property="og:image" content="https://tryossify.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sort support tickets with less AI | Ossify">
+<meta name="twitter:description" content="Sort and route support tickets without paying a big AI for every one.">
+<meta name="twitter:image" content="https://tryossify.com/og.png">
+<link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=40">
+<link rel="stylesheet" href="docs.css?v=40">
+</head>
+<body class="dp">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+<a class="logo" href="index.html" aria-label="Ossify home"><svg class="mark" viewBox="-40 -46 80 92" aria-hidden="true"><g stroke="#0a0f17" stroke-width="1" stroke-linejoin="round"><polygon points="-38.1,0 -19.1,11 -19.1,33 -38.1,22" fill="#6f5fd6"/><polygon points="38.1,0 19.1,11 19.1,33 38.1,22" fill="#a08cff"/><polygon points="0,-44 19.1,-33 0,-22 -19.1,-33" fill="#fab387"/><polygon points="-19.1,11 0,22 0,44 -19.1,33" fill="#6f5fd6"/><polygon points="19.1,11 0,22 0,44 19.1,33" fill="#a08cff"/><polygon points="0,0 19.1,11 0,22 -19.1,11" fill="#fab387"/><polygon points="-38.1,-22 -19.1,-11 -19.1,11 -38.1,0" fill="#6f5fd6"/><polygon points="0,-22 -19.1,-11 -19.1,11 0,0" fill="#a08cff"/><polygon points="-19.1,-33 0,-22 -19.1,-11 -38.1,-22" fill="#fab387"/><polygon points="0,-22 19.1,-11 19.1,11 0,0" fill="#6f5fd6"/><polygon points="38.1,-22 19.1,-11 19.1,11 38.1,0" fill="#a08cff"/><polygon points="19.1,-33 38.1,-22 19.1,-11 0,-22" fill="#fab387"/></g></svg><span>Ossify</span></a>
+<nav class="r"><a class="pill" href="docs.html">Docs</a><a class="pill" href="api.html">API</a><a class="pill hide-s" href="results.html">Results</a><a class="pill hide-s" href="index.html#faq">FAQ</a><a class="pill pe" href="docs.html#install">Download</a></nav>
+</header>
+<main class="dmain wide" id="main" style="margin:0 auto;padding:128px 24px 40px">
+<p class="crumb">Support tickets</p>
+<h1>Sort support tickets without paying for each one.</h1>
+<p class="lede">Most tickets are about the same few things. Ossify learns them from your past tickets and answers those itself. Your AI only gets the odd ones.</p>
+<p class="acts2"><a class="pill pe" href="docs.html#install">Download free</a><a class="pill" href="docs.html#quickstart">Quick start</a></p>
+<section id="example"><h2>Who answers what</h2>
+<p>We trained Ossify on 600 made-up tickets, then gave it these six. This is what it really did.</p><table class="t who"><thead><tr><th>Message</th><th>Answer</th><th>Who answered</th></tr></thead><tbody><tr><td>&ldquo;app crashes since monday please help&rdquo;</td><td><b>bug</b></td><td><span class="by m">Ossify, small model</span></td></tr><tr><td>&ldquo;hi i was charged twice&rdquo;</td><td><b>billing</b></td><td><span class="by m">Ossify, small model</span></td></tr><tr><td>&ldquo;refund the last order thanks&rdquo;</td><td><b>refund</b></td><td><span class="by m">Ossify, small model</span></td></tr><tr><td>&ldquo;locked out of my account and my boss is asking&rdquo;</td><td><b>account</b></td><td><span class="by m">Ossify, small model</span></td></tr><tr><td>&ldquo;do you have an office in Berlin?&rdquo;</td><td>Your AI decides</td><td><span class="by l">Your big AI</span></td></tr><tr><td>&ldquo;my cat sat on the keyboard and now everything is upside down&rdquo;</td><td>Your AI decides</td><td><span class="by l">Your big AI</span></td></tr></tbody></table></section>
+<section id="tested"><h2>What we measured</h2><p>On 3,080 public bank-support messages in 77 categories, the full version answered <b>93%</b> without a big AI, and <b>97%</b> of those matched the given label.</p><p><a href="results.html">See every test</a></p></section>
+<section id="fits"><h2>Good for</h2><ul class="plain"><li>Picking a team or a queue</li><li>Tagging tickets by topic</li><li>Setting how urgent a ticket is, if your AI already picks from a fixed list</li></ul>
+<h3>What stays on your big AI</h3><ul class="plain"><li>Writing the reply to the customer</li><li>Tickets it is not sure about</li><li>Any topic it has not seen before</li></ul></section>
+<section id="setup"><h2>Set it up</h2><ol class="steps"><li><h3>Scan your past messages</h3><p>Use a file with two columns: the message, and the answer your AI gave. You need at least 100 rows. More is better.</p><div class="code" data-lang="Terminal"><pre tabindex="0"><code>ossify scan tickets.csv</code></pre></div></li><li><h3>Watch first</h3><p>In shadow mode your AI still answers everything. You see how often Ossify would have matched it.</p><div class="code" data-lang="Terminal"><pre tabindex="0"><code>ossify serve --shadow</code></pre></div></li><li><h3>Go live</h3><p>Point your app at Ossify, or put <a href='docs.html#noserver'>one code file</a> in it. Your prompt stays the same. For example:</p><div class="code" data-lang="Your prompt"><pre tabindex="0"><code>Label the support ticket as billing, bug, refund or account. Reply with the label only.</code></pre></div></li></ol></section>
+<section id="weak"><h2>Before you rely on it</h2><ul class="plain"><li>All of this is public test data. We have no customers yet, so scan your own messages before you trust a number.</li><li>It copies mistakes in the answers it learns from.</li><li>When you add a new category, it needs examples of it first. Until then those tickets should go to your AI, but some can slip into an old category.</li></ul></section>
+<p class="more2">More uses: <a href="email.html">Email sorting</a> &nbsp;&middot;&nbsp; <a href="requests.html">Chatbot requests</a></p>
+</main>
+
+<footer><div class="wrap"><span>&copy; 2026 Ossify</span><span><a href="docs.html">Docs</a> &nbsp;&middot;&nbsp; <a href="api.html">API</a> &nbsp;&middot;&nbsp; <a href="changelog.html">Changelog</a> &nbsp;&middot;&nbsp; <a href="license.html">License</a> &nbsp;&middot;&nbsp; <a href="privacy.html">Privacy</a></span></div></footer>
+<script src="track.js?v=40" defer></script>
+<script data-goatcounter="https://tryossify.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -23,8 +23,13 @@
 <meta name="twitter:description" content="Ossify moves repetitive AI calls onto code rules and a small local model, and keeps the big AI for what is left. Free to use.">
 <meta name="twitter:image" content="https://tryossify.com/og.png">
 <link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
+<<<<<<< HEAD
 <link rel="stylesheet" href="style.css?v=39">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Ossify", "url": "https://tryossify.com/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows, macOS, Linux", "softwareVersion": "0.7.0", "downloadUrl": "https://tryossify.com/docs.html#install", "description": "Answers repeat AI calls that sort text into categories with code rules and a small local model.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Free right now, all of it. Later we plan to charge a share of what Ossify saves you, agreed with you first. If it saves nothing, you pay nothing."}}, {"@type": "Question", "name": "Do I need a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. The scan runs on your laptop. After it, you can take one code file and put it inside your app. The full version does need somewhere to run, and it handles more calls."}}, {"@type": "Question", "name": "Can it write replies?", "acceptedAnswer": {"@type": "Answer", "text": "No. It only picks an answer from a fixed set, such as a label. Calls where the AI writes text stay on the big AI."}}, {"@type": "Question", "name": "Does my data leave my computer?", "acceptedAnswer": {"@type": "Answer", "text": "The scan runs entirely on your computer. In your app, the calls Ossify does not answer, and the 1 in 20 it double-checks, go to your AI provider as they do today. The full version saves those to a file on your machine, which contains customer text. Nothing is ever sent to us."}}, {"@type": "Question", "name": "What if it gets one wrong?", "acceptedAnswer": {"@type": "Answer", "text": "It only answers when it is sure. About 1 in 20 of its answers is checked against the big AI. A task that starts slipping goes back to the big AI by itself. Shadow mode lets you see all of this before anything is live."}}, {"@type": "Question", "name": "Can't I just build this myself?", "acceptedAnswer": {"@type": "Answer", "text": "You can build a basic version. The hard part is everything around it: tested accuracy on messy and off-topic messages, spot-checks, a switch-off when answers slip, shadow mode so you can try it safely, and a setup that needs no machine learning skill. We keep improving those, and a version you build will need you to maintain it."}}, {"@type": "Question", "name": "What are the limits?", "acceptedAnswer": {"@type": "Answer", "text": "It copies any mistakes in the answers it learns from, and a few off-topic messages can still slip through. We have no customer data yet, so every result here is from public test data."}}]}]}</script>
+=======
+<link rel="stylesheet" href="style.css?v=40">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Ossify", "url": "https://tryossify.com/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows, macOS, Linux", "softwareVersion": "0.7.0", "downloadUrl": "https://tryossify.com/docs.html#install", "description": "Answers repeat AI calls that sort text into categories with code rules and a small local model.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Free right now, all of it. Later we plan to charge a share of what Ossify saves you, agreed with you first. If it saves nothing, you pay nothing."}}, {"@type": "Question", "name": "Do I need a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. The scan runs on your laptop. After it, you can take one code file and put it inside your app. The full version does need somewhere to run, and it handles more calls."}}, {"@type": "Question", "name": "Can it write replies?", "acceptedAnswer": {"@type": "Answer", "text": "No. It only picks an answer from a fixed set, such as a label. Calls where the AI writes text stay on the big AI."}}, {"@type": "Question", "name": "Does my data leave my computer?", "acceptedAnswer": {"@type": "Answer", "text": "The scan runs entirely on your computer. In your app, the calls Ossify does not answer, and the 1 in 20 it double-checks, go to your AI provider as they do today. The full version saves those to a file on your machine, which contains customer text. Nothing is ever sent to us."}}, {"@type": "Question", "name": "What if it gets one wrong?", "acceptedAnswer": {"@type": "Answer", "text": "It only answers when it is sure. About 1 in 20 of its answers is checked against the big AI. A task that starts slipping goes back to the big AI by itself. Shadow mode lets you see all of this before anything is live."}}, {"@type": "Question", "name": "Can't I just build this myself?", "acceptedAnswer": {"@type": "Answer", "text": "You can build a basic version. The hard part is everything around it: tested accuracy on messy and off-topic messages, spot-checks, a switch-off when answers slip, shadow mode so you can try it safely, and a setup that needs no machine learning skill. We keep improving those, and a version you build will need you to maintain it."}}, {"@type": "Question", "name": "What are the limits?", "acceptedAnswer": {"@type": "Answer", "text": "It copies any mistakes in the answers it learns from, and a few off-topic messages can still slip through. We have no customer data yet, so every result here is from public test data."}}]}]}</script>
+>>>>>>> main
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -38,14 +43,14 @@
 <canvas class="fx" id="fx"></canvas><div class="hatchbg"></div>
 <div class="wrap">
 <h1><span class="t1">Turn your AI bill</span><span class="t2 grad">into code.</span></h1>
-<div class="below"><div><div class="note"><b>For apps that use AI to sort tickets, emails or messages.</b> Ossify answers the easy ones on your own computer, with no AI bill. Only the hard ones reach the big AI.</div><div class="get"><a class="dl" id="dl" href="docs.html#install"><b>Download free</b><small>Windows, Mac, Linux and Docker</small></a><a class="pill" href="#try">Try it live</a></div></div></div>
+<div class="below"><div><div class="note"><b>For apps that use AI to sort <a href="tickets.html">tickets</a>, <a href="email.html">emails</a> or <a href="requests.html">messages</a>.</b> Ossify answers the easy ones on your own computer, with no AI bill. Only the hard ones reach the big AI.</div><div class="get"><a class="dl" id="dl" href="docs.html#install"><b>Download free</b><small>Windows, Mac, Linux and Docker</small></a><a class="pill" href="#try">Try it live</a></div></div></div>
 </div>
 </section>
 
 <div class="wrap">
 <div class="frame rv"><canvas class="sky" data-seed="3"></canvas>
-<div class="in"><video class="shot" id="film" src="media/demo.mp4" poster="media/demo.jpg" width="1280" height="800" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" role="img" aria-label="Ossify at work: pick a file, scan it, read the result, and watch the live dashboard"></video></div></div>
-<p class="fine" style="text-align:center;margin:18px auto 0">The real app with made-up support tickets and a pretend AI. The training part is sped up.</p>
+<div class="in"><video class="shot" id="film" src="media/demo.mp4?v=2" poster="media/demo.jpg?v=2" width="1280" height="800" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" role="img" aria-label="Ossify at work: pick a file, scan it, read the result, and watch the live dashboard"></video></div></div>
+<p class="fine" style="text-align:center;margin:18px auto 0">The real app with a made-up month: 200,000 pretend calls and a pretend AI. Sped up.</p>
 </div>
 
 <section class="sec" id="try"><div class="wrap"><div class="band rv"><canvas class="sky" data-seed="17"></canvas><div class="in"><div class="pane">
@@ -150,15 +155,16 @@
 <details><summary>What are the limits?</summary><p>It copies any mistakes in the answers it learns from, and a few off-topic messages can still slip through. We have no customer data yet, so every result here is from public test data.</p></details>
 </div>
 <p class="gos"><a class="go" href="docs.html#qa">More questions <i>&rarr;</i></a></p>
+<div class="maker" id="maker"><span>Who made this</span><p>I&#39;m Arnav, the founder of Ossify. Apps keep paying a big AI to pick from the same few answers, over and over. I built Ossify so the easy ones cost nothing. It&#39;s new and it&#39;s free, so tell me where it breaks.</p></div>
 <div class="talk" id="contact"><b>Want help with a scan, or a pilot?</b><a href="mailto:hello@tryossify.com">hello@tryossify.com</a><a class="alt" href="mailto:arnavarvind4@gmail.com">arnavarvind4@gmail.com</a></div>
 </div></section>
 
 </main>
 <footer><div class="wrap"><span>&copy; 2026 Ossify</span><span><a href="docs.html">Docs</a> &nbsp;&middot;&nbsp; <a href="api.html">API</a> &nbsp;&middot;&nbsp; <a href="changelog.html">Changelog</a> &nbsp;&middot;&nbsp; <a href="license.html">License</a> &nbsp;&middot;&nbsp; <a href="privacy.html">Privacy</a></span></div></footer>
 
-<script src="site.js?v=39"></script>
-<script type="module" src="try.js?v=39"></script>
-<script src="track.js?v=39" defer></script>
+<script src="site.js?v=40"></script>
+<script type="module" src="try.js?v=40"></script>
+<script src="track.js?v=40" defer></script>
 <script data-goatcounter="https://tryossify.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -7,5 +7,8 @@
 - [Everything as plain text](https://tryossify.com/llms-full.txt)
 - [OpenAPI file for the local API](https://tryossify.com/openapi.json)
 - [Test results](https://tryossify.com/results.html)
+- [Support tickets](https://tryossify.com/tickets.html)
+- [Email sorting](https://tryossify.com/email.html)
+- [Chatbot requests](https://tryossify.com/requests.html)
 - [Changelog](https://tryossify.com/changelog.html)
 - [License](https://tryossify.com/license.html)
