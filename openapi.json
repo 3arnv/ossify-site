@@ -2,7 +2,7 @@
  "openapi": "3.1.0",
  "info": {
   "title": "Ossify local API",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Runs on your own machine with `ossify serve`. It takes OpenAI, Claude and Gemini requests, answers the ones it is sure about, and passes the rest to your provider. Full docs: https://tryossify.com/api.html",
   "license": {
    "name": "Ossify Free Use License",
@@ -641,6 +641,8 @@
          "cache": 0,
          "llm": 80,
          "errors": 0,
+         "checks_missed": 0,
+         "misses": 1,
          "cost_per_call": 0.002,
          "cost_source": "estimate",
          "saved_dollars": 1.84,
@@ -703,6 +705,125 @@
         }
        }
       }
+     }
+    }
+   }
+  },
+  "/dashboard/misses": {
+   "get": {
+    "operationId": "listMisses",
+    "summary": "List disagreements",
+    "responses": {
+     "200": {
+      "description": "Messages where Ossify and your AI differed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Misses"
+        },
+        "example": {
+         "saving": true,
+         "tasks": [
+          {
+           "name": "Label the support ticket as billing, bug, refund or account. Reply with the labe",
+           "labels": [
+            "account",
+            "billing",
+            "bug",
+            "refund"
+           ]
+          }
+         ],
+         "misses": [
+          {
+           "id": "9f2c41d07ab35e68",
+           "task": 0,
+           "input": "charged for a return, reach me at [hidden_email]",
+           "ossify": "billing",
+           "big_ai": "refund"
+          }
+         ],
+         "fixes": []
+        }
+       }
+      }
+     },
+     "403": {
+      "$ref": "#/components/responses/NeedsKey"
+     }
+    }
+   }
+  },
+  "/dashboard/fix": {
+   "post": {
+    "operationId": "fixAnswer",
+    "summary": "Fix an answer",
+    "parameters": [
+     {
+      "name": "X-Ossify-Fix",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "1"
+       ]
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Fix"
+       },
+       "example": {
+        "id": "9f2c41d07ab35e68",
+        "output": "refund"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Fixed, or undone",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "ok"
+         ]
+        },
+        "example": {
+         "ok": true
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The id is gone, or the answer is not one of the choices",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        },
+        "example": {
+         "error": {
+          "message": "pick one of the answers in the list"
+         }
+        }
+       }
+      }
+     },
+     "403": {
+      "$ref": "#/components/responses/NeedsKey"
      }
     }
    }
@@ -873,6 +994,14 @@
      "errors": {
       "type": "integer",
       "description": "Calls your provider refused, or that could not reach it. Counts from the last start."
+     },
+     "checks_missed": {
+      "type": "integer",
+      "description": "Double-checks your provider did not answer, so Ossify's own answer was used. Counts from the last start."
+     },
+     "misses": {
+      "type": "integer",
+      "description": "Messages waiting in the list of disagreements."
      },
      "saved_dollars": {
       "type": "number",
@@ -1083,6 +1212,8 @@
      "cache",
      "llm",
      "errors",
+     "checks_missed",
+     "misses",
      "saved_dollars",
      "cost_per_call",
      "cost_source",
@@ -1091,6 +1222,132 @@
      "by_task",
      "days",
      "events"
+    ]
+   },
+   "Misses": {
+    "type": "object",
+    "properties": {
+     "saving": {
+      "type": "boolean",
+      "description": "Whether fixes can be saved. false with --no-log."
+     },
+     "tasks": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "name": {
+         "type": "string",
+         "description": "The first 80 characters of the prompt."
+        },
+        "labels": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "description": "The answers it can give."
+        }
+       },
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "labels"
+       ]
+      },
+      "description": "Your prompts, in order."
+     },
+     "misses": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "string",
+         "description": "Send this to fix it."
+        },
+        "task": {
+         "type": "integer",
+         "description": "Which item of tasks it belongs to, counting from 0."
+        },
+        "input": {
+         "type": "string",
+         "description": "The message, with private details hidden."
+        },
+        "ossify": {
+         "type": "string",
+         "description": "What Ossify said, or would have."
+        },
+        "big_ai": {
+         "type": "string",
+         "description": "What your AI said."
+        }
+       },
+       "additionalProperties": false,
+       "required": [
+        "id",
+        "task",
+        "input",
+        "ossify",
+        "big_ai"
+       ]
+      },
+      "description": "Messages where the two answers differed, newest first. At most 200."
+     },
+     "fixes": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "string",
+         "description": "Send this to undo it."
+        },
+        "input": {
+         "type": "string",
+         "description": "The message."
+        },
+        "output": {
+         "type": "string",
+         "description": "The answer it now always gets."
+        }
+       },
+       "additionalProperties": false,
+       "required": [
+        "id",
+        "input",
+        "output"
+       ]
+      },
+      "description": "Fixes made here, newest first."
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "saving",
+     "tasks",
+     "misses",
+     "fixes"
+    ]
+   },
+   "Fix": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The id from the list."
+     },
+     "output": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "The right answer: one of the task's labels, or what your AI said. null undoes a fix."
+     }
+    },
+    "additionalProperties": true,
+    "required": [
+     "id",
+     "output"
     ]
    },
    "chat_request": {
