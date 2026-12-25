@@ -19,17 +19,17 @@ jobs:
     steps:
       - name: get the four programs
         run: |
-          for id in 17862765310 17860403817 17860133212 17860099367; do
+          for id in 17866887140 17866174289 17865998610 17865239498; do
             gh api "repos/3arnv/ossify/actions/artifacts/$id/zip" > p.zip
             unzip -q p.zip && rm p.zip
           done
       - name: check they are the tested ones
         run: |
           cat > SHA256SUMS <<'S'
-          9bbbd2c62440e39dbc6f30991c2919196149c15d3bca77348a5c89c5950bbee3  ossify-linux-arm64.tar.gz
-          365e731b773f9e92d8ce0a11f7e4d6aeaf2bea27392d8db6e1b7ac795a314c5e  ossify-linux-x64.tar.gz
-          dc4f01ea2a9cf7dfec03744a45aa34bd04fd82d048683084c5e0d7db82e4054f  ossify-macos-arm64.tar.gz
-          22bfcc3fbca184fdf4b22032bf86f11ee266326d1c6a0aa33426bf79d675ee4a  ossify-windows-x64-setup.exe
+          c657cfdeea10f376b225b005a0de078efc5b1a32d2236ea123f1cc8f7289435b  ossify-linux-arm64.tar.gz
+          5d1019cab538835ba46e9cdb80b9c6b67c5dc0e0d46927b6c0189bde47d9a7d9  ossify-linux-x64.tar.gz
+          01f0080ec18b50c27f31261b52ecdfa8c4779bd4aa14b160788b6be75fafd090  ossify-macos-arm64.tar.gz
+          80ca787d1014cc380b439d800ac3a73562dacb9ea42bfcaf13844ad765c991e0  ossify-windows-x64-setup.exe
           S
           sha256sum -c SHA256SUMS
       - name: check the cleaned history
