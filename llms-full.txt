@@ -979,6 +979,14 @@ Next: Fix wrong answers →
 
 Your fixes always win 
 
+### By clicking
+
+Open the dashboard. Under Where Ossify and your AI disagreed , click the right answer. It works from the next call on, and stays after a restart. Changed your mind? Press Undo.
+
+Using the code file ? Export it again so it gets your fixes.
+
+### With a file
+
 Put corrections in a file with `input` and `output` columns, then scan again with it.
 
 
@@ -987,9 +995,9 @@ ossify tickets.csv --fixes fixes.csv
 ```
 
 
-A corrected message always gets the corrected answer. This works with `export` and `serve` too.
+A corrected message always gets the corrected answer, and is never double-checked. This works with `export` and `serve` too.
 
-Where to look. The scan report lists the categories that get mixed up most. In the full version, `logs.jsonl.misses` has every live mismatch.
+Where to look. The scan report lists the categories that get mixed up most. In the full version, the dashboard shows the latest mismatches, and `logs.jsonl.misses` has all of them.
 
 Next: Keep learning → 
 
@@ -1006,6 +1014,14 @@ ossify serve --learn 500
 After every 500 new calls, Ossify retrains on your examples plus what the big AI answered since, then switches to the new version. This takes minutes to tens of minutes and uses the processor meanwhile.
 
 About 1 in 20 of its own answers is also checked against the big AI. If a task stops matching, that task goes back to the big AI by itself. It returns once it matches again.
+
+To hear about that, give it a Slack, Discord or other web address. What it sends 
+
+
+```
+ossify serve --alert https://hooks.slack.com/services/...
+```
+
 
 Next: Save more → 
 
@@ -1093,7 +1109,7 @@ Check these in order. Is it in shadow mode? Does your app send exactly the same 
 
 ### A task says “switched off”
 
-Its answers stopped matching your AI. Read `logs.jsonl.misses` to see why. It comes back by itself once 95% of the last 50 checks match.
+Its answers stopped matching your AI. The dashboard shows where they differ. It comes back by itself once 95% of the last 50 checks match.
 
 ### Error 403 ossify_key
 
@@ -1145,6 +1161,10 @@ Start in shadow mode, where it cannot. Once live, it only answers when it is sur
 
 No. It picks one answer from a fixed set. Calls where the AI writes text stay on the big AI.
 
+### How is this different from OpenRouter?
+
+OpenRouter sends each call to some paid AI. Ossify answers calls without a paid AI at all, and it can sit in front of OpenRouter.
+
 ### Can I use it in something I sell?
 
 Yes. You can put the code file in your app and sell the app, and you can run Ossify behind your own product. You cannot share or sell Ossify itself. [Read the license](license.html).
@@ -1169,7 +1189,7 @@ Scan, export, prepare | Nowhere. They run entirely on your computer.
 
 The no-server file | Unsure calls and double-checks go to your AI provider, as today. 
 
-`serve` | Unsure calls and double-checks go to your AI provider, as today. Calls it passes on are saved to `logs.jsonl` on your machine unless you use `--no-log`. 
+`serve` | Unsure calls and double-checks go to your AI provider, as today. Calls it passes on are saved to `logs.jsonl` on your machine unless you use `--no-log`. Emails, phone, card and ID numbers are blanked out first . 
 
 Keep these private. `logs.jsonl`, `logs.jsonl.misses` and the `out` folder can hold customer text.
 
@@ -1181,7 +1201,7 @@ You install or update | `github.com` and `tryossify.com`
 
 The first time you train | `huggingface.co`, to get the base model 
 
-`serve` and `label` | Your AI provider only 
+`serve` and `label` | Your AI provider only, and your alert address if you set one 
 
 Everything else | Nothing. It works with the internet off 
 
@@ -1317,6 +1337,10 @@ Request | What it does | Key
 
 `GET /dashboard` | The numbers, as a page | No 
 
+`GET /dashboard/misses` | Where Ossify and your AI disagreed | Yes 
+
+`POST /dashboard/fix` | Fix an answer for good | Yes 
+
 `GET /health` | Is it up? | No 
 
 Key means it needs `X-Ossify-Key`, if you set one .
@@ -1363,7 +1387,7 @@ Ossify goes down this list and stops at the first one that fits.
 
 - Anything else, such as an off-topic or unclear message. Your provider answers. 
 
-Even when it has an answer, your provider still gets the call in shadow mode, during a trial, when a task is switched off, and for about 1 in 20 as a double-check.
+Even when it has an answer, your provider still gets the call in shadow mode, during a trial, when a task is switched off, and for about 1 in 20 as a double-check. Your fixes are never double-checked. If your provider does not reply to a double-check, Ossify's answer is used.
 
 ## Base URLs
 
@@ -1710,6 +1734,10 @@ Status | `error.type` | What happened | What to do
 `403` | none | `GET /` was opened through another website's name | Use `127.0.0.1` or `localhost`, or set a key 
 
 `502` | `upstream_unreachable` | Ossify could not reach your AI provider | Retry. Official libraries do this by themselves 
+
+### When your AI provider is down
+
+Calls Ossify can answer keep working. That includes the 1 in 20 it would have double-checked: if your provider cannot be reached, sends `408`, `429` or any `5xx`, or takes over 60 seconds to start replying, your app gets Ossify's own answer. Calls only your AI can answer still fail, with the error it sent.
 
 ### The error object
 
@@ -3390,6 +3418,14 @@ Calls your AI answered, including double-checks. Calls that failed are in `error
 
 Calls your provider refused, or that could not reach it. Counts from the last start.
 
+- `checks_missed` integer 
+
+Double-checks your provider did not answer, so Ossify's own answer was used. Counts from the last start.
+
+- `misses` integer 
+
+Messages waiting in the list of disagreements .
+
 - `saved_dollars` number 
 
 Total dollars saved so far.
@@ -3586,6 +3622,8 @@ console.log(`${local} answered here, ${numbers.llm} by the big AI, $${numbers.sa
   "cache": 0,
   "llm": 80,
   "errors": 0,
+  "checks_missed": 0,
+  "misses": 1,
   "cost_per_call": 0.002,
   "cost_source": "estimate",
   "saved_dollars": 1.84,
@@ -3635,10 +3673,189 @@ The numbers above as a page that updates by itself. If you set a key, add `#` an
 
 The page itself opens without a key, but stays empty until it has the right one.
 
+It also lists where Ossify and your AI disagreed . Click the right answer and it is fixed.
+
 
 ```
 http://127.0.0.1:8787/dashboard
 https://ossify.your-company.com/dashboard#your-ossify-key
+```
+
+
+## List disagreements
+
+`GET /dashboard/misses`
+
+Every time Ossify and your AI gave different answers, newest first.
+
+These hold customers' messages. Without a key they only work on the same computer. From anywhere else, set a key .
+
+### Headers
+
+- `X-Ossify-Key` string if you set a key 
+
+The password for Ossify itself .
+
+### Reply
+
+- `saving` boolean 
+
+Whether fixes can be saved. `false` with `--no-log`.
+
+- `tasks` array of objects 
+
+Your prompts, in order.
+
+### Fields inside `tasks`
+
+- `name` string 
+
+The first 80 characters of the prompt.
+
+- `labels` array of strings 
+
+The answers it can give.
+
+- `misses` array of objects 
+
+Messages where the two answers differed, newest first. At most 200.
+
+### Fields inside `misses`
+
+- `id` string 
+
+Send this to fix it .
+
+- `task` integer 
+
+Which item of `tasks` it belongs to, counting from 0.
+
+- `input` string 
+
+The message, with private details hidden.
+
+- `ossify` string 
+
+What Ossify said, or would have.
+
+- `big_ai` string 
+
+What your AI said.
+
+- `fixes` array of objects 
+
+Fixes made here, newest first.
+
+### Fields inside `fixes`
+
+- `id` string 
+
+Send this to undo it.
+
+- `input` string 
+
+The message.
+
+- `output` string 
+
+The answer it now always gets.
+
+
+```
+curl http://127.0.0.1:8787/dashboard/misses
+```
+
+
+
+```
+{
+  "saving": true,
+  "tasks": [
+    {
+      "name": "Label the support ticket as billing, bug, refund or account. Reply with the labe",
+      "labels": [
+        "account",
+        "billing",
+        "bug",
+        "refund"
+      ]
+    }
+  ],
+  "misses": [
+    {
+      "id": "9f2c41d07ab35e68",
+      "task": 0,
+      "input": "charged for a return, reach me at [hidden_email]",
+      "ossify": "billing",
+      "big_ai": "refund"
+    }
+  ],
+  "fixes": []
+}
+```
+
+
+## Fix an answer
+
+`POST /dashboard/fix`
+
+Sets the right answer for one message. From then on that message always gets it, right away, also after a restart or a retraining. The dashboard uses this when you click.
+
+A fix does not teach Ossify about similar messages until it next trains.
+
+These hold customers' messages. Without a key they only work on the same computer. From anywhere else, set a key .
+
+### Headers
+
+- `X-Ossify-Fix` string required 
+
+Always `1`. It stops other websites from sending fixes.
+
+- `X-Ossify-Key` string if you set a key 
+
+The password for Ossify itself .
+
+### Body
+
+- `id` string required 
+
+The `id` from the list.
+
+- `output` string or null required 
+
+The right answer: one of the task's `labels`, or what your AI said. `null` undoes a fix.
+
+### Status codes
+
+Status | Meaning 
+
+`200` | Fixed, or undone 
+
+`400` | The `id` is not in the list any more, or `output` is not one of the answers 
+
+`403` | The key is missing or wrong, or this came from another machine with no key set 
+
+
+```
+curl http://127.0.0.1:8787/dashboard/fix \
+  -H "X-Ossify-Fix: 1" \
+  -d '{"id": "9f2c41d07ab35e68", "output": "refund"}'
+```
+
+
+
+```
+curl http://127.0.0.1:8787/dashboard/fix \
+  -H "X-Ossify-Fix: 1" \
+  -d '{"id": "9f2c41d07ab35e68", "output": null}'
+```
+
+
+
+```
+{
+  "ok": true
+}
 ```
 
 
@@ -3986,7 +4203,7 @@ ossify --version
 
 
 ```
-ossify 0.6.0
+ossify 0.7.0
 ```
 
 
@@ -4145,6 +4362,10 @@ The port to listen on.
 
 What callers must send in `X-Ossify-Key`. Better in `OSSIFY_KEY`, so it does not show in the list of running programs.
 
+- `--alert` address optional 
+
+Send a message here when a task switches off or back on, or when the log is full. What it sends . Better in `OSSIFY_ALERT`.
+
 ### Files
 
 - `--out` folder default out 
@@ -4158,6 +4379,10 @@ Where calls your AI answered are saved.
 - `--no-log` 
 
 Save no messages. Cannot be used with `--learn`.
+
+- `--no-hide` 
+
+Save emails, phone, card and ID numbers as they are. Without this they are blanked out .
 
 ### Saving more, and counting it
 
@@ -4186,6 +4411,7 @@ The price of one call, if you do not give the prices.
 ossify serve --shadow
 ossify serve
 ossify serve --learn 500 --price-in 2 --price-out 10
+ossify serve --alert https://hooks.slack.com/services/...
 ossify serve --host 0.0.0.0 --no-log
 ```
 
@@ -4317,6 +4543,10 @@ ossify license --agree
 
 The password for the local API. At least 16 characters.
 
+- `OSSIFY_ALERT` 
+
+Where `ossify serve` sends alerts .
+
 - `OSSIFY_WORK` default ~/Ossify 
 
 Where the browser app keeps your files.
@@ -4421,9 +4651,29 @@ File | What it holds | Private?
 
 `logs.jsonl.misses` | Each time Ossify and your AI differed | Private 
 
+`out/clicked-fixes.jsonl` | Fixes made on the dashboard. Every new scan and export of that folder uses them | Private 
+
 `ossify.js`, `.ts`, `.py` | The code file, with words and short phrases from your examples | Keep in server code 
 
 On Mac and Linux, the log and example files can be read only by your own user account.
+
+### What is hidden in saved calls
+
+Before `ossify serve` saves a message, it blanks these out. Your AI still gets the full message.
+
+In the message | Saved as 
+
+Email addresses | `[hidden_email]` 
+
+Phone numbers | `[hidden_phone]` 
+
+Card numbers | `[hidden_card]` 
+
+Bank account numbers (IBAN) | `[hidden_iban]` 
+
+US Social Security numbers | `[hidden_id]` 
+
+It looks for patterns, so it can miss some, and it does not hide names or street addresses. Keep the files private. Files you scan yourself are not changed.
 
 
 ```
@@ -4442,7 +4692,40 @@ invoice is wrong since monday,billing
 
 
 ```
-{"input": "charged for a return", "ossify": "billing", "big_ai": "refund"}
+{"input": "charged for a return", "ossify": "billing", "big_ai": "refund", "system": "Label the support ticket..."}
+```
+
+
+## Alerts
+
+Start with `--alert` and an address, and Ossify sends it a message when something needs you. It goes straight from your machine to that address.
+
+`event` | When 
+
+`switched_off` | A task stopped matching your AI, so your AI answers it again 
+
+`switched_on` | It matches again and is back on 
+
+`log_full` | The log reached 500 MB, so no more calls are saved 
+
+Slack and Discord webhook addresses get a plain chat message. Any other address gets the JSON shown here in a `POST`.
+
+It is sent once and not repeated if it fails. The terminal says so. It never holds a customer's message.
+
+
+```
+ossify serve --alert https://hooks.slack.com/services/...
+```
+
+
+
+```
+{
+  "event": "switched_off",
+  "text": "Ossify: a task stopped matching the big AI, so the big AI answers it again",
+  "task": "Label the support ticket as billing, bug, refund or account. Reply with the labe",
+  "at": 1798140314
+}
 ```
 
 
