@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Understand chatbot requests with less AI | Ossify</title>
+<meta name="description" content="Work out what someone wants from your chatbot without paying a big AI each time.">
+<meta name="theme-color" content="#070b11">
+<link rel="canonical" href="https://tryossify.com/requests.html">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ossify">
+<meta property="og:title" content="Understand chatbot requests with less AI | Ossify">
+<meta property="og:description" content="Work out what someone wants from your chatbot without paying a big AI each time.">
+<meta property="og:url" content="https://tryossify.com/requests.html">
+<meta property="og:image" content="https://tryossify.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Understand chatbot requests with less AI | Ossify">
+<meta name="twitter:description" content="Work out what someone wants from your chatbot without paying a big AI each time.">
+<meta name="twitter:image" content="https://tryossify.com/og.png">
+<link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=40">
+<link rel="stylesheet" href="docs.css?v=40">
+</head>
+<body class="dp">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+<a class="logo" href="index.html" aria-label="Ossify home"><svg class="mark" viewBox="-40 -46 80 92" aria-hidden="true"><g stroke="#0a0f17" stroke-width="1" stroke-linejoin="round"><polygon points="-38.1,0 -19.1,11 -19.1,33 -38.1,22" fill="#6f5fd6"/><polygon points="38.1,0 19.1,11 19.1,33 38.1,22" fill="#a08cff"/><polygon points="0,-44 19.1,-33 0,-22 -19.1,-33" fill="#fab387"/><polygon points="-19.1,11 0,22 0,44 -19.1,33" fill="#6f5fd6"/><polygon points="19.1,11 0,22 0,44 19.1,33" fill="#a08cff"/><polygon points="0,0 19.1,11 0,22 -19.1,11" fill="#fab387"/><polygon points="-38.1,-22 -19.1,-11 -19.1,11 -38.1,0" fill="#6f5fd6"/><polygon points="0,-22 -19.1,-11 -19.1,11 0,0" fill="#a08cff"/><polygon points="-19.1,-33 0,-22 -19.1,-11 -38.1,-22" fill="#fab387"/><polygon points="0,-22 19.1,-11 19.1,11 0,0" fill="#6f5fd6"/><polygon points="38.1,-22 19.1,-11 19.1,11 38.1,0" fill="#a08cff"/><polygon points="19.1,-33 38.1,-22 19.1,-11 0,-22" fill="#fab387"/></g></svg><span>Ossify</span></a>
+<nav class="r"><a class="pill" href="docs.html">Docs</a><a class="pill" href="api.html">API</a><a class="pill hide-s" href="results.html">Results</a><a class="pill hide-s" href="index.html#faq">FAQ</a><a class="pill pe" href="docs.html#install">Download</a></nav>
+</header>
+<main class="dmain wide" id="main" style="margin:0 auto;padding:128px 24px 40px">
+<p class="crumb">Chatbot requests</p>
+<h1>Know what people want, without asking a big AI.</h1>
+<p class="lede">Many chatbots ask an AI &ldquo;what does this person want?&rdquo; before they do anything. Ossify can answer that part, so the bot is faster and cheaper.</p>
+<p class="acts2"><a class="pill pe" href="docs.html#install">Download free</a><a class="pill" href="docs.html#quickstart">Quick start</a></p>
+<section id="example"><h2>Who answers what</h2>
+<p>We trained the one-code-file version on a public list of voice assistant requests, then gave it these eight. This is what it really did.</p><table class="t who"><thead><tr><th>Message</th><th>Answer</th><th>Who answered</th></tr></thead><tbody><tr><td>&ldquo;set an alarm for 7 tomorrow&rdquo;</td><td><b>alarm</b></td><td><span class="by c">Ossify, code rule</span></td></tr><tr><td>&ldquo;how much did i spend on food last month&rdquo;</td><td><b>spending_history</b></td><td><span class="by c">Ossify, code rule</span></td></tr><tr><td>&ldquo;what's the weather in rome&rdquo;</td><td><b>weather</b></td><td><span class="by m">Ossify, small model</span></td></tr><tr><td>&ldquo;book me a table for four tonight&rdquo;</td><td><b>restaurant_reservation</b></td><td><span class="by m">Ossify, small model</span></td></tr><tr><td>&ldquo;what's my credit score&rdquo;</td><td><b>credit_score</b></td><td><span class="by m">Ossify, small model</span></td></tr><tr><td>&ldquo;can you call me a cab to the airport&rdquo;</td><td>Your AI decides</td><td><span class="by l">Your big AI</span></td></tr><tr><td>&ldquo;please tell my landlord the sink is leaking&rdquo;</td><td>Your AI decides</td><td><span class="by l">Your big AI</span></td></tr><tr><td>&ldquo;why do cats purr&rdquo;</td><td>Your AI decides</td><td><span class="by l">Your big AI</span></td></tr></tbody></table></section>
+<section id="tested"><h2>What we measured</h2><p>On 4,500 public voice assistant requests in 150 categories, the full version answered <b>92%</b> without a big AI, and <b>98%</b> of those matched the given label.</p><p>On 1,200 trick questions that sound close but fit no category, it left <b>94%</b> alone.</p><p><a href="results.html">See every test</a></p></section>
+<section id="fits"><h2>Good for</h2><ul class="plain"><li>Choosing which tool or page to open</li><li>Sending a chat to the right helper</li><li>Spotting questions your bot does not cover</li></ul>
+<h3>What stays on your big AI</h3><ul class="plain"><li>The conversation itself</li><li>Requests with many turns that depend on each other</li><li>Requests it is not sure about</li></ul></section>
+<section id="setup"><h2>Set it up</h2><ol class="steps"><li><h3>Scan your past messages</h3><p>Use a file with two columns: the message, and the answer your AI gave. You need at least 100 rows. More is better.</p><div class="code" data-lang="Terminal"><pre tabindex="0"><code>ossify scan requests.csv</code></pre></div></li><li><h3>Watch first</h3><p>In shadow mode your AI still answers everything. You see how often Ossify would have matched it.</p><div class="code" data-lang="Terminal"><pre tabindex="0"><code>ossify serve --shadow</code></pre></div></li><li><h3>Go live</h3><p>Point your app at Ossify, or put <a href='docs.html#noserver'>one code file</a> in it. Your prompt stays the same. For example:</p><div class="code" data-lang="Your prompt"><pre tabindex="0"><code>Pick what the user wants from the list. Reply with the name only.</code></pre></div></li></ol></section>
+<section id="weak"><h2>Before you rely on it</h2><ul class="plain"><li>All of this is public test data. We have no customers yet, so scan your own messages before you trust a number.</li><li>It looks at one message at a time. If the meaning depends on earlier messages, leave it to your AI.</li><li>It copies mistakes in the answers it learns from.</li></ul></section>
+<p class="more2">More uses: <a href="tickets.html">Support tickets</a> &nbsp;&middot;&nbsp; <a href="email.html">Email sorting</a></p>
+</main>
+
+<footer><div class="wrap"><span>&copy; 2026 Ossify</span><span><a href="docs.html">Docs</a> &nbsp;&middot;&nbsp; <a href="api.html">API</a> &nbsp;&middot;&nbsp; <a href="changelog.html">Changelog</a> &nbsp;&middot;&nbsp; <a href="license.html">License</a> &nbsp;&middot;&nbsp; <a href="privacy.html">Privacy</a></span></div></footer>
+<script src="track.js?v=40" defer></script>
+<script data-goatcounter="https://tryossify.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

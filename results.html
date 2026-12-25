@@ -21,8 +21,8 @@
 <meta name="twitter:description" content="Every test we ran on Ossify, on public data, with the weak spots.">
 <meta name="twitter:image" content="https://tryossify.com/og.png">
 <link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=39">
-<link rel="stylesheet" href="docs.css?v=39">
+<link rel="stylesheet" href="style.css?v=40">
+<link rel="stylesheet" href="docs.css?v=40">
 </head>
 <body class="dp">
 <a class="skip" href="#main">Skip to content</a>
@@ -34,7 +34,7 @@
 <p class="crumb">Results</p>
 <h1>Every test, also the bad ones.</h1>
 <p class="lede">All of this is public test data it had never seen. We have no customers yet, so there are no customer results. A free scan on your own data is the real test.</p>
-<section id="answered"><h2>How much it answers</h2><table class="t res"><thead><tr><th>Test</th><th>Categories</th><th>Answered here</th><th>Matched the given label</th></tr></thead><tbody><tr><td><b>Bank support</b><br>BANKING77, 3,080 messages</td><td>77</td><td><b>93%</b></td><td><b>97%</b></td></tr><tr><td><b>Bank support, one code file</b><br>The same messages, with no server</td><td>77</td><td><b>90%</b></td><td><b>96%</b></td></tr><tr><td><b>Voice assistant requests</b><br>CLINC150, 4,500 messages</td><td>150</td><td><b>92%</b></td><td><b>98%</b></td></tr><tr><td><b>Voice assistant requests</b><br>MASSIVE in English, 2,974 messages</td><td>60</td><td><b>81%</b></td><td><b>96%</b></td></tr></tbody></table><p>&ldquo;Matched&rdquo; means it agreed with the label it was trained on, not that the label was right.</p></section>
+<section id="answered"><h2>How much it answers</h2><table class="t res"><thead><tr><th>Test</th><th>Categories</th><th>Answered here</th><th>Matched the given label</th></tr></thead><tbody><tr><td><b>Bank support</b><br>BANKING77, 3,080 messages</td><td>77</td><td><b>93%</b></td><td><b>97%</b></td></tr><tr><td><b>Bank support, one code file</b><br>The same messages, with no server</td><td>77</td><td><b>90%</b></td><td><b>96%</b></td></tr><tr><td><b>Emails, one code file</b><br>Enron-Spam, 3,000 emails, real or spam</td><td>2</td><td><b>86%</b></td><td><b>99.7%</b></td></tr><tr><td><b>Online comments, one code file</b><br>Davidson et al., 3,000 comments, fine or needs a look</td><td>2</td><td><b>73%</b></td><td><b>99%</b></td></tr><tr><td><b>Voice assistant requests</b><br>CLINC150, 4,500 messages</td><td>150</td><td><b>92%</b></td><td><b>98%</b></td></tr><tr><td><b>Voice assistant requests</b><br>MASSIVE in English, 2,974 messages</td><td>60</td><td><b>81%</b></td><td><b>96%</b></td></tr></tbody></table><p>&ldquo;Matched&rdquo; means it agreed with the label it was trained on, not that the label was right.</p></section>
 <section id="offtopic"><h2>Messages it should leave alone</h2><table class="t res"><thead><tr><th>Test</th><th>Full version</th><th>One code file</th></tr></thead><tbody><tr><td><b>Nothing to do with the task</b><br>3,000 questions, bank task</td><td><b>99.7%</b></td><td><b>96%</b> or more</td></tr><tr><td><b>Trick questions, close to the task</b><br>1,200 from CLINC150</td><td><b>94%</b></td><td><b>88%</b></td></tr></tbody></table><p>The numbers are how many it left alone. Those go to your AI, as today.</p></section>
 <section id="speed"><h2>Speed</h2><p>Code rules take under 1 ms and the small model about 35 ms, on 2 processor cores with no graphics chip.</p></section>
 <section id="savings"><h2>What it could save you</h2><p>Pick the AI you use and put in your own numbers. This only counts calls that pick a category.</p><div class="calc">
@@ -53,13 +53,13 @@
 <div class="res"><small>Estimated saving per month</small><div class="big" id="sv">$0</div><small id="sv2"></small>
 <p>List prices checked December 2026, before any caching or bulk discount. It leaves out the 1 in 20 answers that get double-checked, because you still pay for those. 93% is our result on public test data, not a promise. A free scan finds your real share.</p></div>
 </div></section>
-<section id="weak"><h2>Weak spots</h2><ul class="plain"><li>The one code file is easier to fool than the full version.</li><li>If you have a catch-all category such as &ldquo;general&rdquo;, both versions put more off-topic messages in it.</li><li>It copies any mistakes in the answers it learns from.</li><li>The one code file was tested in English and 10 more languages. It matched 96 to 98% of the time and answered 58 to 83% of messages. The full version was tested in English and Spanish only.</li></ul><p>Both versions switch a task off by themselves if its answers start to differ from your AI.</p></section>
+<section id="weak"><h2>Weak spots</h2><ul class="plain"><li>The one code file is easier to fool than the full version.</li><li>If you have a catch-all category such as &ldquo;general&rdquo;, both versions put more off-topic messages in it.</li><li>On the comments test it sent most of the fine comments to the big AI. Only about 1 in 6 of that test set was fine. Real comments are mostly fine, so expect it to answer fewer.</li><li>It copies any mistakes in the answers it learns from.</li><li>The one code file was tested in English and 10 more languages. It matched 96 to 98% of the time and answered 58 to 83% of messages. The full version was tested in English and Spanish only.</li></ul><p>Both versions switch a task off by themselves if its answers start to differ from your AI.</p></section>
 <section id="yours"><h2>Try it on your own data</h2><p>The scan tests itself on your messages the same way, and shows you the number. Nothing leaves your computer.</p><p><a class="pill pe" href="docs.html#quickstart">Quick start</a></p></section>
 </main>
 
 <footer><div class="wrap"><span>&copy; 2026 Ossify</span><span><a href="docs.html">Docs</a> &nbsp;&middot;&nbsp; <a href="api.html">API</a> &nbsp;&middot;&nbsp; <a href="changelog.html">Changelog</a> &nbsp;&middot;&nbsp; <a href="license.html">License</a> &nbsp;&middot;&nbsp; <a href="privacy.html">Privacy</a></span></div></footer>
-<script src="site.js?v=39" defer></script>
-<script src="track.js?v=39" defer></script>
+<script src="site.js?v=40" defer></script>
+<script src="track.js?v=40" defer></script>
 <script data-goatcounter="https://tryossify.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
