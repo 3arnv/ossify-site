@@ -208,3 +208,6 @@ ol.plain[type=a]{list-style:lower-alpha}
 .dmain .kids>summary::after{content:none;display:none}
 .tabs.own .th span button.on{color:var(--peach)}
 .dmain .attrs>li>.kids>.attrs>li:first-child{border-top:0}
+.nw{white-space:nowrap}
+.dmain.wide{max-width:900px}.res td{vertical-align:middle}.res td b{color:var(--hi)}
+@media(max-width:560px){.res{display:table;overflow:visible}.res td,.res th{padding-left:0;padding-right:10px;white-space:normal}.res th{font-size:10px;letter-spacing:.04em}#answered .res :is(td,th):nth-child(2){display:none}}

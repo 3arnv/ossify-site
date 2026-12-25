@@ -6,5 +6,6 @@
 - [API reference](https://tryossify.com/api.html): requests, replies, headers, errors, the code file, commands, settings, files
 - [Everything as plain text](https://tryossify.com/llms-full.txt)
 - [OpenAPI file for the local API](https://tryossify.com/openapi.json)
+- [Test results](https://tryossify.com/results.html)
 - [Changelog](https://tryossify.com/changelog.html)
 - [License](https://tryossify.com/license.html)

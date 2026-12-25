@@ -23,14 +23,14 @@
 <meta name="twitter:description" content="Ossify moves repetitive AI calls onto code rules and a small local model, and keeps the big AI for what is left. Free to use.">
 <meta name="twitter:image" content="https://tryossify.com/og.png">
 <link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=38">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Ossify", "url": "https://tryossify.com/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows, macOS, Linux", "softwareVersion": "0.6.0", "downloadUrl": "https://tryossify.com/docs.html#install", "description": "Answers repeat AI calls that sort text into categories with code rules and a small local model.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. The scan runs on your laptop. After it, you can take one code file and put it inside your app. The full version does need somewhere to run, and it handles more calls."}}, {"@type": "Question", "name": "What do I need to install?", "acceptedAnswer": {"@type": "Answer", "text": "Only Ossify. There is one download for Windows, Mac, Linux or Docker, with everything inside. You do not need Python."}}, {"@type": "Question", "name": "Can't I just build this myself?", "acceptedAnswer": {"@type": "Answer", "text": "You can build a basic version. The hard part is everything around it: tested accuracy on messy and off-topic messages, spot-checks, a switch-off when answers slip, shadow mode so you can try it safely, and a setup that needs no machine learning skill. We keep improving those, and a version you build will need you to maintain it."}}, {"@type": "Question", "name": "Can it write replies?", "acceptedAnswer": {"@type": "Answer", "text": "No. It only picks an answer from a fixed set, such as a label. Calls where the AI writes text stay on the big AI."}}, {"@type": "Question", "name": "Does my data leave my computer?", "acceptedAnswer": {"@type": "Answer", "text": "The scan runs entirely on your computer. In your app, the calls Ossify does not answer, and the 1 in 20 it double-checks, go to your AI provider as they do today. The full version saves those to a file on your machine, which contains customer text. Nothing is ever sent to us."}}, {"@type": "Question", "name": "What if it gets one wrong?", "acceptedAnswer": {"@type": "Answer", "text": "It only answers when it is sure. About 1 in 20 of its answers is checked against the big AI. A task that starts slipping goes back to the big AI by itself. Shadow mode lets you see all of this before anything is live."}}, {"@type": "Question", "name": "How is this different from OpenRouter?", "acceptedAnswer": {"@type": "Answer", "text": "OpenRouter sends each call to some paid AI. Ossify answers calls without a paid AI at all, and it can sit in front of OpenRouter."}}, {"@type": "Question", "name": "Which languages?", "acceptedAnswer": {"@type": "Answer", "text": "The one-file version was tested in English and 10 more languages: Spanish, French, German, Portuguese, Hindi, Arabic, Thai, Japanese, Chinese and Korean. It matched 96 to 98% of the time and answered 58 to 83% of messages. The full version picks an English or a multilingual model by itself. We have tested that one in English and Spanish."}}, {"@type": "Question", "name": "What are the limits?", "acceptedAnswer": {"@type": "Answer", "text": "It copies any mistakes in the answers it learns from, and a few off-topic messages can still slip through. We have no customer data yet, so every result here is from public test data."}}]}]}</script>
+<link rel="stylesheet" href="style.css?v=39">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Ossify", "url": "https://tryossify.com/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows, macOS, Linux", "softwareVersion": "0.6.0", "downloadUrl": "https://tryossify.com/docs.html#install", "description": "Answers repeat AI calls that sort text into categories with code rules and a small local model.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Free right now, all of it. Later we plan to charge a share of what Ossify saves you, agreed with you first. If it saves nothing, you pay nothing."}}, {"@type": "Question", "name": "Do I need a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. The scan runs on your laptop. After it, you can take one code file and put it inside your app. The full version does need somewhere to run, and it handles more calls."}}, {"@type": "Question", "name": "Can it write replies?", "acceptedAnswer": {"@type": "Answer", "text": "No. It only picks an answer from a fixed set, such as a label. Calls where the AI writes text stay on the big AI."}}, {"@type": "Question", "name": "Does my data leave my computer?", "acceptedAnswer": {"@type": "Answer", "text": "The scan runs entirely on your computer. In your app, the calls Ossify does not answer, and the 1 in 20 it double-checks, go to your AI provider as they do today. The full version saves those to a file on your machine, which contains customer text. Nothing is ever sent to us."}}, {"@type": "Question", "name": "What if it gets one wrong?", "acceptedAnswer": {"@type": "Answer", "text": "It only answers when it is sure. About 1 in 20 of its answers is checked against the big AI. A task that starts slipping goes back to the big AI by itself. Shadow mode lets you see all of this before anything is live."}}, {"@type": "Question", "name": "Can't I just build this myself?", "acceptedAnswer": {"@type": "Answer", "text": "You can build a basic version. The hard part is everything around it: tested accuracy on messy and off-topic messages, spot-checks, a switch-off when answers slip, shadow mode so you can try it safely, and a setup that needs no machine learning skill. We keep improving those, and a version you build will need you to maintain it."}}, {"@type": "Question", "name": "What are the limits?", "acceptedAnswer": {"@type": "Answer", "text": "It copies any mistakes in the answers it learns from, and a few off-topic messages can still slip through. We have no customer data yet, so every result here is from public test data."}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
 <a class="logo" href="#top" aria-label="Ossify home"><svg class="mark" viewBox="-40 -46 80 92" aria-hidden="true"><g stroke="#0a0f17" stroke-width="1" stroke-linejoin="round"><polygon points="-38.1,0 -19.1,11 -19.1,33 -38.1,22" fill="#6f5fd6"/><polygon points="38.1,0 19.1,11 19.1,33 38.1,22" fill="#a08cff"/><polygon points="0,-44 19.1,-33 0,-22 -19.1,-33" fill="#fab387"/><polygon points="-19.1,11 0,22 0,44 -19.1,33" fill="#6f5fd6"/><polygon points="19.1,11 0,22 0,44 19.1,33" fill="#a08cff"/><polygon points="0,0 19.1,11 0,22 -19.1,11" fill="#fab387"/><polygon points="-38.1,-22 -19.1,-11 -19.1,11 -38.1,0" fill="#6f5fd6"/><polygon points="0,-22 -19.1,-11 -19.1,11 0,0" fill="#a08cff"/><polygon points="-19.1,-33 0,-22 -19.1,-11 -38.1,-22" fill="#fab387"/><polygon points="0,-22 19.1,-11 19.1,11 0,0" fill="#6f5fd6"/><polygon points="38.1,-22 19.1,-11 19.1,11 38.1,0" fill="#a08cff"/><polygon points="19.1,-33 38.1,-22 19.1,-11 0,-22" fill="#fab387"/></g></svg><span>Ossify</span></a>
-<nav class="r"><a class="pill pe" href="#test">Free scan</a><a class="pill" href="docs.html">Docs</a><a class="pill" href="api.html">API</a><a class="pill" href="docs.html#install">Download</a><a class="pill hide-s" href="docs.html#quickstart">Quick start</a><a class="pill hide-s" href="#faq">FAQ</a><a class="pill hide-s" href="#contact">Contact</a></nav>
+<nav class="r"><a class="pill" href="docs.html">Docs</a><a class="pill" href="api.html">API</a><a class="pill hide-s" href="results.html">Results</a><a class="pill hide-s" href="#faq">FAQ</a><a class="pill pe" href="docs.html#install">Download</a></nav>
 </header>
 
 <main id="main">
@@ -38,7 +38,7 @@
 <canvas class="fx" id="fx"></canvas><div class="hatchbg"></div>
 <div class="wrap">
 <h1><span class="t1">Turn your AI bill</span><span class="t2 grad">into code.</span></h1>
-<div class="below"><div><div class="note">Ossify answers your repeat AI calls with plain code and a small model on your own machine. Only the hard ones reach the big AI. Run it beside your app, or drop in one code file with no server. Free to use.</div><div class="cta"><a class="slant" href="#test">Free scan</a><a class="slant2" href="#try">Try it live</a></div><div class="heroqs"><a class="pill" href="docs.html#install">Download</a><a class="pill" href="docs.html#quickstart">Quick start</a><a class="pill" href="api.html">API reference</a><a class="pill" href="mailto:hello@tryossify.com?subject=Ossify">Email us</a></div></div></div>
+<div class="below"><div><div class="note"><b>For apps that use AI to sort tickets, emails or messages.</b> Ossify answers the easy ones on your own computer, with no AI bill. Only the hard ones reach the big AI.</div><div class="get"><a class="dl" id="dl" href="docs.html#install"><b>Download free</b><small>Windows, Mac, Linux and Docker</small></a><a class="pill" href="#try">Try it live</a></div></div></div>
 </div>
 </section>
 
@@ -115,139 +115,50 @@
 </svg>
 <ol class="archm"><li><b>1 &middot; Plain code</b><span>Easy, repeat calls like "cancel my payment". Under 1 ms, free.</span></li><li><b>2 &middot; Small AI on your computer</b><span>Normal calls it has learned from your examples. About 35 ms, free.</span></li><li><b>3 &middot; The big AI</b><span>Only the hard or brand new calls. Your usual price.</span></li></ol>
 </div></div>
-<p class="lead" style="margin-top:34px;max-width:760px">About 1 in 20 answers given on your computer is double-checked against the big AI. If a task starts slipping, it goes back to the big AI on its own.</p>
-<div class="works"><span>Works with</span><ul><li>OpenAI</li><li>Claude</li><li>Gemini</li><li>Azure OpenAI</li><li>OpenRouter</li><li>Vercel AI SDK</li><li>LangChain</li><li>Instructor</li></ul><p>Plain, streaming, JSON and forced tool calls. <a href="docs.html#connect">See how to connect</a></p></div>
+<p class="lead" style="margin-top:26px;max-width:760px">About 1 in 20 answers given on your computer is double-checked against the big AI. If a task starts slipping, it goes back to the big AI on its own.</p>
+<div class="works"><span>Works with</span><ul><li>OpenAI</li><li>Claude</li><li>Gemini</li><li>Azure OpenAI</li><li>OpenRouter</li><li>LangChain</li></ul><p><a href="docs.html#connect">See how to connect</a></p></div>
 </div></section>
 
-<section class="sec" id="shadow"><div class="wrap">
-<div class="two rev rv">
-<div class="tx"><div class="eyebrow">Try it with no risk<span class="hatch"></span></div>
-<h2>Shadow mode never answers a customer.</h2>
-<p>The big AI still answers every call, so your customers see no change. Ossify watches and writes down what it would have said.</p>
-<p>You see how often it matched and how much it would have saved. Happy with it? Remove <code>--shadow</code> and it goes live.</p>
-<div class="cta"><a class="slant" href="docs.html#shadow">How to start it</a><a class="slant2" href="docs.html#shadow" aria-label="How to start shadow mode">&rarr;</a></div></div>
-<div class="box"><canvas class="sky" data-seed="23"></canvas><div class="in" style="padding-top:110px">
-<picture><source media="(max-width:560px)" srcset="media/shadow-phone.webp" width="840" height="1280"><img class="shot" src="media/shadow.webp" width="1520" height="1380" loading="lazy" alt="Ossify dashboard in shadow mode, showing calls seen, how many it could have answered, how often it matched and what it would have saved"></picture>
-<div class="note fine" style="margin:14px 4px 0;color:#d5dcea">Real dashboard, made-up tickets.</div>
-</div></div></div>
-</div></section>
-
-<section class="sec" id="savings"><div class="wrap rv">
-<div class="eyebrow">Savings<span class="hatch"></span></div>
-<h2 style="max-width:760px">What it could save you.</h2>
-<p class="lead" style="margin-bottom:46px">Pick the AI you use and put in your own numbers. This only counts calls that pick a category.</p>
-<div class="calc">
-<div>
-<label for="m">Your AI</label><select id="m">
-<option value="0.1,0.5">GPT-6 Luna or Claude Haiku 5.5</option>
-<option value="1,5">GPT-6.1 Terra or Claude Haiku 4.5</option>
-<option value="2,10" selected>GPT-6.2 Sol or Claude Sonnet 5.6</option>
-<option value="4,20">Claude Opus 5.6</option>
-<option value="8,40">GPT-6.3 Astra or Claude Fable 5.2</option>
-</select>
-<label for="q">Sorting calls per month</label><input id="q" type="number" value="1000000" min="0">
-<label for="w">Words sent in each call, prompt included</label><input id="w" type="number" value="300" min="0">
-<label for="h">Share Ossify handles, percent</label><input id="h" type="number" value="93" min="0" max="100">
-</div>
-<div class="res"><small>Estimated saving per month</small><div class="big" id="sv">$0</div><small id="sv2"></small>
-<p>List prices checked December 2026, before any caching or bulk discount. It leaves out the 1 in 20 answers that get double-checked, because you still pay for those. 93% is our result on public test data, not a promise. A free scan finds your real share.</p></div>
-</div>
-</div></section>
-
-<section class="sec" id="results"><div class="wrap"><div class="band rv"><canvas class="sky" data-seed="51"></canvas><div class="in"><div class="pane">
+<section class="sec" id="results"><div class="wrap rv">
 <div class="eyebrow">Results<span class="hatch"></span></div>
-<h2 style="max-width:820px">93 of 100 handled without the big AI.</h2>
-<p class="lead">Tested on public bank-support messages it had never seen. These are not customer results, because we have no customers yet. A free scan on your own data is the real test.</p>
-<table>
-<thead><tr><th scope="col">Dataset</th><th scope="col">Task</th><th scope="col">Answered locally</th><th scope="col">Matched the given label</th></tr></thead>
-<tbody>
-<tr><td>BANKING77 official test, 3,080 messages</td><td>77 bank-support intents</td><td class="n">93%</td><td class="n">97%</td></tr>
-<tr><td>Same bank messages, one-file version with no server</td><td>77 bank-support intents</td><td class="n">90%</td><td class="n">96%</td></tr>
-<tr><td>CLINC150 official test, 4,500 messages</td><td>150 intents</td><td class="n">92%</td><td class="n">98%</td></tr>
-<tr><td>MASSIVE English official test, 2,974 messages</td><td>60 intents</td><td class="n">81%</td><td class="n">96%</td></tr>
-<tr><td>3,000 off-topic questions, kept away from the bank task</td><td>nothing to do with the task</td><td class="n">99.7%</td><td class="n">n/a</td></tr>
-<tr><td>CLINC150's 1,200 trick questions, kept away</td><td>close to the task, but outside it</td><td class="n">94%</td><td class="n">n/a</td></tr>
-</tbody></table>
-<p class="fine">"Matched" means it agreed with the label it was trained on, not that the label was right. Rules take under 1 ms and the small model about 35 ms, on 2 CPU cores with no graphics chip. The one-file result is after its lessons from the better model. That version is easier to fool: in our tests it answered up to 4% of messages that had nothing to do with the task, and 12% of the CLINC150 trick questions. If you have a catch-all category such as "general", both versions put more off-topic messages in it. Both versions switch a task off by themselves if its answers start to differ from your AI.</p>
-</div></div></div></div></section>
-
-<section class="sec" id="test"><div class="wrap rv">
-<div class="eyebrow">Free tests<span class="hatch"></span></div>
-<h2 style="max-width:820px">Pick the one that fits.</h2>
-<p class="lead">The first three are one download, run on your own machines, and are free. Most people start with the scan.</p>
-<div class="pick" role="tablist" aria-label="Ways to use Ossify">
-<a class="pc" id="t-scan" role="tab" aria-controls="scan" href="#scan"><b>Free scan</b><p>See what you would save. No code change.</p><span class="tg">Local</span><span class="tg">No server</span><span class="tg g">Ready</span></a>
-<a class="pc" id="t-noserver" role="tab" aria-controls="noserver" href="#noserver"><b>One code file</b><p>Goes inside your app. Nothing to host.</p><span class="tg">Local</span><span class="tg">No server</span><span class="tg g">Ready</span></a>
-<a class="pc" id="t-full" role="tab" aria-controls="full" href="#full"><b>Full version</b><p>Runs beside your app. Answers the most.</p><span class="tg">Local</span><span class="tg">Your server</span><span class="tg g">Ready</span></a>
-<a class="pc" id="t-hosted" role="tab" aria-controls="hosted" href="#hosted"><b>Hosted</b><p>We run it for you.</p><span class="tg">Not local</span><span class="tg">Our server</span><span class="tg w">Not out yet</span></a>
-</div>
-<div class="band" style="margin-top:22px"><canvas class="sky" data-seed="61"></canvas><div class="in" style="padding-top:70px">
-<div class="modes" id="modes">
-<div class="mode" id="scan" role="tabpanel" aria-labelledby="t-scan"><div class="mh"><h3>Free scan on your laptop</h3><span class="mt on">Start here</span></div>
-<p class="mp">Find out how many of your AI calls Ossify could take. Your messages never leave your computer.</p>
-<ol class="fl tr"><li><b>1 &middot; Download</b><span><a href="docs.html#install">Get it</a> for Windows, Mac, Linux or Docker. Nothing else to install</span></li><li><b>2 &middot; Open it</b><span><code>ossify</code><br>It opens in your browser. On Windows, it is in your Start menu</span></li><li><b>3 &middot; Pick your file</b><span>Past messages and the answers your AI gave: CSV, Excel or JSON</span></li><li><b>4 &middot; Read the result</b><span>How many calls it can take and what that is worth</span></li></ol>
-<a class="more" href="docs.html#install"><span>Install steps</span><i>&rarr;</i></a></div>
-<div class="mode" id="noserver" role="tabpanel" aria-labelledby="t-noserver"><div class="mh"><h3>No server: one code file</h3><span class="mt">Easiest to add</span></div>
-<p class="mp">For apps on Supabase, Vercel, Cloudflare, Node or Python. Nothing to host and nothing to keep running. It handles fewer calls than the full version, and you make a new file when you want it to learn more.</p>
-<ol class="fl tr"><li><b>1 &middot; Get the file</b><span>After a scan, pick your language and press <b class="in-b">Get the file</b></span></li><li><b>2 &middot; Put it in your app</b><span>Call <code>sort()</code> where you call your AI today</span></li><li><b>3 &middot; Only watch</b><span><code>{ shadow: true }</code><br>Your AI still answers everything</span></li><li><b>4 &middot; Go live</b><span>Take out <code>shadow</code>. Unsure calls still go to your AI</span></li></ol>
-<div class="snip"><small>Your app, after</small><pre><code>import { sort } from "./ossify.js";
-const label = await sort(message, () =&gt; askMyAI(message));</code></pre></div>
-<a class="more" href="docs.html#noserver"><span>No-server steps</span><i>&rarr;</i></a></div>
-<div class="mode" id="full" role="tabpanel" aria-labelledby="t-full"><div class="mh"><h3>Full version beside your app</h3><span class="mt">Saves the most</span></div>
-<p class="mp">A small program that runs next to your app. It handles the most calls, keeps learning, and has a live dashboard.</p>
-<ol class="fl tr"><li><b>1 &middot; Start it</b><span><code>ossify serve <i class="nb">--shadow</i></code></span></li><li><b>2 &middot; Point your app at it</b><span>Change one setting, your AI's web address</span></li><li><b>3 &middot; Only watch</b><span>Open <code>/dashboard</code> for a day or two</span></li><li><b>4 &middot; Go live</b><span>Start it again without <code>--shadow</code></span></li></ol>
-<div class="snip"><small>The one line you change</small><pre><code>client = OpenAI(base_url="http://127.0.0.1:8787/v1")</code></pre></div>
-<a class="more" href="docs.html#connect"><span>Connect your app</span><i>&rarr;</i></a></div>
-<div class="mode" id="hosted" role="tabpanel" aria-labelledby="t-hosted"><div class="mh"><h3>Hosted by us</h3><span class="mt">Not out yet</span></div>
-<p class="mp">We would run it for you, with nothing to install or keep running. Your messages would pass through our servers, so unlike the other three your data would leave your computer.</p>
-<a class="more" href="mailto:hello@tryossify.com?subject=Tell%20me%20when%20the%20hosted%20version%20is%20out"><span>Tell me when it is out</span><i>&rarr;</i></a></div>
-</div>
-</div></div>
-<div class="band rv" id="builtin" style="margin-top:34px"><canvas class="sky" data-seed="53"></canvas><div class="in"><div class="pane">
-<div class="eyebrow">Also built in<span class="hatch"></span></div>
-<h2 style="max-width:820px">What else the full version does.</h2>
-<div class="three">
-<div class="cd"><h3>It keeps learning</h3><p>Turn on learning and every answer from the big AI teaches Ossify.</p></div>
-<div class="cd"><h3>Your fixes win</h3><p>Correct a wrong answer once and it stays fixed.</p></div>
-<div class="cd"><h3>It switches itself off</h3><p>If a task starts getting worse, that task goes back to the big AI.</p></div>
-<div class="cd"><h3>It trims the bill more</h3><p>It can remember exact repeats and shorten long prompts, if you turn that on.</p></div>
-<div class="cd"><h3>Works with any provider</h3><p>OpenAI, Claude, Gemini, Azure, or any OpenAI-style service such as OpenRouter.</p></div>
-<div class="cd"><h3>Live dashboard</h3><p>See what it answered, what it sent up and what it saved.</p></div>
-</div>
-</div></div></div>
-<div class="pricebox"><div><b>What it costs</b><span>Free right now, all of it. Later we plan to charge a share of what Ossify saves you, agreed with you first. If it saves nothing, you pay nothing.</span></div><div><b>What we promise</b><span>A report with real numbers. We do not promise a saving before we have seen your data. Your report holds only numbers and category names, so you can share it.</span></div></div>
+<h2 style="max-width:900px">93 of 100 handled without the big AI.</h2>
+<p class="lead" style="max-width:760px">Tested on 3,080 public bank-support messages it had never seen. These are not customer results, because we have no customers yet.</p>
+<div class="stats"><div><b>93%</b><span>answered without the big AI</span></div><div><b>97%</b><span>of those matched the given label</span></div><div><b>99.7%</b><span>of 3,000 off-topic questions correctly left alone</span></div></div>
+<p class="gos"><a class="go" href="results.html">See every test, also the weak spots <i>&rarr;</i></a><a class="go" href="results.html#savings">Work out your saving <i>&rarr;</i></a></p>
 </div></section>
+
+<section class="sec" id="test"><div class="wrap"><div class="band rv"><canvas class="sky" data-seed="61"></canvas><div class="in"><div class="pane">
+<div class="eyebrow">Start here<span class="hatch"></span></div>
+<h2 style="max-width:820px">Try it in three steps.</h2>
+<ol class="steps3">
+<li><b>1 &middot; Scan</b><p>Pick a file of past messages. See how many calls Ossify could take. Nothing leaves your computer.</p><a href="docs.html#quickstart">Quick start <i>&rarr;</i></a></li>
+<li><b>2 &middot; Watch</b><p>In shadow mode your AI still answers everyone. Ossify only writes down what it would have said.</p><a href="docs.html#shadow">Shadow mode <i>&rarr;</i></a></li>
+<li><b>3 &middot; Go live</b><p>Put one code file in your app, or run the full version beside it. Unsure calls still go to your AI.</p><a href="docs.html#noserver">Code file <i>&rarr;</i></a> <a href="docs.html#connect">Full version <i>&rarr;</i></a></li>
+</ol>
+</div></div></div></div></section>
 
 <section class="sec" id="faq"><div class="wrap rv">
 <div class="eyebrow">FAQ<span class="hatch"></span></div>
 <h2>Common questions.</h2>
 <div class="faq">
+<details><summary>What does it cost?</summary><p>Free right now, all of it. Later we plan to charge a share of what Ossify saves you, agreed with you first. If it saves nothing, you pay nothing.</p></details>
 <details><summary>Do I need a server?</summary><p>No. The scan runs on your laptop. After it, you can take one code file and put it inside your app. The full version does need somewhere to run, and it handles more calls.</p></details>
-<details><summary>What do I need to install?</summary><p>Only Ossify. There is one download for Windows, Mac, Linux or Docker, with everything inside. You do not need Python.</p></details>
-<details><summary>Can I use it in something I sell?</summary><p>Yes. You can put the code file it makes inside your app and sell the app. You cannot share or sell Ossify itself. The code is private, and <a href="license.html">the license</a> is one page.</p></details>
-<details><summary>Can't I just build this myself?</summary><p>You can build a basic version. The hard part is everything around it: tested accuracy on messy and off-topic messages, spot-checks, a switch-off when answers slip, shadow mode so you can try it safely, and a setup that needs no machine learning skill. We keep improving those, and a version you build will need you to maintain it.</p></details>
 <details><summary>Can it write replies?</summary><p>No. It only picks an answer from a fixed set, such as a label. Calls where the AI writes text stay on the big AI.</p></details>
 <details><summary>Does my data leave my computer?</summary><p>The scan runs entirely on your computer. In your app, the calls Ossify does not answer, and the 1 in 20 it double-checks, go to your AI provider as they do today. The full version saves those to a file on your machine, which contains customer text. Nothing is ever sent to us.</p></details>
 <details><summary>What if it gets one wrong?</summary><p>It only answers when it is sure. About 1 in 20 of its answers is checked against the big AI. A task that starts slipping goes back to the big AI by itself. Shadow mode lets you see all of this before anything is live.</p></details>
-<details><summary>How is this different from OpenRouter?</summary><p>OpenRouter sends each call to some paid AI. Ossify answers calls without a paid AI at all, and it can sit in front of OpenRouter.</p></details>
-<details><summary>Which languages?</summary><p>The one-file version was tested in English and 10 more languages: Spanish, French, German, Portuguese, Hindi, Arabic, Thai, Japanese, Chinese and Korean. It matched 96 to 98% of the time and answered 58 to 83% of messages. The full version picks an English or a multilingual model by itself. We have tested that one in English and Spanish.</p></details>
+<details><summary>Can't I just build this myself?</summary><p>You can build a basic version. The hard part is everything around it: tested accuracy on messy and off-topic messages, spot-checks, a switch-off when answers slip, shadow mode so you can try it safely, and a setup that needs no machine learning skill. We keep improving those, and a version you build will need you to maintain it.</p></details>
 <details><summary>What are the limits?</summary><p>It copies any mistakes in the answers it learns from, and a few off-topic messages can still slip through. We have no customer data yet, so every result here is from public test data.</p></details>
 </div>
-</div></section>
-
-<section class="sec" id="contact"><div class="wrap rv">
-<div class="eyebrow">Contact<span class="hatch"></span></div>
-<h2>Talk to us.</h2>
-<p class="lead">Questions, help with a scan, or a pilot.</p>
-<a class="mail" href="mailto:hello@tryossify.com">hello@tryossify.com</a><br><a class="mail" href="mailto:arnavarvind4@gmail.com" style="font-size:1.1rem;letter-spacing:0;margin-top:12px;opacity:.85">arnavarvind4@gmail.com</a>
+<p class="gos"><a class="go" href="docs.html#qa">More questions <i>&rarr;</i></a></p>
+<div class="talk" id="contact"><b>Want help with a scan, or a pilot?</b><a href="mailto:hello@tryossify.com">hello@tryossify.com</a><a class="alt" href="mailto:arnavarvind4@gmail.com">arnavarvind4@gmail.com</a></div>
 </div></section>
 
 </main>
 <footer><div class="wrap"><span>&copy; 2026 Ossify</span><span><a href="docs.html">Docs</a> &nbsp;&middot;&nbsp; <a href="api.html">API</a> &nbsp;&middot;&nbsp; <a href="changelog.html">Changelog</a> &nbsp;&middot;&nbsp; <a href="license.html">License</a> &nbsp;&middot;&nbsp; <a href="privacy.html">Privacy</a></span></div></footer>
 
-<script src="site.js?v=38"></script>
-<script type="module" src="try.js?v=38"></script>
-<script src="track.js?v=38" defer></script>
+<script src="site.js?v=39"></script>
+<script type="module" src="try.js?v=39"></script>
+<script src="track.js?v=39" defer></script>
 <script data-goatcounter="https://tryossify.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

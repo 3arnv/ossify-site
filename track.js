@@ -1,5 +1,5 @@
 (function(){
-var pg=(/(docs|api|privacy|license|changelog)/.exec(location.pathname)||[0,"home"])[1];
+var pg=(/(docs|api|results|privacy|license|changelog)/.exec(location.pathname)||[0,"home"])[1];
 function send(name){var n=0;(function t(){var g=window.goatcounter;if(g&&g.count){g.count({path:name,title:name,event:true})}else if(n++<40){setTimeout(t,250)}})()}
 document.addEventListener("click",function(e){
 var a=e.target.closest&&e.target.closest("a");if(!a)return;
