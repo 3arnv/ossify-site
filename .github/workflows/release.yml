@@ -1,0 +1,58 @@
+name: Release Ossify 0.7.0
+on:
+  workflow_dispatch:
+    inputs:
+      go:
+        description: What to do
+        type: choice
+        options: [release, only check]
+permissions:
+  contents: write
+  pages: write
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CLEAN: 275fae992364490594d62d43ca90c4021819a6e5
+    steps:
+      - name: get the four programs
+        run: |
+          for id in 17853875245 17852797325 17852732643 17852428699; do
+            gh api "repos/3arnv/ossify/actions/artifacts/$id/zip" > p.zip
+            unzip -q p.zip && rm p.zip
+          done
+      - name: check they are the tested ones
+        run: |
+          cat > SHA256SUMS <<'S'
+          375094e3474f42c02c60b68ddb0dbf7d222e753c7452871be7d56b8a0bdf0eea  ossify-linux-arm64.tar.gz
+          c3b02c019868759bca9cf06e9b183db09709ff5824e6dcde89f9511765b216a1  ossify-linux-x64.tar.gz
+          45f6997ec223fa1ad5f0d1ae438f18844b62dce83d450cd3ab1711948e0e7a05  ossify-macos-arm64.tar.gz
+          503aa0f76b28fd11b8aa34c1e758f9141efb73c317d3b1a3182ddecf7bc1dc48  ossify-windows-x64-setup.exe
+          S
+          sha256sum -c SHA256SUMS
+      - name: check the cleaned history
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/git/trees/$CLEAN?recursive=1" -q '.tree[].path' > files
+          test "$(wc -l < files)" -gt 20
+          if grep pyz files; then exit 1; fi
+          rm files
+      - name: publish the release
+        if: inputs.go == 'release'
+        run: |
+          gh release view v0.7.0 -R "$GITHUB_REPOSITORY" > /dev/null 2>&1 || gh release create v0.7.0 ossify-* SHA256SUMS -R "$GITHUB_REPOSITORY" --target main --latest --title "Ossify 0.7.0" \
+            --notes "What changed: https://tryossify.com/changelog.html
+
+          How to install: https://tryossify.com/docs.html#install
+          Free to use under the Ossify Free Use License: https://tryossify.com/license.html"
+      - name: turn on the new docs
+        if: inputs.go == 'release'
+        run: |
+          gh api -X POST "repos/$GITHUB_REPOSITORY/merges" -f base=main -f head=next -f commit_message="Docs for 0.7.0" > /dev/null
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" > /dev/null || true
+      - name: point the old release at the cleaned history
+        if: inputs.go == 'release'
+        run: |
+          gh api -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/v0.6.0" -f sha="$CLEAN" -F force=true > /dev/null
+          test "$(gh release view v0.6.0 -R "$GITHUB_REPOSITORY" --json isDraft,assets -q '[.isDraft,(.assets|length)]|@csv')" = "false,5"
