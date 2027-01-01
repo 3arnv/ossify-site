@@ -44,6 +44,12 @@
 
 <div class="wrap"><p class="partner">Partnered with <a href="https://www.trymatcha.org" target="_blank" rel="noopener"><img src="media/matcha.webp" alt="" width="34" height="34"><b>matcha<i>.</i></b></a> a study app</p></div>
 
+<div class="wrap">
+<div class="frame rv"><canvas class="sky" data-seed="3"></canvas>
+<div class="in"><video class="shot" id="film" src="media/demo.mp4?v=4" poster="media/demo.jpg?v=4" width="1280" height="800" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" role="img" aria-label="Ossify at work: pick a file, scan it, read the result, and watch the live dashboard"></video></div></div>
+<p class="fine" style="text-align:center;margin:18px auto 0">The real app with a made-up month: 200,000 pretend calls and a pretend AI. Sped up.</p>
+</div>
+
 <section class="sec" id="try"><div class="wrap"><div class="band rv"><canvas class="sky" data-seed="17"></canvas><div class="in"><div class="pane">
 <div class="eyebrow">Try it live<span class="hatch"></span></div>
 <h2 style="max-width:820px">Ask a bank question. Watch it get sorted.</h2>
@@ -53,20 +59,6 @@
 <div class="said" id="said" role="status"><small id="who">Ready when you are</small><b id="lab">Pick an example or type your own</b><span id="why">It answers when it is sure. When it is not, the call goes to your big AI as it does today.</span></div>
 <p class="fine" style="margin:18px 0 0;max-width:none;text-align:left">Examples: BANKING77 by PolyAI, CC BY 4.0. On 3,080 test messages it had never seen, this file answered 90% and matched the right category 96% of the time.</p>
 </div></div></div></div></section>
-
-<section class="sec" id="connect"><div class="wrap">
-<div class="eyebrow">Connect your app<span class="hatch"></span></div>
-<h2 style="max-width:820px">Pick a folder. Press one button.</h2>
-<p class="lead">Ossify finds where your app calls AI and shows you what it will change. You can undo it any time.</p>
-<div class="desk"><video class="shot" id="film" src="media/connect.mp4?v=2" poster="media/connect.jpg?v=2" width="1600" height="1000" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" role="img" aria-label="Connecting an app: press Connect an app, pick its folder, read the changes, accept them, let Ossify learn, and turn it on"></video></div>
-<p class="fine" style="text-align:center;margin:18px auto 0">The real app, shown on a drawn desktop, with a sample project, made-up tickets and a pretend AI. Sped up.</p>
-<h3 class="wh" id="ways">Three ways to use it</h3>
-<ol class="steps3 ways">
-<li><b>On your computer</b><p>Download it and open it. Best for trying it out.</p><a href="docs.html#install">Download <i>&rarr;</i></a></li>
-<li><b>On a server</b><p>Run it beside your app, or in Docker. Best for an app with real customers.</p><a href="docs.html#server">Server steps <i>&rarr;</i></a></li>
-<li><b>One code file</b><p>Put one file in your app, with nothing to host. Best for Supabase, Vercel and Cloudflare.</p><a href="docs.html#noserver">Code file steps <i>&rarr;</i></a></li>
-</ol>
-</div></section>
 
 <section class="sec" id="how"><div class="wrap rv">
 <div class="eyebrow">How it works<span class="hatch"></span></div>
@@ -145,8 +137,7 @@
 <section class="sec" id="savings"><div class="wrap rv">
 <div class="eyebrow">Savings<span class="hatch"></span></div>
 <h2 style="max-width:760px">What it could save you.</h2>
-<p class="lead">In our test it took 88% off the bill, if every call costs the same. That was 3,080 public bank-support messages it had never seen. These are not customer results, because we have no customers yet.</p>
-<div class="stats" id="results" style="margin-bottom:16px"><div><b>93%</b><span>answered without the big AI</span></div><div><b>97%</b><span>of those matched the given label</span></div><div><b>99.7%</b><span>of 3,000 off-topic questions correctly left alone</span></div></div>
+<p class="lead" style="margin-bottom:46px">Pick the AI you use and put in your own numbers. This only counts calls that pick a category.</p>
 <div class="calc">
 <div>
 <label for="m">Your AI</label><select id="m">
@@ -163,8 +154,39 @@
 <div class="res"><small>Estimated saving per month</small><div class="big" id="sv">$0</div><small id="sv2"></small>
 <p>List prices checked December 2026, before any caching or bulk discount. It leaves out the 1 in 20 answers that get double-checked, because you still pay for those. 93% is our result on public test data, not a promise. A free scan finds your real share.</p><p class="gos"><a class="go" href="checkup.html">Test it on your own messages, in this browser <i>&rarr;</i></a></p></div>
 </div>
-<p class="gos"><a class="go" href="results.html">See every test, also the weak spots <i>&rarr;</i></a></p>
 </div></section>
+
+<section class="sec" id="results"><div class="wrap"><div class="band rv"><canvas class="sky" data-seed="51"></canvas><div class="in"><div class="pane">
+<div class="eyebrow">Results<span class="hatch"></span></div>
+<h2 style="max-width:900px">88% off the bill, in our test.</h2>
+<p class="lead" style="max-width:760px">That is for 3,080 public bank-support messages it had never seen, if every call costs the same. It already counts the 1 in 20 double-checks you still pay for. These are not customer results, because we have no customers yet.</p>
+<div class="stats"><div><b>93%</b><span>answered without the big AI</span></div><div><b>97%</b><span>of those matched the given label</span></div><div><b>99.7%</b><span>of 3,000 off-topic questions correctly left alone</span></div></div>
+<p class="gos"><a class="go" href="results.html">See every test, also the weak spots <i>&rarr;</i></a><a class="go" href="results.html#savings">Work out your saving <i>&rarr;</i></a></p>
+</div></div></div></div></section>
+
+<section class="sec" id="connect"><div class="wrap">
+<div class="eyebrow">Connect your app<span class="hatch"></span></div>
+<h2 style="max-width:820px">Pick a folder. Press one button.</h2>
+<p class="lead">Ossify finds where your app calls AI and shows you what it will change. You can undo it any time.</p>
+<div class="desk"><video class="shot" id="film2" src="media/connect.mp4?v=2" poster="media/connect.jpg?v=2" width="1600" height="1000" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" role="img" aria-label="Connecting an app: press Connect an app, pick its folder, read the changes, accept them, let Ossify learn, and turn it on"></video></div>
+<p class="fine" style="text-align:center;margin:18px auto 0">The real app, shown on a drawn desktop, with a sample project, made-up tickets and a pretend AI. Sped up.</p>
+<h3 class="wh" id="ways">Three ways to use it</h3>
+<ol class="steps3 ways">
+<li><b>On your computer</b><p>Download it and open it. Best for trying it out.</p><a href="docs.html#install">Download <i>&rarr;</i></a></li>
+<li><b>On a server</b><p>Run it beside your app, or in Docker. Best for an app with real customers.</p><a href="docs.html#server">Server steps <i>&rarr;</i></a></li>
+<li><b>One code file</b><p>Put one file in your app, with nothing to host. Best for Supabase, Vercel and Cloudflare.</p><a href="docs.html#noserver">Code file steps <i>&rarr;</i></a></li>
+</ol>
+</div></section>
+
+<section class="sec" id="test"><div class="wrap"><div class="band rv"><canvas class="sky" data-seed="61"></canvas><div class="in"><div class="pane">
+<div class="eyebrow">Start here<span class="hatch"></span></div>
+<h2 style="max-width:820px">Try it in three steps.</h2>
+<ol class="steps3">
+<li><b>1 &middot; Connect</b><p>Pick your app's folder. Ossify shows the lines it will change first, and can undo them.</p><a href="docs.html#quickstart">Quick start <i>&rarr;</i></a></li>
+<li><b>2 &middot; Watch</b><p>In shadow mode your AI still answers everyone. Ossify only writes down what it would have said.</p><a href="docs.html#shadow">Shadow mode <i>&rarr;</i></a></li>
+<li><b>3 &middot; Turn on</b><p>Press one button when the numbers look good. No server? Put one code file in your app instead.</p><a href="docs.html#noserver">Code file <i>&rarr;</i></a> <a href="docs.html#server">On a server <i>&rarr;</i></a></li>
+</ol>
+</div></div></div></div></section>
 
 <section class="sec" id="faq"><div class="wrap rv">
 <div class="eyebrow">FAQ<span class="hatch"></span></div>
@@ -186,7 +208,7 @@
 </main>
 <footer><div class="wrap"><span>&copy; 2026 Ossify</span><span><a href="docs.html">Docs</a> &nbsp;&middot;&nbsp; <a href="api.html">API</a> &nbsp;&middot;&nbsp; <a href="changelog.html">Changelog</a> &nbsp;&middot;&nbsp; <a href="license.html">License</a> &nbsp;&middot;&nbsp; <a href="privacy.html">Privacy</a></span></div></footer>
 
-<script src="site.js?v=51"></script>
+<script src="site.js?v=52"></script>
 <script type="module" src="try.js?v=41"></script>
 <script src="track.js?v=40" defer></script>
 <script data-goatcounter="https://tryossify.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
