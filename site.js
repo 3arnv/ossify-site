@@ -65,7 +65,7 @@ new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(fx)}
 var film=$("film");
 if(film&&!rm&&"IntersectionObserver" in window)new IntersectionObserver(function(e){if(e[0].isIntersecting){var p=film.play();if(p)p.catch(function(){})}else film.pause()},{threshold:.35}).observe(film);
 
-var dl=$("dl");if(dl){var ua=navigator.userAgent,os=/Android|iPhone|iPad|CrOS/.test(ua)||navigator.maxTouchPoints>2&&/Mac/.test(ua)?0:/Windows/.test(ua)?["Windows","windows"]:/Mac OS X/.test(ua)?["Mac","mac"]:/Linux/.test(ua)?["Linux","linux"]:0;if(os){dl.querySelector("b").textContent="Download for "+os[0];dl.querySelector("small").textContent="Free. Also for "+["Windows","Mac","Linux","Docker"].filter(function(x){return x!==os[0]}).join(", ").replace(/, (\w+)$/," and $1");dl.href="docs.html#"+os[1]}}
+var dl=$("dl");if(dl){var ua=navigator.userAgent,os=/Android|iPhone|iPad|CrOS/.test(ua)||navigator.maxTouchPoints>2&&/Mac/.test(ua)?0:/Windows/.test(ua)?["Windows","windows"]:/Mac OS X/.test(ua)?["Mac","mac"]:/Linux/.test(ua)?["Linux","linux"]:0;if(os){dl.querySelector("b").textContent="Download for "+os[0];dl.querySelector("small").textContent="Free. Also for "+["Windows","Mac","Linux","Docker"].filter(function(x){return x!==os[0]}).join(", ").replace(/, (\w+)$/," and $1");dl.href=os[1]==="linux"&&/arm|aarch/i.test(ua)?"docs.html#linux":"https://github.com/3arnv/ossify-site/releases/latest/download/"+{windows:"ossify-small-windows-x64-setup.exe",mac:"ossify-macos-arm64.dmg",linux:"ossify-linux-x64.deb"}[os[1]]}}
 
 function calc(){var p=$("m").value.split(","),q=Math.max(0,+$("q").value||0),w=Math.max(0,+$("w").value||0),h=Math.min(100,Math.max(0,+$("h").value||0))/100;
 var c=(w*4/3*p[0]+5*p[1])/1e6,s=q*c*h*.95;
