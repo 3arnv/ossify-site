@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free AI bill checkup | Ossify</title>
+<meta name="description" content="See how much of your AI work is repeat work. Runs in your browser, nothing is uploaded.">
+<meta name="theme-color" content="#070b11">
+<link rel="canonical" href="https://tryossify.com/checkup.html">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ossify">
+<meta property="og:title" content="Free AI bill checkup | Ossify">
+<meta property="og:description" content="See how much of your AI work is repeat work. Runs in your browser, nothing is uploaded.">
+<meta property="og:url" content="https://tryossify.com/checkup.html">
+<meta property="og:image" content="https://tryossify.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free AI bill checkup | Ossify">
+<meta name="twitter:description" content="See how much of your AI work is repeat work. Runs in your browser, nothing is uploaded.">
+<meta name="twitter:image" content="https://tryossify.com/og.png">
+<link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=43">
+<link rel="stylesheet" href="docs.css?v=43">
+</head>
+<body class="dp">
+<header class="nav">
+<a class="logo" href="index.html" aria-label="Ossify home"><svg class="mark" viewBox="-40 -46 80 92" aria-hidden="true"><g stroke="#0a0f17" stroke-width="1" stroke-linejoin="round"><polygon points="-38.1,0 -19.1,11 -19.1,33 -38.1,22" fill="#6f5fd6"/><polygon points="38.1,0 19.1,11 19.1,33 38.1,22" fill="#a08cff"/><polygon points="0,-44 19.1,-33 0,-22 -19.1,-33" fill="#fab387"/><polygon points="-19.1,11 0,22 0,44 -19.1,33" fill="#6f5fd6"/><polygon points="19.1,11 0,22 0,44 19.1,33" fill="#a08cff"/><polygon points="0,0 19.1,11 0,22 -19.1,11" fill="#fab387"/><polygon points="-38.1,-22 -19.1,-11 -19.1,11 -38.1,0" fill="#6f5fd6"/><polygon points="0,-22 -19.1,-11 -19.1,11 0,0" fill="#a08cff"/><polygon points="-19.1,-33 0,-22 -19.1,-11 -38.1,-22" fill="#fab387"/><polygon points="0,-22 19.1,-11 19.1,11 0,0" fill="#6f5fd6"/><polygon points="38.1,-22 19.1,-11 19.1,11 38.1,0" fill="#a08cff"/><polygon points="19.1,-33 38.1,-22 19.1,-11 0,-22" fill="#fab387"/></g></svg><span>Ossify</span></a>
+<nav class="r"><a class="pill" href="docs.html">Docs</a><a class="pill" href="api.html">API</a><a class="pill hide-s" href="results.html">Results</a><a class="pill hide-s" href="index.html#faq">FAQ</a><a class="pill pe" href="docs.html#install">Download</a></nav>
+</header>
+
+<main class="dmain" style="margin:0 auto;padding:128px 24px 40px">
+<p class="crumb">Free checkup</p>
+<h1>How much of your AI bill is repeat work?</h1>
+<p class="lede">Drop in past messages and the answers your AI gave. The check runs inside this page, and your file is never uploaded.</p>
+<section id="check"><label class="drop" id="drop"><input type="file" id="file" accept=".csv,.tsv,.txt,.json,.jsonl,.ndjson"><b>Choose a file or drop it here</b><span>CSV or JSON, with a column for the message and one for the answer. From Excel, save it as CSV first.</span></label>
+<p class="gos" style="margin:16px 0 22px"><button type="button" class="tryit" id="sample">Try it with made-up tickets</button></p>
+<div class="said" id="out" role="status" hidden><small id="o1"></small><b id="o2"></b><span id="o3"></span></div>
+<div class="calc" id="money" hidden><div><label for="bill">What calls like these cost you a month, $</label><input id="bill" type="number" min="0" value="500"></div><div class="res"><small>You could save about</small><div class="big" id="sv"></div><p>A rough guess from a quick test. It leaves out the 1 in 20 answers that get double-checked. The real app usually gets a different number, because it learns in a better way.</p></div></div>
+<p class="gos" id="next" hidden><a class="go" href="docs.html#install">Download Ossify free <i>&rarr;</i></a></p></section>
+<section id="fit"><h2>No file? Three questions</h2>
+<form id="quiz"><fieldset><legend>What do you ask your AI to do?</legend><label><input type="radio" name="a" value="sort"> Pick an answer from a set list, like labels, topics or yes and no</label><label><input type="radio" name="a" value="pull"> Copy something out of a message, like an order number</label><label><input type="radio" name="a" value="write"> Write replies, chat or make content</label></fieldset>
+<fieldset><legend>How many of those calls a month?</legend><label><input type="radio" name="b" value="few"> Under 1,000</label><label><input type="radio" name="b" value="some"> 1,000 to 100,000</label><label><input type="radio" name="b" value="many"> More than 100,000</label></fieldset>
+<fieldset><legend>Where does your app run?</legend><label><input type="radio" name="c" value="server"> On a server or computer I control</label><label><input type="radio" name="c" value="edge"> Vercel, Supabase, Cloudflare or similar</label><label><input type="radio" name="c" value="tool"> Inside a no-code tool</label></fieldset></form>
+<div class="said" id="fitout" role="status" hidden><small>Will it work for you?</small><b id="f1"></b><span id="f2"></span></div></section>
+</main>
+<footer><div class="wrap"><span>&copy; 2026 Ossify</span><span><a href="docs.html">Docs</a> &nbsp;&middot;&nbsp; <a href="api.html">API</a> &nbsp;&middot;&nbsp; <a href="changelog.html">Changelog</a> &nbsp;&middot;&nbsp; <a href="license.html">License</a> &nbsp;&middot;&nbsp; <a href="privacy.html">Privacy</a></span></div></footer>
+<script src="track.js?v=42" defer></script>
+<script data-goatcounter="https://tryossify.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script type="module">
+import { read, study } from "./checkup.js?v=1";
+const $ = (i) => document.getElementById(i), pc = (v) => Math.round(v * 100) + "%";
+let share = 0;
+function tell(small, big, text, cls) { $("out").hidden = false; $("out").className = "said " + cls; $("o1").textContent = small; $("o2").textContent = big; $("o3").textContent = text; }
+function money() { const bill = Math.max(0, +$("bill").value || 0); $("sv").textContent = "$" + Math.round(bill * share * 0.95).toLocaleString() + " a month"; }
+function look(rows) {
+  $("money").hidden = $("next").hidden = true;
+  if (!rows.length) return tell("Nothing found", "We could not find messages with answers", "Name one column message and one column answer, then try again.", "no");
+  const r = study(rows); share = r.share;
+  const extra = r.repeats >= 0.01 ? " " + pc(r.repeats) + " were exact repeats." : "";
+  if (!r.sorting) return tell(rows.length.toLocaleString() + " messages checked", "Not enough sorting work in this file", "It needs at least 100 different messages for one prompt, with answers from a short list." + extra, "no");
+  tell(rows.length.toLocaleString() + " messages checked in this page", "About " + pc(r.share) + " could skip the big AI", (r.matched === null ? "" : "In this quick test those answers matched your AI " + pc(r.matched) + " of the time.") + extra, r.share > 0.2 ? "yes" : "no");
+  $("money").hidden = $("next").hidden = false; money();
+}
+async function take(f) { if (!f) return; if (f.size > 5e7) return tell("Too big", "Use a file under 50 MB", "A few thousand messages is plenty.", "no"); tell("One moment", "Checking", "", ""); await new Promise((r) => setTimeout(r, 50)); try { look(read(await f.text())); } catch { tell("Could not read it", "Try a CSV or JSON file", "From Excel, save it as CSV first.", "no"); } $("file").value = ""; }
+$("file").onchange = (e) => take(e.target.files[0]);
+for (const n of ["dragover", "dragleave", "drop"]) $("drop").addEventListener(n, (e) => { e.preventDefault(); if (n === "drop") take(e.dataTransfer.files[0]); });
+$("bill").oninput = money;
+$("sample").onclick = () => { const a = ["hi", "hello there", "hey team", "urgent", "quick question"], z = ["please help", "thanks", "asap", "", "can you look"], p = { refund: ["I want my money back", "please refund my order", "send the money back"], bug: ["the app crashes when I open it", "the page shows an error", "the button does nothing"], billing: ["I was charged twice", "my invoice is wrong", "why did my bill go up"], account: ["I cannot log in", "reset my password", "change my email address"] }, rows = []; let s = 5; const any = (l) => l[(s = (s * 48271) % 2147483647) % l.length]; for (let i = 0; i < 600; i++) { const k = any(Object.keys(p)); rows.push({ system: "", input: [any(a), any(p[k]), any(["", "since monday", "on my phone", "again", "today"]), any(z)].join(" "), output: i % 40 ? k : "other" }); } look(rows); };
+$("quiz").onchange = () => { const v = Object.fromEntries(new FormData($("quiz"))); if (!v.a || !v.b || !v.c) return; $("fitout").hidden = false;
+  const bad = v.a === "write", small = v.b === "few"; $("fitout").className = "said " + (bad ? "no" : "yes");
+  $("f1").textContent = bad ? "Probably not" : small ? "Yes, but you would save little" : "Yes, a good fit";
+  $("f2").textContent = bad ? "Ossify does not write new replies. It can reuse the reply when the same message comes back, and that is all." : (v.a === "pull" ? "Copying values out comes with version 0.8, out soon. It works when the value is in the message exactly as your AI returns it. " : "") + ({ server: "Run Ossify next to your app and change one line.", edge: "Use the one-file version, or run Ossify in your own Supabase project.", tool: "It works if the tool lets you change the OpenAI web address. If not, it will not." })[v.c] + (small ? " Under 1,000 calls a month, the bill is usually a few dollars." : ""); };
+</script>
+</body>
+</html>
