@@ -6,7 +6,8 @@ const show = (who, lab, why, cls) => { $("who").textContent = who; $("lab").text
 let turn = 0;
 async function run() {
   const text = $("msg").value.trim(), mine = ++turn;
-  if (!text) return show("Ready when you are", "Pick an example or type your own", "It answers when it is sure. When it is not, the call goes to your big AI as it does today.", "");
+  if (!text) return show("Ready when you are", "Pick an example or type your own", "It sorts bank questions into a topic. It does not chat or write replies.", "");
+  if (text.split(/\s+/).length < 3) return show("Keep going", "Type a full question", "For example: I lost my card yesterday.", "");
   try {
     if (!model) show("One moment", "Loading the model", "About 640 KB, once.", "");
     const { answer } = await load();
@@ -16,8 +17,8 @@ async function run() {
     let label;
     for (let i = 0; i < 25; i++) label = answer(text);
     const ms = Math.max(0.01, (performance.now() - began) / 25);
-    if (label) show("Answered here", nice(label), `Took ${ms < 1 ? ms.toFixed(2) : ms.toFixed(1)} ms on your device. No AI call, no cost.`, "yes");
-    else show("Not sure, so it does not guess", "Goes to your big AI", "Unclear or off-topic messages are passed on, as they are today.", "no");
+    if (label) show("Sorted here, in this topic", nice(label), `Took ${ms < 1 ? ms.toFixed(2) : ms.toFixed(1)} ms on your device. No AI call, no cost.`, "yes");
+    else show("Not sure, so it does not guess", "Goes to your big AI", "This demo only knows bank questions, like cards, payments, transfers and PINs. Anything it is unsure of is passed on.", "no");
   } catch {
     model = undefined;
     show("That did not load", "Check your connection", "Then press the button again.", "no");
