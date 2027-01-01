@@ -93,7 +93,7 @@ ossify
 ```
 
 
-It opens in your browser. Accept the [free license](license.html), pick a file and press Scan it . Keep the window you started it from open while you use it.
+It opens in your browser. Accept the [free license](license.html), pick a file and press Scan it . Ossify keeps running in the background. Run `ossify quit` to stop it, or `ossify autostart` to start it with your computer.
 
 ### Update it
 

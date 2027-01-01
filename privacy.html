@@ -33,10 +33,11 @@
 <main class="dmain" style="margin:0 auto;padding:128px 24px 40px">
 <p class="crumb">Privacy</p>
 <h1>What we see, and what we do not.</h1>
-<p class="lede">The Ossify app never sends us anything. This website counts visits without cookies.</p>
+<p class="lede">The Ossify app never sends us your messages. It sends one anonymous usage count a day, which you can turn off. This website counts visits without cookies.</p>
 <section><h2>The app</h2>
-<p>The scan runs on your own computer. Your messages, your results and your trained model stay there. There is no account and no tracking in the app.</p>
-<p>The first time, it downloads an open model from huggingface.co. The app itself comes from github.com. Those sites see that download, as with any download. The app never checks for updates. None of your messages are sent.</p>
+<p>The scan runs on your own computer. Your messages, your results and your trained model stay there. There is no account. The only thing the app sends us is the anonymous usage count described below.</p>
+<p>The first time, it downloads an open model from huggingface.co. The app itself comes from github.com. Those sites see that download, as with any download. About once a day the app asks github.com for the newest version number, so it can tell you when there is one. Set <code>OSSIFY_NO_UPDATE=1</code> to stop that. It installs an update only when you ask. None of your messages are sent.</p>
+<p>Once a day, unless you turn it off, the app sends one line to our GoatCounter: a random ID for this install, the version, the kind of computer, the mode, and a rough number of calls (0, under 100, under 1,000, under 10,000 or more). No messages, answers, prompts, names or keys. Run <code>ossify usage</code> to see the exact line, and <code>ossify usage off</code> to stop it. <code>DO_NOT_TRACK=1</code> and <code>OSSIFY_NO_USAGE=1</code> stop it too. <code>ossify share</code> only writes a file on your computer, with emails, phone, card and ID numbers blanked. Nothing is sent unless you email it to us.</p>
 <p>When you use Ossify in your app, the calls it does not answer go to your own AI provider with your own key, as they do today. <a href="docs.html#privacy">What is saved, and where</a></p></section>
 <section><h2>This website</h2>
 <p>We use GoatCounter to count visits. It sets no cookies on this site.</p>
@@ -49,7 +50,7 @@
 <p>If you email us, we have your address and what you wrote. We use it to answer you, and we do not sell or share it. Ask and we will delete it.</p>
 <p>Before the first download we ask for your company, so we know who is using Ossify. You can write &ldquo;personal&rdquo;. Your company, your email if you give it, and the file you picked go into a Google Form that only we can read. We use it to see who uses Ossify and to offer help.</p>
 <p><a href="mailto:hello@tryossify.com?subject=Privacy">hello@tryossify.com</a></p>
-<p style="color:var(--dim);font-size:.92rem">Last changed December 24, 2026.</p></section>
+<p style="color:var(--dim);font-size:.92rem">Last changed January 1, 2027.</p></section>
 </main>
 <footer><div class="wrap"><span>&copy; 2026 Ossify</span><span><a href="docs.html">Docs</a> &nbsp;&middot;&nbsp; <a href="api.html">API</a> &nbsp;&middot;&nbsp; <a href="changelog.html">Changelog</a> &nbsp;&middot;&nbsp; <a href="license.html">License</a> &nbsp;&middot;&nbsp; <a href="privacy.html">Privacy</a></span></div></footer>
 <script src="track.js?v=38" defer></script>
