@@ -44,153 +44,127 @@ Next: Download and install →
 
 ## Download and install
 
-Free Nothing else to install No account Runs on your computer 
+Pick your computer. Open the file, and Ossify starts by itself and shows your dashboard. You do not need Python or a Terminal.
 
-Pick your computer. Each download has everything inside it, so you do not need Python or anything else.
+WindowsWindows 10 or 11, 64-bit
 
-Windows Windows 10 or 11, 64-bit 
-[Download for Windows](https://github.com/3arnv/ossify-site/releases/latest/download/ossify-windows-x64-setup.exe)
+[Download for Windows](https://github.com/3arnv/ossify-site/releases/latest/download/ossify-small-windows-x64-setup.exe)
+Open the file and follow the steps. If Windows says it protected your PC, press More info, then Run anyway.
 
-Open the file and follow the steps. Ossify is then in your Start menu.
+MacApple chip (M1 or newer), macOS 14 or newer
 
-Mac Apple chip (M1 or newer), macOS 14 or newer 
+[Download for Mac](https://github.com/3arnv/ossify-site/releases/latest/download/ossify-macos-arm64.dmg)
+Open it and drag Ossify to Applications. The first time, macOS blocks it: see how to open it.
 
+LinuxUbuntu and Debian, 64-bit
 
-```
-curl -fsSL https://tryossify.com/install.sh | sh
-```
+[Download for Linux](https://github.com/3arnv/ossify-site/releases/latest/download/ossify-linux-x64.deb)
+Open the file and press Install. On ARM, get [this one](https://github.com/3arnv/ossify-site/releases/latest/download/ossify-linux-arm64.deb). For other kinds of Linux, use the line below.
 
-
-Open the Terminal app, paste this and press Return. Then type `ossify`.
-
-Linux Intel, AMD or ARM, 64-bit, glibc 2.28 or newer 
-
-
-```
-curl -fsSL https://tryossify.com/install.sh | sh
-```
-
-
-Works on Ubuntu 20.04, Debian 10, RHEL 8 and anything newer. Then type `ossify`.
-
-Docker For servers, Intel Macs and Alpine Linux 
-
+DockerFor servers, Intel Macs and Alpine Linux
 
 ```
 docker build -t ossify https://tryossify.com/Dockerfile
 ```
 
+Then follow Run it with Docker.
 
-Then follow Run it with Docker .
-
-The download is about 250 MB. The first time you train, Ossify also gets an open base model of about 130 MB. Leave about 2 GB free.
-
-### Open it
-
+### Or use one line
 
 ```
-ossify
+curl -fsSL https://tryossify.com/install.sh | sh
 ```
 
+For Mac and Linux. It installs Ossify and opens your dashboard. macOS does not block this one.
 
-It opens in your browser. Accept the [free license](license.html), pick a file and press Scan it . Keep the window you started it from open while you use it.
+### Open it on a Mac the first time
+
+- Open Ossify from Applications. macOS says it could not check it. Press Done, not Move to Trash.
+- Open System Settings, then Privacy & Security, and scroll down to Security.
+- Next to the line about Ossify, press Open Anyway, and type your Mac password.
+
+You do this once. It happens because Ossify is not signed with a paid Apple account yet. Only do it for a file you got from this page.
+
+### What you get
+
+The download is about 35 to 50 MB. It opens in your browser, runs quietly in the background, and keeps everything in the `Ossify` folder in your home folder. In Settings you can get a bigger model that answers more calls. That is about 200 MB, and 130 MB more the first time it learns.
+
+To open your dashboard again, open Ossify like any app, or type `ossify`.
 
 ### Update it
 
-Run the same install step again. Your trained models and files stay. Ossify never updates by itself and never checks for updates. New versions are in the [changelog](changelog.html).
+When there is a new version, Settings on your dashboard shows an Update button. Or type `ossify update`. Nothing updates without you.
 
 ### Remove it
 
-On Windows, use Settings → Apps . On Mac and Linux:
-
-
-```
-rm -rf ~/.local/share/ossify ~/.local/bin/ossify
-```
-
-
-Your own files are in the `Ossify` folder in your home folder, or wherever you ran it. Settings are in `~/.ossify`, and the base model is in `~/.cache/huggingface`.
+Press Uninstall in Settings, or type `ossify uninstall`. It puts your apps back the way they were first. Add `--data` to also delete your messages and everything it learned.
 
 ### Check the file is the real one
 
 The Mac and Linux installer checks this for you. For a file you downloaded yourself, compare it with the official [list of checksums](https://github.com/3arnv/ossify-site/releases/latest/download/SHA256SUMS):
 
+Get the checksumTerminalPowerShell
 
 ```
 sha256sum ossify-linux-x64.tar.gz        # Linux
 shasum -a 256 ossify-macos-arm64.tar.gz  # Mac
 ```
 
-
-
 ```
 Get-FileHash ossify-windows-x64-setup.exe
 ```
 
-
 ### Direct downloads
 
-Computer | File 
+Computer | Small | With the bigger model
 
-Windows, 64-bit | [ossify-windows-x64-setup.exe](https://github.com/3arnv/ossify-site/releases/latest/download/ossify-windows-x64-setup.exe) 
-
-Mac, Apple chip | [ossify-macos-arm64.tar.gz](https://github.com/3arnv/ossify-site/releases/latest/download/ossify-macos-arm64.tar.gz) 
-
-Linux, Intel or AMD | [ossify-linux-x64.tar.gz](https://github.com/3arnv/ossify-site/releases/latest/download/ossify-linux-x64.tar.gz) 
-
-Linux, ARM | [ossify-linux-arm64.tar.gz](https://github.com/3arnv/ossify-site/releases/latest/download/ossify-linux-arm64.tar.gz) 
-
-On a Mac, use the Terminal line above. A file downloaded with a browser gets blocked by macOS, because Ossify is not signed by Apple yet. The Terminal line does not have that problem.
-
-Next: Quick start → 
+Windows, 64-bit | [ossify-small-windows-x64-setup.exe](https://github.com/3arnv/ossify-site/releases/latest/download/ossify-small-windows-x64-setup.exe) | [ossify-windows-x64-setup.exe](https://github.com/3arnv/ossify-site/releases/latest/download/ossify-windows-x64-setup.exe)
+Mac, Apple chip | [ossify-macos-arm64.dmg](https://github.com/3arnv/ossify-site/releases/latest/download/ossify-macos-arm64.dmg) | [ossify-macos-arm64.tar.gz](https://github.com/3arnv/ossify-site/releases/latest/download/ossify-macos-arm64.tar.gz)
+Linux, Intel or AMD | [ossify-linux-x64.deb](https://github.com/3arnv/ossify-site/releases/latest/download/ossify-linux-x64.deb) | [ossify-linux-x64.tar.gz](https://github.com/3arnv/ossify-site/releases/latest/download/ossify-linux-x64.tar.gz)
+Linux, ARM | [ossify-linux-arm64.deb](https://github.com/3arnv/ossify-site/releases/latest/download/ossify-linux-arm64.deb) | [ossify-linux-arm64.tar.gz](https://github.com/3arnv/ossify-site/releases/latest/download/ossify-linux-arm64.tar.gz)
 
 ## Quick start
 
-About 15 minutes CSV, Excel or JSON Nothing is sent anywhere 
+- 
 
-- ### Get a file of past messages
+### Connect your app
 
-It needs two columns: the message, and the answer your AI gave. At least 100 different messages, and about 8 for each category. No file? Press Try it with made-up tickets in the app, or use the [sample data](download/sample-tickets.csv).
+On your dashboard press Connect an app and pick the folder your code is in. Ossify finds where your app talks to OpenAI or Claude and shows you the lines it will change. Press Make these changes, then restart your app. One button puts it all back.
 
-- ### Scan it
+- 
 
+### Watch
 
-```
-ossify tickets.csv
-```
+Your AI still answers everything. After 100 calls Ossify learns, and your dashboard shows what it could have answered. Have past messages? Drop them in and skip the wait.
 
+- 
 
-Or type `ossify` and do it in your browser. Training takes about 10 to 15 minutes. Every number in the result comes from messages the model had not seen when it answered them.
+### Turn it on
 
-- ### Read the result
+When the numbers look good, press Turn on. Press it again to go back to watching.
 
+Only looking? Press Try it with fake data.
 
-```
-task 1: 1,422 different examples, tested on 1,422 it had not seen
-  code           41%, matched your answers 100%
-  small model    52%, matched your answers 95%
-  big AI          7%
-calls kept off the big AI: 93%
-```
+It learns from prompts that pick an answer from a short list, and from prompts that copy something out of the message, like an order number. Everything else goes to your AI as today.
 
+### Settings worth knowing
 
-This one is from the made-up tickets. 93% is the share of calls you could stop paying for. The report holds only numbers and category names, so you can share it.
+Setting | What it does
 
-- ### Pick how to use it
+How careful should it be? | Save more, Balanced, or Fewer mistakes.
+Try a cheaper AI first | For calls Ossify is not sure about, it tries your provider's small model. It compares the two on 30 calls first, and only uses the small one if they match. OpenAI and Claude only.
+Reuse repeated replies | The same message gets the same reply for a day. Small changes such as capitals or “please” still count as the same.
+Keep saved messages for | Deletes old messages by itself after 7, 30 or 90 days.
 
-Get the file gives you the no-server file . Start shadow mode starts the full version .
+### Scan a file in detail
 
-### Get your real savings number
-
-In the app, fill in how many of these calls you make a month and what they cost you. In the terminal, add your calls and your AI's prices in dollars per million tokens:
-
+In Settings press Scan a file in detail, or type:
 
 ```
 ossify tickets.csv --calls 500000 --price-in 2 --price-out 10
 ```
 
-
-Next: No server: one code file → 
+It needs the message and the answer your AI gave, at least 100 different messages, and about 8 for each category. You get a full report, and you can get the no-server file. Try it with the [sample data](download/sample-tickets.csv).
 
 ## No server: one code file
 
@@ -483,12 +457,22 @@ Next: Recipes →
 
 ## Recipes
 
-Copy, paste, change the model name 
+### LangChain in Python
+
+Get the helper file with `ossify connect python`, then give its client to LangChain. If Ossify is down, calls go straight to your AI.
+
+```
+from ossify_skip import http_client
+llm = ChatOpenAI(model="gpt-6.2-sol", http_client=http_client())
+```
+
+### n8n
+
+In n8n open your OpenAI credential and set Base URL to where Ossify runs, ending in `/v1`. If n8n is not on the same computer, run Ossify on a server. If Ossify stops, these calls stop too.
 
 Each one sends the same calls you make today through Ossify.
 
 ### LangChain
-
 
 ```
 from langchain_openai import ChatOpenAI
@@ -501,9 +485,7 @@ reply = llm.invoke([
 print(reply.content)
 ```
 
-
 ### Vercel AI SDK
-
 
 ```
 import { createOpenAI } from "@ai-sdk/openai";
@@ -519,9 +501,7 @@ const { text } = await generateText({
 console.log(text);
 ```
 
-
 ### Instructor
-
 
 ```
 from typing import Literal
@@ -530,10 +510,8 @@ import instructor
 from openai import OpenAI
 from pydantic import BaseModel
 
-
 class Ticket(BaseModel):
     category: Literal["billing", "bug", "refund", "account"]
-
 
 client = instructor.from_openai(OpenAI(base_url="http://127.0.0.1:8787/v1"))
 ticket = client.chat.completions.create(
@@ -547,9 +525,7 @@ ticket = client.chat.completions.create(
 print(ticket.category)
 ```
 
-
 ### LiteLLM
-
 
 ```
 import litellm
@@ -565,11 +541,9 @@ reply = litellm.completion(
 print(reply.choices[0].message.content)
 ```
 
-
 ### Supabase Edge Function
 
 No server needed. Put `ossify.ts` next to your function.
-
 
 ```
 import { sort } from "./ossify.ts";
@@ -593,9 +567,7 @@ Deno.serve(async (request) => {
 });
 ```
 
-
 ### Next.js or Vercel
-
 
 ```
 import OpenAI from "openai";
@@ -617,9 +589,7 @@ export async function POST(request: Request) {
 }
 ```
 
-
 ### Cloudflare Worker
-
 
 ```
 import { sort } from "./ossify.js";
@@ -643,9 +613,7 @@ export default {
 };
 ```
 
-
 ### FastAPI
-
 
 ```
 from fastapi import FastAPI
@@ -656,7 +624,6 @@ app = FastAPI()
 client = AsyncOpenAI()
 PROMPT = "Label the support ticket as billing, bug, refund or account. Reply with the label only."
 
-
 async def ask_my_ai(message):
     reply = await client.chat.completions.create(
         model="your-model",
@@ -664,14 +631,10 @@ async def ask_my_ai(message):
     )
     return reply.choices[0].message.content
 
-
 @app.post("/label")
 async def label(ticket: dict):
     return {"label": await sort_async(ticket["message"], lambda: ask_my_ai(ticket["message"]))}
 ```
-
-
-Next: Run it with Docker → 
 
 ## Run it with Docker
 
@@ -1181,33 +1144,30 @@ Next: Your data →
 
 ## Your data
 
-What you run | Where your messages go 
+What you run | Where your messages go
 
-Scan, export, prepare | Nowhere. They run entirely on your computer. 
+Scan, export, prepare, connect an app | Nowhere. They run entirely on your computer.
 
-`label` | To your own AI provider, with your own key. 
+`label` | To your own AI provider, with your own key.
 
-The no-server file | Unsure calls and double-checks go to your AI provider, as today. 
+The no-server file | Unsure calls and double-checks go to your AI provider, as today.
 
-`serve` | Unsure calls and double-checks go to your AI provider, as today. Calls it passes on are saved to `logs.jsonl` on your machine unless you use `--no-log`. Emails, phone, card and ID numbers are blanked out first . 
+`serve` | Unsure calls and double-checks go to your AI provider, as today. Calls it passes on are saved to `logs.jsonl` on your machine unless you use `--no-log`. Emails, phone, card and ID numbers are [blanked out first](api.html#hidden).
 
 Keep these private. `logs.jsonl`, `logs.jsonl.misses` and the `out` folder can hold customer text.
 
 ### What it connects to
 
-When | Where 
+When | Where
 
-You install or update | `github.com` and `tryossify.com` 
+Once a day, if you leave usage counts on | `tryossify.goatcounter.com`: a random ID for this install, the version, the kind of computer, watching or on, and a rough number of calls. Never messages, answers, prompts or names
+Once a day, when your dashboard is open | `api.github.com`, to see if there is a new version
+You install or update | `github.com` and `tryossify.com`
+The first time you train | `huggingface.co`, to get the base model
+`serve` and `label` | Your AI provider only, and your alert address if you set one
+Everything else | Nothing. It works with the internet off
 
-The first time you train | `huggingface.co`, to get the base model 
-
-`serve` and `label` | Your AI provider only, and your alert address if you set one 
-
-Everything else | Nothing. It works with the internet off 
-
-Ossify never sends anything to us. It has no account, no tracking and no update check. What this website counts is on the [privacy page](privacy.html).
-
-Next: Languages → 
+Usage counts are on until you turn them off, in Settings or with `ossify usage off`. Your messages are never sent to us by the app. If you want to help us improve it, `ossify share` makes a file with emails, numbers and keys blanked. Names are not blanked, so read it first. Nothing is sent unless you email it. What this website counts is on the [privacy page](privacy.html).
 
 ## Languages
 

@@ -71,7 +71,7 @@ $("sample").onclick = () => { const a = ["hi", "hello there", "hey team", "urgen
 $("quiz").onchange = () => { const v = Object.fromEntries(new FormData($("quiz"))); if (!v.a || !v.b || !v.c) return; $("fitout").hidden = false;
   const bad = v.a === "write", small = v.b === "few"; $("fitout").className = "said " + (bad ? "no" : "yes");
   $("f1").textContent = bad ? "Probably not" : small ? "Yes, but you would save little" : "Yes, a good fit";
-  $("f2").textContent = bad ? "Ossify does not write new replies. It can reuse the reply when the same message comes back, and that is all." : (v.a === "pull" ? "Copying values out comes with version 0.8, out soon. It works when the value is in the message exactly as your AI returns it. " : "") + ({ server: "Run Ossify next to your app and change one line.", edge: "Use the one-file version, or run Ossify in your own Supabase project.", tool: "It works if the tool lets you change the OpenAI web address. If not, it will not." })[v.c] + (small ? " Under 1,000 calls a month, the bill is usually a few dollars." : ""); };
+  $("f2").textContent = bad ? "Ossify does not write new replies. It can reuse the reply when the same message comes back, and that is all." : (v.a === "pull" ? "Copying values out works when the value is in the message exactly as your AI returns it. " : "") + ({ server: "Run Ossify next to your app and change one line.", edge: "Use the one-file version, or run Ossify in your own Supabase project.", tool: "It works if the tool lets you change the OpenAI web address. If not, it will not." })[v.c] + (small ? " Under 1,000 calls a month, the bill is usually a few dollars." : ""); };
 </script>
 </body>
 </html>

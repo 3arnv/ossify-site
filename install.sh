@@ -27,7 +27,8 @@ fi
 
 for tool in tar gzip awk; do has "$tool" || stop "this needs $tool. Install it, then run this again"; done
 
-name="ossify-$os-$cpu.tar.gz"
+name="ossify-small-$os-$cpu.tar.gz"
+[ -z "${OSSIFY_FULL:-}" ] || name="ossify-$os-$cpu.tar.gz"
 case "$TO" in ""|/|"$HOME"|"$HOME/") stop "pick a folder of its own for OSSIFY_INSTALL_DIR" ;; esac
 mkdir -p "$(dirname "$TO")" "$BIN"
 work="$(mktemp -d "$(dirname "$TO")/.ossify-new.XXXXXX")"
@@ -40,7 +41,7 @@ get() {
   else stop "this needs curl or wget"; fi
 }
 
-printf 'Getting Ossify for %s %s (about 250 MB)\n' "$os" "$cpu"
+printf 'Getting Ossify for %s %s \n' "$os" "$cpu"
 get "$FROM/$name" "$work/$name" || stop "could not download $FROM/$name"
 get "$FROM/SHA256SUMS" "$work/sums" 2>/dev/null || stop "could not download the checksums"
 want="$(awk -v n="$name" '$2 == n || $2 == "*" n { print $1 }' "$work/sums")"
@@ -58,10 +59,10 @@ ln -sf "$TO/ossify" "$BIN/ossify"
 printf 'Installed %s\n' "$("$BIN/ossify" --version)"
 
 case ":$PATH:" in
-  *":$BIN:"*) printf '\nStart it with:\n\n  ossify\n\n' ;;
+  *":$BIN:"*) ;;
   *)
     case "${SHELL:-}" in */zsh) rc="$HOME/.zshrc" ;; */bash) [ "$os" = macos ] && rc="$HOME/.bash_profile" || rc="$HOME/.bashrc" ;; *) rc="$HOME/.profile" ;; esac
     line="export PATH=\"$BIN:\$PATH\""
-    if [ -z "${OSSIFY_NO_PATH:-}" ] && ! grep -qsF "$line" "$rc"; then printf '\n%s\n' "$line" >> "$rc"; printf 'Added %s to your PATH in %s\n' "$BIN" "$rc"; fi
-    printf '\nOpen a new terminal and start it with:\n\n  ossify\n\nOr start it right now with:\n\n  %s/ossify\n\n' "$BIN" ;;
+    if [ -z "${OSSIFY_NO_PATH:-}" ] && ! grep -qsF "$line" "$rc"; then printf '\n%s\n' "$line" >> "$rc"; printf 'Added %s to your PATH in %s, for new terminals\n' "$BIN" "$rc"; fi ;;
 esac
+if [ -n "${OSSIFY_NO_START:-}" ]; then printf '\nOpen it with:\n\n  %s/ossify\n\n' "$BIN"; else printf '\n'; "$BIN/ossify"; fi

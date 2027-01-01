@@ -27,7 +27,7 @@ f) Give or sell a Code File by itself, outside an app.
 Your data, your examples, your reports, the answers you get, and the parts of a Code File learned from your examples are yours. Ossify itself stays owned by the copyright holder. This license lets you use it. It does not sell it to you.
 
 4. YOUR DATA
-Ossify runs on your computers and sends no data to the copyright holder. It saves examples and calls on your computer, and they may contain private text, so protect them. Calls it does not answer, and the ones it double-checks, go to the AI provider you choose, under that provider's terms. The base model is downloaded from Hugging Face the first time you train. You are responsible for having the right to use the data you give it.
+Ossify runs on your computers and sends no data to the copyright holder except anonymous usage counts, which hold no messages and which you can turn off with: ossify usage off. Anything else reaches the copyright holder only if you send it. It saves examples and calls on your computer, and they may contain private text, so protect them. Calls it does not answer, and the ones it double-checks, go to the AI provider you choose, under that provider's terms. The base model is downloaded from Hugging Face the first time you train. You are responsible for having the right to use the data you give it.
 
 5. OTHER PEOPLE'S PARTS
 Some parts of Ossify were made by others and keep their own licenses, which are listed in THIRD_PARTY.txt. For those parts, their licenses apply instead of this one.

@@ -21,7 +21,7 @@
 <meta name="twitter:description" content="How to install Ossify, scan your AI calls, add it to your app with no server, or run the full version beside it.">
 <meta name="twitter:image" content="https://tryossify.com/og.png">
 <link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=43">
+<link rel="stylesheet" href="style.css?v=44">
 <link rel="stylesheet" href="docs.css?v=40">
 </head>
 <body class="dp">
@@ -100,51 +100,54 @@
 <section id="install" data-k="Start">
 <h2>Download and install</h2>
 <div class="chips"><span>Free</span><span>Nothing else to install</span><span>No account</span><span>Runs on your computer</span></div>
-<p>Pick your computer. Each download has everything inside it, so you do not need Python or anything else.</p>
+<p>Pick your computer. Open the file, and Ossify starts by itself and shows your dashboard. You do not need Python or a Terminal.</p>
 <div class="oses">
 <div class="os" id="windows"><b>Windows</b><small>Windows 10 or 11, 64-bit</small>
-<a class="p" href="https://github.com/3arnv/ossify-site/releases/latest/download/ossify-windows-x64-setup.exe">Download for Windows</a>
-<p>Open the file and follow the steps. Ossify is then in your Start menu.</p></div>
+<a class="p" href="https://github.com/3arnv/ossify-site/releases/latest/download/ossify-small-windows-x64-setup.exe">Download for Windows</a>
+<p>Open the file and follow the steps. If Windows says it protected your PC, press <b>More info</b>, then <b>Run anyway</b>.</p></div>
 <div class="os" id="mac"><b>Mac</b><small>Apple chip (M1 or newer), macOS 14 or newer</small>
-<div class="code" data-lang="Terminal"><pre tabindex="0"><code>curl -fsSL https://tryossify.com/install.sh | sh</code></pre></div>
-<p>Open the <b>Terminal</b> app, paste this and press Return. Then type <code>ossify</code>.</p></div>
-<div class="os" id="linux"><b>Linux</b><small>Intel, AMD or ARM, 64-bit, glibc 2.28 or newer</small>
-<div class="code" data-lang="Terminal"><pre tabindex="0"><code>curl -fsSL https://tryossify.com/install.sh | sh</code></pre></div>
-<p>Works on Ubuntu 20.04, Debian 10, RHEL 8 and anything newer. Then type <code>ossify</code>.</p></div>
+<a class="p" href="https://github.com/3arnv/ossify-site/releases/latest/download/ossify-macos-arm64.dmg">Download for Mac</a>
+<p>Open it and drag Ossify to Applications. The first time, macOS blocks it: see <a href="#macopen">how to open it</a>.</p></div>
+<div class="os" id="linux"><b>Linux</b><small>Ubuntu and Debian, 64-bit</small>
+<a class="p" href="https://github.com/3arnv/ossify-site/releases/latest/download/ossify-linux-x64.deb">Download for Linux</a>
+<p>Open the file and press Install. On ARM, get <a href="https://github.com/3arnv/ossify-site/releases/latest/download/ossify-linux-arm64.deb">this one</a>. For other kinds of Linux, use the line below.</p></div>
 <div class="os" id="dockerbox"><b>Docker</b><small>For servers, Intel Macs and Alpine Linux</small>
 <div class="code" data-lang="Terminal"><pre tabindex="0"><code>docker build -t ossify https://tryossify.com/Dockerfile</code></pre></div>
 <p>Then follow <a href="#docker">Run it with Docker</a>.</p></div>
 </div>
-<p>The download is about 250 MB. The first time you train, Ossify also gets an open base model of about 130 MB. Leave about 2 GB free.</p>
-<h3>Open it</h3>
-<div class="code" data-lang="Terminal"><pre tabindex="0"><code>ossify</code></pre></div>
-<p>It opens in your browser. Accept the <a href="license.html">free license</a>, pick a file and press <b>Scan it</b>. Keep the window you started it from open while you use it.</p>
+<h3>Or use one line</h3>
+<div class="code" data-lang="Terminal"><pre tabindex="0"><code>curl -fsSL https://tryossify.com/install.sh | sh</code></pre></div>
+<p>For Mac and Linux. It installs Ossify and opens your dashboard. macOS does not block this one.</p>
+<h3 id="macopen">Open it on a Mac the first time</h3>
+<ol class="plain"><li>Open Ossify from Applications. macOS says it could not check it. Press <b>Done</b>, not Move to Trash.</li><li>Open <b>System Settings</b>, then <b>Privacy &amp; Security</b>, and scroll down to Security.</li><li>Next to the line about Ossify, press <b>Open Anyway</b>, and type your Mac password.</li></ol>
+<p>You do this once. It happens because Ossify is not signed with a paid Apple account yet. Only do it for a file you got from this page.</p>
+<h3>What you get</h3>
+<p>The download is about 35 to 50 MB. It opens in your browser, runs quietly in the background, and keeps everything in the <code>Ossify</code> folder in your home folder. In <b>Settings</b> you can get a bigger model that answers more calls. That is about 200 MB, and 130 MB more the first time it learns.</p>
+<p>To open your dashboard again, open Ossify like any app, or type <code>ossify</code>.</p>
 <h3>Update it</h3>
-<p>Run the same install step again. Your trained models and files stay. Ossify never updates by itself and never checks for updates. New versions are in the <a href="changelog.html">changelog</a>.</p>
+<p>When there is a new version, <b>Settings</b> on your dashboard shows an <b>Update</b> button. Or type <code>ossify update</code>. Nothing updates without you.</p>
 <h3>Remove it</h3>
-<p>On Windows, use <b>Settings</b> &rarr; <b>Apps</b>. On Mac and Linux:</p>
-<div class="code" data-lang="Terminal"><pre tabindex="0"><code>rm -rf ~/.local/share/ossify ~/.local/bin/ossify</code></pre></div>
-<p>Your own files are in the <code>Ossify</code> folder in your home folder, or wherever you ran it. Settings are in <code>~/.ossify</code>, and the base model is in <code>~/.cache/huggingface</code>.</p>
+<p>Press <b>Uninstall</b> in Settings, or type <code>ossify uninstall</code>. It puts your apps back the way they were first. Add <code>--data</code> to also delete your messages and everything it learned.</p>
 <h3 id="verify">Check the file is the real one</h3>
 <p>The Mac and Linux installer checks this for you. For a file you downloaded yourself, compare it with the official <a href="https://github.com/3arnv/ossify-site/releases/latest/download/SHA256SUMS">list of checksums</a>:</p>
 <div class="tabs"><div class="th"><b>Get the checksum</b><span><button type="button" data-l="terminal" class=on>Terminal</button><button type="button" data-l="powershell">PowerShell</button></span></div><pre tabindex="0" data-l="terminal"><code>sha256sum ossify-linux-x64.tar.gz        # Linux
 shasum -a 256 ossify-macos-arm64.tar.gz  # Mac</code></pre><pre tabindex="0" data-l="powershell" hidden><code>Get-FileHash ossify-windows-x64-setup.exe</code></pre></div>
 <h3>Direct downloads</h3>
-<table class="t"><thead><tr><th>Computer</th><th>File</th></tr></thead><tbody><tr><td>Windows, 64-bit</td><td><a href="https://github.com/3arnv/ossify-site/releases/latest/download/ossify-windows-x64-setup.exe">ossify-windows-x64-setup.exe</a></td></tr><tr><td>Mac, Apple chip</td><td><a href="https://github.com/3arnv/ossify-site/releases/latest/download/ossify-macos-arm64.tar.gz">ossify-macos-arm64.tar.gz</a></td></tr><tr><td>Linux, Intel or AMD</td><td><a href="https://github.com/3arnv/ossify-site/releases/latest/download/ossify-linux-x64.tar.gz">ossify-linux-x64.tar.gz</a></td></tr><tr><td>Linux, ARM</td><td><a href="https://github.com/3arnv/ossify-site/releases/latest/download/ossify-linux-arm64.tar.gz">ossify-linux-arm64.tar.gz</a></td></tr></tbody></table>
-<div class="callout warn"><b>On a Mac, use the Terminal line above.</b> A file downloaded with a browser gets blocked by macOS, because Ossify is not signed by Apple yet. The Terminal line does not have that problem.</div>
+<table class="t"><thead><tr><th>Computer</th><th>Small</th><th>With the bigger model</th></tr></thead><tbody><tr><td>Windows, 64-bit</td><td><a href="https://github.com/3arnv/ossify-site/releases/latest/download/ossify-small-windows-x64-setup.exe">ossify-small-windows-x64-setup.exe</a></td><td><a href="https://github.com/3arnv/ossify-site/releases/latest/download/ossify-windows-x64-setup.exe">ossify-windows-x64-setup.exe</a></td></tr><tr><td>Mac, Apple chip</td><td><a href="https://github.com/3arnv/ossify-site/releases/latest/download/ossify-macos-arm64.dmg">ossify-macos-arm64.dmg</a></td><td><a href="https://github.com/3arnv/ossify-site/releases/latest/download/ossify-macos-arm64.tar.gz">ossify-macos-arm64.tar.gz</a></td></tr><tr><td>Linux, Intel or AMD</td><td><a href="https://github.com/3arnv/ossify-site/releases/latest/download/ossify-linux-x64.deb">ossify-linux-x64.deb</a></td><td><a href="https://github.com/3arnv/ossify-site/releases/latest/download/ossify-linux-x64.tar.gz">ossify-linux-x64.tar.gz</a></td></tr><tr><td>Linux, ARM</td><td><a href="https://github.com/3arnv/ossify-site/releases/latest/download/ossify-linux-arm64.deb">ossify-linux-arm64.deb</a></td><td><a href="https://github.com/3arnv/ossify-site/releases/latest/download/ossify-linux-arm64.tar.gz">ossify-linux-arm64.tar.gz</a></td></tr></tbody></table>
 <a class="nxt" href="#quickstart"><span>Next: Quick start</span><i>&rarr;</i></a>
 </section>
 <section id="quickstart" data-k="Start">
 <h2>Quick start</h2>
-<div class="chips"><span>About 15 minutes</span><span>CSV, Excel or JSON</span><span>Nothing is sent anywhere</span></div>
-<ol class="steps"><li><h3>Get a file of past messages</h3><p>It needs two columns: the message, and the answer your AI gave. At least 100 different messages, and about 8 for each category. No file? Press <b>Try it with made-up tickets</b> in the app, or use the <a href="download/sample-tickets.csv" download>sample data</a>.</p></li><li><h3>Scan it</h3><div class="code" data-lang="Terminal"><pre tabindex="0"><code>ossify tickets.csv</code></pre></div><p>Or type <code>ossify</code> and do it in your browser. Training takes about 10 to 15 minutes. Every number in the result comes from messages the model had not seen when it answered them.</p></li><li><h3>Read the result</h3><div class="code" data-lang="What you see"><pre tabindex="0"><code>task 1: 1,422 different examples, tested on 1,422 it had not seen
-  code           41%, matched your answers 100%
-  small model    52%, matched your answers 95%
-  big AI          7%
-calls kept off the big AI: 93%</code></pre></div><p>This one is from the made-up tickets. <b>93%</b> is the share of calls you could stop paying for. The report holds only numbers and category names, so you can share it.</p></li><li><h3>Pick how to use it</h3><p><b>Get the file</b> gives you the <a href="#noserver">no-server file</a>. <b>Start shadow mode</b> starts the <a href="#connect">full version</a>.</p></li></ol>
-<h3>Get your real savings number</h3>
-<p>In the app, fill in how many of these calls you make a month and what they cost you. In the terminal, add your calls and your AI's prices in dollars per million tokens:</p>
+<div class="chips"><span>About 5 minutes</span><span>No code to write</span><span>Your AI still answers until you say so</span></div>
+<ol class="steps"><li><h3>Connect your app</h3><p>On your dashboard press <b>Connect an app</b> and pick the folder your code is in. Ossify finds where your app talks to OpenAI or Claude and shows you the lines it will change. Press <b>Make these changes</b>, then restart your app. One button puts it all back.</p></li><li><h3>Watch</h3><p>Your AI still answers everything. After 100 calls Ossify learns, and your dashboard shows what it could have answered. Have past messages? Drop them in and skip the wait.</p></li><li><h3>Turn it on</h3><p>When the numbers look good, press <b>Turn on</b>. Press it again to go back to watching.</p></li></ol>
+<p>Only looking? Press <b>Try it with fake data</b>.</p>
+<p>It learns from prompts that pick an answer from a short list, and from prompts that copy something out of the message, like an order number. Everything else goes to your AI as today.</p>
+<h3>Settings worth knowing</h3>
+<table class="t"><thead><tr><th>Setting</th><th>What it does</th></tr></thead><tbody><tr><td>How careful should it be?</td><td>Save more, Balanced, or Fewer mistakes.</td></tr><tr><td>Try a cheaper AI first</td><td>For calls Ossify is not sure about, it tries your provider's small model. It compares the two on 30 calls first, and only uses the small one if they match. OpenAI and Claude only.</td></tr><tr><td>Reuse repeated replies</td><td>The same message gets the same reply for a day. Small changes such as capitals or &ldquo;please&rdquo; still count as the same.</td></tr><tr><td>Keep saved messages for</td><td>Deletes old messages by itself after 7, 30 or 90 days.</td></tr></tbody></table>
+<h3>Scan a file in detail</h3>
+<p>In Settings press <b>Scan a file in detail</b>, or type:</p>
 <div class="code" data-lang="Terminal"><pre tabindex="0"><code>ossify tickets.csv --calls 500000 --price-in 2 --price-out 10</code></pre></div>
+<p>It needs the message and the answer your AI gave, at least 100 different messages, and about 8 for each category. You get a full report, and you can get the <a href="#noserver">no-server file</a>. Try it with the <a href="download/sample-tickets.csv" download>sample data</a>.</p>
 <a class="nxt" href="#noserver"><span>Next: No server: one code file</span><i>&rarr;</i></a>
 </section>
 <section id="noserver" data-k="Put it in your app">
@@ -283,6 +286,12 @@ client = genai.Client(http_options={<span class="xs">"base_url"</span>: <span cl
 </section>
 <section id="recipes" data-k="Put it in your app">
 <h2>Recipes</h2>
+<h3>LangChain in Python</h3>
+<p>Get the helper file with <code>ossify connect python</code>, then give its client to LangChain. If Ossify is down, calls go straight to your AI.</p>
+<div class="code" data-lang="Python"><pre tabindex="0"><code>from ossify_skip import http_client
+llm = ChatOpenAI(model="gpt-6.2-sol", http_client=http_client())</code></pre></div>
+<h3>n8n</h3>
+<p>In n8n open your OpenAI credential and set <b>Base URL</b> to where Ossify runs, ending in <code>/v1</code>. If n8n is not on the same computer, <a href="#server">run Ossify on a server</a>. If Ossify stops, these calls stop too.</p>
 <div class="chips"><span>Copy, paste, change the model name</span></div>
 <p>Each one sends the same calls you make today through Ossify.</p>
 <h3>LangChain</h3>
@@ -596,7 +605,7 @@ ossify label messages.txt --prompt prompt.txt --model your-model</code></pre></d
 <section id="trouble" data-k="Reference">
 <h2>Fix a problem</h2>
 <h3>Installing</h3>
-<div class="qa"><details><summary>Windows says it protected your PC</summary><p>Press <b>More info</b>, then <b>Run anyway</b>. Windows shows this for programs that are not signed with a paid certificate, and Ossify does not have one yet. You can <a href='#verify'>check the file</a> first.</p></details><details><summary>Mac says Apple could not check it, or that it is damaged</summary><p>You opened a file downloaded with a browser. Delete it and use the <a href='#mac'>Terminal line</a> instead.</p></details><details><summary>&ldquo;ossify: command not found&rdquo;</summary><p>Open a new terminal window. If it still happens on Mac or Linux, run <code>~/.local/bin/ossify</code>.</p></details><details><summary>My Mac has an Intel chip</summary><p>The Mac version needs an Apple chip. <a href='#docker'>Docker</a> works on Intel Macs.</p></details><details><summary>It says the download does not match its checksum</summary><p>The download was cut off or changed on the way. Nothing was installed. Run it again, and try another network if it keeps happening.</p></details><details><summary>My company blocks the download</summary><p>Ossify needs <code>github.com</code> for the program and <code>huggingface.co</code> for the base model. See <a href='api.html#env'>the settings for company networks</a>.</p></details></div>
+<div class="qa"><details><summary>Windows says it protected your PC</summary><p>Press <b>More info</b>, then <b>Run anyway</b>. Windows shows this for programs that are not signed with a paid certificate, and Ossify does not have one yet. You can <a href='#verify'>check the file</a> first.</p></details><details><summary>Mac says Apple could not check it, or that it is damaged</summary><p>Follow <a href='#macopen'>these three steps</a>, or install it with the one line above.</p></details><details><summary>&ldquo;ossify: command not found&rdquo;</summary><p>Open a new terminal window. If it still happens on Mac or Linux, run <code>~/.local/bin/ossify</code>.</p></details><details><summary>My Mac has an Intel chip</summary><p>The Mac version needs an Apple chip. <a href='#docker'>Docker</a> works on Intel Macs.</p></details><details><summary>It says the download does not match its checksum</summary><p>The download was cut off or changed on the way. Nothing was installed. Run it again, and try another network if it keeps happening.</p></details><details><summary>My company blocks the download</summary><p>Ossify needs <code>github.com</code> for the program and <code>huggingface.co</code> for the base model. See <a href='api.html#env'>the settings for company networks</a>.</p></details></div>
 <h3>Scanning</h3>
 <div class="qa"><details><summary>&ldquo;could not tell which columns hold the message and the answer&rdquo;</summary><p>Name them: <code>--input-col "Ticket Body" --output-col Category</code>. In the app, pick them from the lists.</p></details><details><summary>&ldquo;needs at least 100 different examples&rdquo;</summary><p>Repeats count once. Add more past messages, <a href='#label'>make examples</a>, or <a href='#nodata'>collect them from live calls</a>.</p></details><details><summary>&ldquo;too many different answers for this many examples&rdquo;</summary><p>Your answers look like free text, or you have too few examples of each category. Ossify needs about 8 of each.</p></details><details><summary>It is slow</summary><p>That is normal. Training uses your processor: about 10 to 15 minutes, for 1,000 examples or for 10,000. Under 5,000 examples it trains four times, so that every example is tested while it is new.</p></details><details><summary>&ldquo;could not get the base model&rdquo;</summary><p>The first training needs <code>huggingface.co</code>. Try another network, or run <code>ossify setup</code> on one that works. After that, training needs no internet.</p></details><details><summary>The share it can take is low</summary><p>Look at the categories it mixes up most in the report. Merge ones that mean the same, <a href='#fixes'>fix wrong examples</a>, or add more.</p></details></div>
 <h3>Running it in your app</h3>
@@ -614,13 +623,13 @@ ossify label messages.txt --prompt prompt.txt --model your-model</code></pre></d
 <table class="t">
 <thead><tr><th>What you run</th><th>Where your messages go</th></tr></thead>
 <tbody>
-<tr><td>Scan, export, prepare</td><td>Nowhere. They run entirely on your computer.</td></tr>
+<tr><td>Scan, export, prepare, connect an app</td><td>Nowhere. They run entirely on your computer.</td></tr>
 <tr><td><code>label</code></td><td>To your own AI provider, with your own key.</td></tr>
 <tr><td>The no-server file</td><td>Unsure calls and double-checks go to your AI provider, as today.</td></tr>
 <tr><td><code>serve</code></td><td>Unsure calls and double-checks go to your AI provider, as today. Calls it passes on are saved to <code>logs.jsonl</code> on your machine unless you use <code>--no-log</code>. Emails, phone, card and ID numbers are <a href='api.html#hidden'>blanked out first</a>.</td></tr>
 </tbody></table>
 <div class="callout"><b>Keep these private.</b> <code>logs.jsonl</code>, <code>logs.jsonl.misses</code> and the <code>out</code> folder can hold customer text.</div>
-<h3>What it connects to</h3><table class="t"><thead><tr><th>When</th><th>Where</th></tr></thead><tbody><tr><td>You install or update</td><td><code>github.com</code> and <code>tryossify.com</code></td></tr><tr><td>The first time you train</td><td><code>huggingface.co</code>, to get the base model</td></tr><tr><td><code>serve</code> and <code>label</code></td><td>Your AI provider only, and your alert address if you set one</td></tr><tr><td>Everything else</td><td>Nothing. It works with the internet off</td></tr></tbody></table><p>Ossify never sends anything to us. It has no account, no tracking and no update check. What this website counts is on the <a href="privacy.html">privacy page</a>.</p>
+<h3>What it connects to</h3><table class="t"><thead><tr><th>When</th><th>Where</th></tr></thead><tbody><tr><td>Once a day, if you leave usage counts on</td><td><code>tryossify.goatcounter.com</code>: a random ID for this install, the version, the kind of computer, watching or on, and a rough number of calls. Never messages, answers, prompts or names</td></tr><tr><td>Once a day, when your dashboard is open</td><td><code>api.github.com</code>, to see if there is a new version</td></tr><tr><td>You install or update</td><td><code>github.com</code> and <code>tryossify.com</code></td></tr><tr><td>The first time you train</td><td><code>huggingface.co</code>, to get the base model</td></tr><tr><td><code>serve</code> and <code>label</code></td><td>Your AI provider only, and your alert address if you set one</td></tr><tr><td>Everything else</td><td>Nothing. It works with the internet off</td></tr></tbody></table><p><b>Usage counts are on until you turn them off</b>, in Settings or with <code>ossify usage off</code>. Your messages are never sent to us by the app. If you want to help us improve it, <code>ossify share</code> makes a file with emails, numbers and keys blanked. Names are not blanked, so read it first. Nothing is sent unless you email it. What this website counts is on the <a href="privacy.html">privacy page</a>.</p>
 <a class="nxt" href="#langs"><span>Next: Languages</span><i>&rarr;</i></a>
 </section>
 <section id="langs" data-k="Reference">
