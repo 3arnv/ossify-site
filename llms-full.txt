@@ -1240,7 +1240,7 @@ A machine-readable description of the local API | [openapi.json](openapi.json)
 
 # API reference
 
-Ossify has two ways in. Both give the answer you would have got from your AI, in the shape you already use.
+Ossify has three ways in. Both give the answer you would have got from your AI, in the shape you already use.
 
 | Local API | Code file 
 
@@ -4700,3 +4700,112 @@ The local API runs on your machine, so it never changes under you. You get a new
 Before version 1.0, a new version can change flags and fields. The changelog says so when it happens.
 
 Something wrong or missing here? Email [hello@tryossify.com](mailto:hello@tryossify.com?subject=API%20docs).
+
+## More than one app
+Put /app/ and a name in front of the path, and the dashboard counts that app by itself. The call is handled the same way, and all your apps share what Ossify has learned.
+
+A name is up to 40 letters, numbers, dots, dashes or underscores. Connect an app in the dashboard adds it for you.
+
+- Library | Base URL
+- OpenAI, and anything OpenAI-style | http://127.0.0.1:8787/app/shop/v1
+- Claude, Gemini and Azure OpenAI | http://127.0.0.1:8787/app/shop
+The counts are in apps when you get the numbers.
+
+Call it as the app “shop”:
+```
+curl http://127.0.0.1:8787/app/shop/v1/chat/completions \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "your-model", "messages": [
+    {"role": "system", "content": "Label the ticket as billing or bug."},
+    {"role": "user", "content": "i was charged twice"}
+  ]}'
+```
+
+In GET /:
+```
+"apps": {
+  "shop": {"calls": 1200, "local": 950, "saved": 1.9, "at": 1798824690.66}
+}
+```
+
+## ossify
+Starts Ossify in the background and opens your dashboard. It is the same as opening the app. It keeps running after you close the window.
+
+- ossify | Start it, or open the dashboard if it is already running. Add home --quiet to not open the browser.
+- ossify quit | Stop it. Connected apps that use the helper go straight to your AI.
+- ossify update | Get the newest version. Add --full for the bigger model, which answers more calls.
+- ossify uninstall | Remove it, and put your connected apps back the way they were. Add --data to also delete your messages and everything it learned.
+- ossify app | Scan a file of past messages in your browser.
+On your computer:
+```
+ossify
+ossify quit
+ossify update
+ossify uninstall
+```
+
+## ossify start
+For a server when you have no past messages. It starts the local API, lets your AI answer everything, and learns from the calls. When the numbers look good, press Turn on in the dashboard.
+It takes every option of ossify serve, and these:
+
+- --folderpath | Keep the model and saved calls here. Without it: the Ossify folder in your home folder. If you set --host, or this folder already holds a model or saved calls, it uses this folder.
+- --link | Also open a private page with the numbers, on the next port up. It never shows messages. It is not encrypted, so do not share the address.
+- --demo | Show it working with made-up messages. It stops after 30 minutes and keeps nothing.
+- --learnnumberdefault 100 | Retrain after this many new calls.
+### start or serve?
+
+-  | start | serve
+- Needs a scan first | No | Yes
+- Begins by | Watching | Answering, unless you add --shadow
+- Learns by itself | Yes | Only with --learn
+- Turned on by | A button | Starting it without --shadow
+### Start it with the computer
+Run ossify autostart in the folder you want it to keep things in. ossify autostart --off undoes it.
+
+On a server:
+```
+export OSSIFY_KEY="$(openssl rand -hex 32)"
+ossify start --host 0.0.0.0 --folder /srv/ossify
+```
+
+Just looking:
+```
+ossify start --demo
+```
+
+## ossify deploy
+Writes the files to run Ossify in your own account. It uploads nothing itself: it prints the commands for you to run. Use an empty folder, except for Supabase.
+
+- ossify deploy docker | A Dockerfile and a compose.yaml that keeps what it learned.
+- ossify deploy render | A Dockerfile and a render.yaml. The free plan sleeps when quiet and forgets what it learned when it restarts.
+- ossify deploy cloudrun | A Dockerfile, a password and the gcloud command. It forgets what it learned when it restarts, unless you add storage.
+- ossify deploy supabase | An Edge Function and a private table. Add --from FILE to start with your examples, and --update FILE to teach it from the calls you downloaded.
+
+We have checked the files these write, but not yet run Render, Cloud Run or Supabase with a real account. If one gives you trouble, tell us.
+
+Docker:
+```
+mkdir ossify && cd ossify
+ossify deploy docker
+export OSSIFY_KEY="$(openssl rand -hex 32)"
+docker compose up -d
+```
+
+Supabase:
+```
+ossify deploy supabase --from out/examples.jsonl
+```
+
+## ossify connect
+Writes one small file for your app. If Ossify is down, your app goes straight to your AI, so nothing breaks. Run it in your app's folder. It prints the lines to add.
+
+- ossify connect python | For Python.
+- ossify connect js | For JavaScript and TypeScript.
+
+Set OSSIFY_URL in your app to say where Ossify is. Set it to off to skip Ossify.
+
+In your app’s folder:
+```
+ossify connect python
+```
