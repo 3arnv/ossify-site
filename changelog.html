@@ -21,7 +21,7 @@
 <meta name="twitter:description" content="What changed in each version of Ossify.">
 <meta name="twitter:image" content="https://tryossify.com/og.png">
 <link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=51">
+<link rel="stylesheet" href="style.css?v=52">
 <link rel="stylesheet" href="docs.css?v=40">
 </head>
 <body class="dp">
@@ -38,7 +38,7 @@
 <section id="v0-7-0"><h2>0.7.0</h2><p class="when">December 25, 2026</p><ul class="plain"><li>Keeps working when your AI provider is down. Double-checks that get no reply now use Ossify's own answer. <a href='api.html#outage'>How it works</a></li><li>Fix wrong answers by clicking on the dashboard.</li><li>Savings now show as a percent of your bill first, in the scan and on the dashboard.</li><li>Emails, phone, card and ID numbers are blanked out before a call is saved. <a href='api.html#hidden'>What is hidden</a></li><li>Alerts to Slack, Discord or any address when a task switches off. <a href='api.html#alerts'>Alerts</a></li><li><b>Fixed:</b> your corrections could still be overruled in about 1 in 20 calls. Now they always win. If you use a code file with fixes, export it again.</li><li><b>Fixed:</b> two OpenAI stored prompts could be treated as one task, and some ways of writing Gemini settings were missed.</li><li><b>Fixed:</b> a damaged Excel file, or one open in another program, now gives a clear message.</li><li>Long prompts are answered faster, and the memory for repeated calls has a limit of 100 MB.</li><li>Models trained with 0.6.0 still work.</li></ul></section><section id="v0-6-0"><h2>0.6.0</h2><p class="when">December 24, 2026</p><ul class="plain"><li>One download for Windows, Mac and Linux with everything inside. You no longer need Python, and there is no setup step.</li><li>Docker version, for Intel, AMD and ARM.</li><li>A free license. The app asks you to accept it once.</li><li>New commands: <code>ossify license</code>, and <code>ossify setup</code> now only gets the base model early.</li><li>New API reference, recipes, server guide and problem fixer.</li><li><b>Changed:</b> <code>ossify.pyz</code> is no longer offered. The command is now just <code>ossify</code>. Models trained with 0.5.0 still work.</li></ul></section><section id="v0-5-0"><h2>0.5.0</h2><p class="when">December 24, 2026</p><ul class="plain"><li>The one-file version understands about 26,000 English words, including ones not in your examples. On our bank test it went from 86% answered to 90%.</li><li>The small model teaches the file before you get it.</li><li>With under 5,000 examples, every example is used for testing, so the numbers are steadier.</li></ul></section><section id="v0-4-0"><h2>0.4.0</h2><p class="when">December 23, 2026</p><ul class="plain"><li>Better training, and two checks against messages that have nothing to do with the task.</li></ul></section>
 </main>
 
-<footer class="big"><div class="wrap"><div class="fb"><b>Ossify</b><p>Answers repeat AI calls on your own computer, so you pay for fewer.</p><a href="mailto:hello@tryossify.com">hello@tryossify.com</a></div>
+<footer class="big"><div class="wrap"><div class="fb"><b>Ossify</b><p>Answers repeat AI calls on your own computer, so you pay for fewer.</p><a href="mailto:hello@tryossify.com">hello@tryossify.com</a><br><a href="https://www.linkedin.com/in/arnav-arvindkumar-65a77937b/" target="_blank" rel="noopener">Arnav on LinkedIn</a></div>
 <nav aria-label="Product"><b>Product</b><a href="index.html#how">How it works</a><a href="checkup.html">Bill checkup</a><a href="results.html">Test results</a><a href="docs.html#install">Download</a><a href="changelog.html">What is new</a></nav>
 <nav aria-label="Uses"><b>Uses</b><a href="tickets.html">Support tickets</a><a href="email.html">Email sorting</a><a href="requests.html">Chatbot requests</a></nav>
 <nav aria-label="Developers"><b>Developers</b><a href="docs.html">Docs</a><a href="docs.html#quickstart">Quick start</a><a href="api.html">API reference</a><a href="docs.html#recipes">Recipes</a></nav>
@@ -46,6 +46,6 @@
 <p class="fc">&copy; 2026 to 2027 Ossify</p></div></footer>
 <script src="track.js?v=40" defer></script>
 <script data-goatcounter="https://tryossify.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script type="module" src="lead.js?v=3"></script>
+<script type="module" src="lead.js?v=4"></script>
 </body>
 </html>

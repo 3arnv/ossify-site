@@ -1,45 +1,58 @@
 const TO = "https://docs.google.com/forms/d/e/1FAIpQLSd5p4R3c1npMeSf3936qxnD8LQGWRSgz7u8vMA6VyKGBTcInw/formResponse";
+const ME = "https://www.linkedin.com/in/arnav-arvindkumar-65a77937b/";
 const $ = (q, at = document) => at.querySelector(q);
-const asked = () => { try { return localStorage.ossifyAsked; } catch { return ""; } };
-const note = () => { try { localStorage.ossifyAsked = "1"; } catch {} };
+let told = false;
+const known = () => { try { return told || !!localStorage.ossifyCompany; } catch { return told; } };
+const note = () => { told = true; try { localStorage.ossifyCompany = "1"; } catch {} };
+const connect = `<ol class="li"><li>Open <a href="${ME}" target="_blank" rel="noopener">Arnav's LinkedIn</a>.</li><li>Press <b>Connect</b>. If you do not see it, press <b>More</b> first.</li><li>Add a note that you use Ossify, so he knows who you are.</li></ol>`;
 
-const fields = (extra) => `<label>Company<input name="company" autocomplete="organization" maxlength="200" required placeholder="Acme, or just me"></label><label>Work email, if you want help setting up<input name="email" type="email" autocomplete="email" maxlength="200"></label><p class="bad" role="alert" hidden></p><div class="lb"><button type="submit">Send</button>${extra}</div><p class="fine">Optional. Only we see it, and we never sell it. <a href="privacy.html#email">Privacy</a></p>`;
+const fields = (button) => `<label>Company<input name="company" autocomplete="organization" maxlength="200" required placeholder="No company? Write personal"></label><label>Work email (optional)<input name="email" type="email" autocomplete="email" maxlength="200"></label><p class="bad" role="alert" hidden></p><div class="lb"><button type="submit">${button}</button></div><p class="fine">Only we see this, and we never sell it. <a href="privacy.html#email">Privacy</a></p>`;
 
 function wire(form, from, then) {
+  form.company.addEventListener("input", () => form.company.setCustomValidity(form.company.value.trim() ? "" : "Write your company, or personal"));
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const button = $("button[type=submit]", form), bad = $(".bad", form);
-    button.disabled = true; bad.hidden = true;
+    const button = $("button[type=submit]", form);
+    button.disabled = true;
     try {
-      await fetch(TO, { method: "POST", mode: "no-cors", body: new URLSearchParams({ "entry.150683687": form.company.value.trim(), "entry.941935342": form.email.value.trim(), "entry.99820978": from }) });
-      then();
-    } catch { bad.textContent = "That did not send. Check your internet and try again."; bad.hidden = false; button.disabled = false; }
+      await fetch(TO, { method: "POST", mode: "no-cors", signal: AbortSignal.timeout(4000), body: new URLSearchParams({ "entry.150683687": form.company.value.trim(), "entry.941935342": form.email.value.trim(), "entry.99820978": from }) });
+      note();
+    } catch { told = true; }
+    then();
   });
 }
 
-function ask(title, from) {
-  if (asked() || $(".lead")) return;
-  note();
-  const box = document.createElement("section");
+function ask(button, from, go, after) {
+  const box = document.createElement("dialog");
   box.className = "lead";
-  box.setAttribute("aria-label", "Where do you work?");
-  box.innerHTML = `<form class="lf"><h2></h2><p>Where will you use Ossify?</p>${fields('<button type="button" class="nope">Skip</button>')}</form>`;
-  $("h2", box).textContent = title;
+  box.setAttribute("aria-labelledby", "lead-title");
+  box.innerHTML = `<button type="button" class="shut" aria-label="Close">&times;</button><form class="lf"><h2 id="lead-title">Who is using Ossify?</h2><p>The download is free, with no account and no card. We just want to know who is using it, so tell us your company first.</p>${fields(button)}</form>`;
   document.body.append(box);
-  $(".nope", box).onclick = () => box.remove();
-  box.addEventListener("keydown", (e) => e.key === "Escape" && box.remove());
-  wire($("form", box), from, () => { $("form", box).innerHTML = "<h2>Thank you</h2><p>Your download is on its way too.</p>"; setTimeout(() => box.remove(), 4000); });
+  box.addEventListener("close", () => box.remove());
+  $(".shut", box).onclick = () => box.close();
+  wire($("form", box), from, () => {
+    go();
+    $("form", box).innerHTML = `<h2 id="lead-title">${after}</h2><p>Want help, or have an idea? Connect with Arnav, who built Ossify:</p>${connect}<div class="lb"><a class="lgo" href="${ME}" target="_blank" rel="noopener">Open LinkedIn</a></div>`;
+  });
+  box.showModal();
 }
 
 document.addEventListener("click", (e) => {
+  if (known()) return;
   const link = e.target.closest?.('a[href*="/releases/latest/download/"]');
-  if (link && !link.href.endsWith("SHA256SUMS")) setTimeout(ask, 600, "Your download has started", link.href.split("/").pop());
-  const code = e.target.closest?.(".code, .tabs");
-  if (code && e.target.closest("button") && /install\.sh|tryossify\.com\/Dockerfile/.test(code.textContent)) setTimeout(ask, 600, "Copied", /Dockerfile/.test(code.textContent) ? "docker" : "install line");
-});
+  if (link && !link.href.endsWith("SHA256SUMS")) {
+    e.preventDefault(); e.stopPropagation();
+    return ask("Download free", link.href.split("/").pop(), () => { location.href = link.href; }, "Your download has started");
+  }
+  const copy = e.target.closest?.("button.copy"), code = copy?.closest(".code, .tabs");
+  if (code && /install\.sh|tryossify\.com\/Dockerfile/.test(code.textContent)) {
+    e.preventDefault(); e.stopPropagation();
+    ask("Copy the install line", /Dockerfile/.test(code.textContent) ? "docker" : "install line", () => copy.click(), "Copied. Paste it in your terminal");
+  }
+}, true);
 
 const hello = $("#hello");
 if (hello) {
-  hello.innerHTML = fields("");
-  wire(hello, "hello page", () => { hello.innerHTML = '<p class="lede">Thank you. Arnav reads every one of these.</p>'; });
+  hello.innerHTML = fields("Send");
+  wire(hello, "hello page", () => { hello.innerHTML = `<p class="lede">Thank you. You can also connect with Arnav:</p>${connect}`; });
 }
