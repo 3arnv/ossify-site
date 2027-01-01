@@ -2,7 +2,7 @@
  "openapi": "3.1.0",
  "info": {
   "title": "Ossify local API",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Runs on your own machine with `ossify serve`. It takes OpenAI, Claude and Gemini requests, answers the ones it is sure about, and passes the rest to your provider. Full docs: https://tryossify.com/api.html",
   "license": {
    "name": "Ossify Free Use License",

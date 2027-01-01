@@ -4203,7 +4203,7 @@ ossify --version
 
 
 ```
-ossify 0.7.0
+ossify 0.8.0
 ```
 
 
