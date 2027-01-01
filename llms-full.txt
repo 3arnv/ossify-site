@@ -87,7 +87,7 @@ You do this once. It happens because Ossify is not signed with a paid Apple acco
 
 ### What you get
 
-The download is about 35 to 50 MB. It opens in your browser, runs quietly in the background, and keeps everything in the `Ossify` folder in your home folder. In Settings you can get a bigger model that answers more calls. That is about 200 MB, and 130 MB more the first time it learns.
+The download is about 20 to 35 MB. It opens in your browser, runs quietly in the background, and keeps everything in the `Ossify` folder in your home folder. In Settings you can get a bigger model that answers more calls. That is about 200 MB, and 130 MB more the first time it learns.
 
 To open your dashboard again, open Ossify like any app, or type `ossify`.
 
