@@ -23,7 +23,7 @@
 <meta name="twitter:description" content="Ossify moves repetitive AI calls onto code rules and a small local model, and keeps the big AI for what is left. Free to use.">
 <meta name="twitter:image" content="https://tryossify.com/og.png">
 <link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=41">
+<link rel="stylesheet" href="style.css?v=42">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Ossify", "url": "https://tryossify.com/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows, macOS, Linux", "softwareVersion": "0.7.0", "downloadUrl": "https://tryossify.com/docs.html#install", "description": "Answers repeat AI calls that sort text into categories with code rules and a small local model.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Free right now, all of it. Later we plan to charge a share of what Ossify saves you, agreed with you first. If it saves nothing, you pay nothing."}}, {"@type": "Question", "name": "Do I need a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. The scan runs on your laptop. After it, you can take one code file and put it inside your app. The full version does need somewhere to run, and it handles more calls."}}, {"@type": "Question", "name": "Can it write replies?", "acceptedAnswer": {"@type": "Answer", "text": "Only for exact repeats. Start Ossify with --cache, and a call that is word for word the same gets the same reply back for a day (not for streamed calls, or in shadow mode). It does not write new replies: those stay on the big AI."}}, {"@type": "Question", "name": "Does my data leave my computer?", "acceptedAnswer": {"@type": "Answer", "text": "The scan runs entirely on your computer. In your app, the calls Ossify does not answer, and the 1 in 20 it double-checks, go to your AI provider as they do today. The full version saves those to a file on your machine, which contains customer text. Nothing is ever sent to us."}}, {"@type": "Question", "name": "What if it gets one wrong?", "acceptedAnswer": {"@type": "Answer", "text": "It only answers when it is sure. About 1 in 20 of its answers is checked against the big AI. A task that starts slipping goes back to the big AI by itself. Shadow mode lets you see all of this before anything is live."}}, {"@type": "Question", "name": "Can't I just build this myself?", "acceptedAnswer": {"@type": "Answer", "text": "You can build a basic version. The hard part is everything around it: tested accuracy on messy and off-topic messages, spot-checks, a switch-off when answers slip, shadow mode so you can try it safely, and a setup that needs no machine learning skill. We keep improving those, and a version you build will need you to maintain it."}}, {"@type": "Question", "name": "What are the limits?", "acceptedAnswer": {"@type": "Answer", "text": "It copies any mistakes in the answers it learns from, and a few off-topic messages can still slip through. We have no customer data yet, so every result here is from public test data."}}]}]}</script>
 </head>
 <body>
@@ -46,7 +46,7 @@
 
 <div class="wrap">
 <div class="frame rv"><canvas class="sky" data-seed="3"></canvas>
-<div class="in"><video class="shot" id="film" src="media/demo.mp4?v=3" poster="media/demo.jpg?v=3" width="1280" height="800" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" role="img" aria-label="Ossify at work: pick a file, scan it, read the result, and watch the live dashboard"></video></div></div>
+<div class="in"><video class="shot" id="film" src="media/demo.mp4?v=4" poster="media/demo.jpg?v=4" width="1280" height="800" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" role="img" aria-label="Ossify at work: pick a file, scan it, read the result, and watch the live dashboard"></video></div></div>
 <p class="fine" style="text-align:center;margin:18px auto 0">The real app with a made-up month: 200,000 pretend calls and a pretend AI. Sped up.</p>
 </div>
 
@@ -121,13 +121,48 @@
 <div class="works"><span>Works with</span><ul><li>OpenAI</li><li>Claude</li><li>Gemini</li><li>Azure OpenAI</li><li>OpenRouter</li><li>LangChain</li></ul><p><a href="docs.html#connect">See how to connect</a></p></div>
 </div></section>
 
-<section class="sec" id="results"><div class="wrap rv">
+<section class="sec" id="shadow"><div class="wrap">
+<div class="two rev rv">
+<div class="tx"><div class="eyebrow">Try it with no risk<span class="hatch"></span></div>
+<h2>Shadow mode never answers a customer.</h2>
+<p>The big AI still answers every call, so your customers see no change. Ossify watches and writes down what it would have said.</p>
+<p>You see how often it matched and how much it would have saved. Happy with it? Switch it on, and switch it back whenever you like.</p>
+<div class="cta"><a class="slant" href="docs.html#shadow">How to start it</a><a class="slant2" href="docs.html#shadow" aria-label="How to start shadow mode">&rarr;</a></div></div>
+<div class="box"><canvas class="sky" data-seed="23"></canvas><div class="in" style="padding-top:110px">
+<picture><source media="(max-width:560px)" srcset="media/shadow-phone.webp?v=2" width="840" height="1280"><img class="shot" src="media/shadow.webp?v=2" width="1520" height="1380" loading="lazy" alt="Ossify dashboard in shadow mode, showing calls seen, how many it could have answered, how often it matched and what it would have saved"></picture>
+<div class="note fine" style="margin:14px 4px 0;color:#d5dcea">Real dashboard, made-up tickets.</div>
+</div></div></div>
+</div></section>
+
+<section class="sec" id="savings"><div class="wrap rv">
+<div class="eyebrow">Savings<span class="hatch"></span></div>
+<h2 style="max-width:760px">What it could save you.</h2>
+<p class="lead" style="margin-bottom:46px">Pick the AI you use and put in your own numbers. This only counts calls that pick a category.</p>
+<div class="calc">
+<div>
+<label for="m">Your AI</label><select id="m">
+<option value="0.1,0.5">GPT-6 Luna or Claude Haiku 5.5</option>
+<option value="1,5">GPT-6.1 Terra or Claude Haiku 4.5</option>
+<option value="2,10" selected>GPT-6.2 Sol or Claude Sonnet 5.6</option>
+<option value="4,20">Claude Opus 5.6</option>
+<option value="8,40">GPT-6.3 Astra or Claude Fable 5.2</option>
+</select>
+<label for="q">Sorting calls per month</label><input id="q" type="number" value="1000000" min="0">
+<label for="w">Words sent in each call, prompt included</label><input id="w" type="number" value="300" min="0">
+<label for="h">Share Ossify handles, percent</label><input id="h" type="number" value="93" min="0" max="100">
+</div>
+<div class="res"><small>Estimated saving per month</small><div class="big" id="sv">$0</div><small id="sv2"></small>
+<p>List prices checked December 2026, before any caching or bulk discount. It leaves out the 1 in 20 answers that get double-checked, because you still pay for those. 93% is our result on public test data, not a promise. A free scan finds your real share.</p></div>
+</div>
+</div></section>
+
+<section class="sec" id="results"><div class="wrap"><div class="band rv"><canvas class="sky" data-seed="51"></canvas><div class="in"><div class="pane">
 <div class="eyebrow">Results<span class="hatch"></span></div>
 <h2 style="max-width:900px">88% off the bill, in our test.</h2>
 <p class="lead" style="max-width:760px">That is for 3,080 public bank-support messages it had never seen, if every call costs the same. It already counts the 1 in 20 double-checks you still pay for. These are not customer results, because we have no customers yet.</p>
 <div class="stats"><div><b>93%</b><span>answered without the big AI</span></div><div><b>97%</b><span>of those matched the given label</span></div><div><b>99.7%</b><span>of 3,000 off-topic questions correctly left alone</span></div></div>
 <p class="gos"><a class="go" href="results.html">See every test, also the weak spots <i>&rarr;</i></a><a class="go" href="results.html#savings">Work out your saving <i>&rarr;</i></a></p>
-</div></section>
+</div></div></div></div></section>
 
 <section class="sec" id="test"><div class="wrap"><div class="band rv"><canvas class="sky" data-seed="61"></canvas><div class="in"><div class="pane">
 <div class="eyebrow">Start here<span class="hatch"></span></div>
